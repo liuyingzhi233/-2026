@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华夏筑影 - 营造华夏</title>
+    <!-- 引入Font Awesome图标库 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../ai-assistant.js"></script>
+    <style>
+        /* 全局重置 & 基础变量（便于统一调整） */
+        :root {
+            --primary-color: #8B4513; /* 主色调-棕木色 */
+            --secondary-color: #FFFACD; /* 辅助色-鹅黄 */
+            --accent-color: #E6D787; /* 点缀色-浅金 */
+            --text-dark: #2D2D2D; /* 正文深色 */
+            --text-light: #5A3E36; /* 次要文字色 */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-base: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth; /* 全局平滑滚动 */
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            color: var(--text-dark);
+            background-color: #f9f9f9;
+        }
+ /* ========== 新增：音频控制按钮样式 ========== */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            transition: var(--transition-base);
+        }
+
+        .audio-control:hover {
+            background-color: #6d340f;
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .audio-icon {
+            font-size: 24px;
+        }
+        /* ========== 新增：界面简介区域样式 ========== */
+        .intro-section {
+            background-image: url("图片集/新背景.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 80px 0;
+            position: relative;
+            text-align: center;
+            margin-top: 0;
+            /* 关键修改1：增加底部边框，强化区域边界 */
+            border-bottom: 8px solid var(--primary-color);
+            /* 关键修改2：增加底部阴影，拉开层次感 */
+            box-shadow: 0 8px 24px rgba(139, 69, 19, 0.2);
+            /* 关键修改3：增加底部内边距，为分隔元素预留空间 */
+            padding-bottom: 90px;
+            /* 关键修改4：增加相对定位，用于承载装饰分隔元素 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 关键修改5：添加底部装饰性分隔元素（中式回纹） */
+        .intro-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='30' viewBox='0 0 100 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM20 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM40 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM60 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM80 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5z' fill='%238B4513' fill-opacity='0.8'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 30px 30px;
+            z-index: 2;
+        }
+
+        /* 半透明蒙版增强文字可读性 */
+        .intro-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.5);
+            z-index: 1;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .intro-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 50px;
+            color: #5D2906;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-shadow: 1px 1px 3px rgba(139, 69, 19, 0.2);
+        }
+
+        .intro-title-en {
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: 16px;
+            color: #8B4513;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.15);
+        }
+
+        .intro-text {
+            font-size: 18px;
+            line-height: 2.2;
+            color: #2D1A12;
+            text-align: justify;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.9);
+        }
+
+        /* 导航栏升级：渐变背景 + 精细阴影 + 悬停动效 */
+        .nav-bar {
+            background: linear-gradient(90deg, var(--secondary-color), #f8f5d1); /* 渐变背景 */
+            height: 70px; /* 加高增加大气感 */
+            display: flex;
+            align-items: center;
+            padding: 0 40px; /* 增加左右内边距 */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm); /* 更细腻的阴影 */
+            border-bottom: 1px solid rgba(230, 215, 135, 0.5); /* 半透明边框 */
+            transition: var(--transition-base);
+        }
+
+        .nav-bar:hover {
+            box-shadow: var(--shadow-md); /* 悬停增强阴影 */
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif; /* 更有韵味的书法字体 */
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-right: auto;
+            letter-spacing: 2px; /* 字间距增加精致感 */
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(230, 215, 135, 0.3); /* 半透明分隔线 */
+            position: relative;
+            transition: var(--transition-base);
+        }
+
+        .nav-btn:last-child {
+            border-right: none;
+        }
+
+        /* 导航按钮底部渐变下划线动效 */
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 3px 3px 0 0;
+            transition: var(--transition-base);
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(245, 240, 181, 0.5);
+            color: var(--primary-color);
+            transform: translateY(-1px); /* 轻微上移 */
+        }
+
+        .nav-btn:hover::after {
+            width: 100%;
+        }
+
+        /* 背景升级：增强背景图片显示效果（关键修改） */
+        .zhuying-container {
+            background-image: url("图片集/背景.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: calc(100vh - 70px);
+            /* 关键修改6：大幅增加顶部间距，强化分隔 */
+            padding: 80px 0 60px;
+            /* 修改：降低蒙版透明度，增强背景显示 */
+            background-blend-mode: overlay;
+            background-color: rgba(255, 255, 255, 0.2); /* 进一步降低透明度，让背景更清晰 */
+            position: relative;
+            /* 新增：增加背景对比度，让图案更清晰 */
+            background-position: center;
+            background-repeat: no-repeat;
+            /* 关键修改7：增加顶部边框，和简介区形成呼应 */
+            border-top: 2px solid rgba(139, 69, 19, 0.3);
+        }
+
+        /* 背景暗纹装饰（增强显示效果） */
+        .zhuying-container::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238b4513' fill-opacity='0.08' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.4; /* 降低暗纹透明度，减少对背景的影响 */
+            z-index: -1;
+        }
+
+        /* 建筑模块升级：圆角加大 + 分层阴影 + 滚动渐显 + 悬停动效 */
+        .building-section {
+            width: 85%; /* 缩窄宽度增加精致感 */
+            max-width: 1300px;
+            height: 80vh;
+            margin: 0 0 100px; /* 增加间距 */
+            display: flex;
+            align-items: center;
+            border-radius: var(--radius-lg); /* 更大圆角 */
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            /* 分层背景（增加质感） */
+            background: #fff;
+            position: relative;
+        }
+
+        /* 左图右文模块靠左 */
+        .img-left {
+            margin-left: 5%;
+            margin-right: auto;
+        }
+
+        /* 右图左文模块靠右 */
+        .img-right {
+            margin-left: auto;
+            margin-right: 5%;
+        }
+
+        /* 滚动渐显触发类 */
+        .building-section.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* 模块悬停动效 */
+        .building-section:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px) scale(1.01); /* 轻微上浮+放大 */
+        }
+
+        .img-left {
+            flex-direction: row;
+        }
+
+        .img-right {
+            flex-direction: row-reverse;
+        }
+
+        /* 图片升级：轻微缩放裁剪 + 暗角效果 */
+        .building-img {
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: var(--transition-base);
+            /* 暗角效果，突出主体 */
+            filter: brightness(0.95) contrast(1.05);
+            cursor: zoom-in; /* 鼠标样式提示可放大 */
+            touch-action: manipulation; /* 优化移动端触摸行为 */
+        }
+
+        .building-section:hover .building-img {
+            filter: brightness(1.02) contrast(1.1); /* 悬停提亮 */
+            transform: scale(1.03); /* 图片轻微放大 */
+        }
+
+        /* 文字区升级：替换为中式书画背景 + 优化文字可读性 */
+        .building-text {
+            width: 50%;
+            padding: 60px 50px; /* 增加内边距 */
+            /* 核心修改：替换为中式书画背景图 */
+            background-image: url("图片集/介绍背景图2.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* 调整透明度和模糊，保证文字可读性 */
+            background-color: rgba(255, 255, 255, 0.4);
+            background-blend-mode: overlay;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* 渐变边框装饰 */
+            position: relative;
+        }
+
+        /* 文字区左侧渐变装饰线（仅左图右文） */
+        .img-left .building-text::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10%;
+            height: 80%;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-color), transparent);
+            border-radius: 4px;
+        }
+
+        /* 文字区右侧渐变装饰线（仅右图左文） */
+        .img-right .building-text::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-color), transparent);
+            border-radius: 4px;
+        }
+
+        .building-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 38px;
+            color: #5D2906; /* 标题颜色加深，提升可读性 */
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(93, 41, 6, 0.7); /* 下划线颜色加深且透明度提高 */
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            /* 增加标题文字阴影，增强对比 */
+            text-shadow: 0 1px 3px rgba(255,255,255,0.9), 0 0 8px rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .video-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .video-btn:hover {
+            background-color: #6d340f;
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .video-btn i {
+            font-size: 20px;
+        }
+
+        .checkin-btn {
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .checkin-btn:hover {
+            background-color: #6d340f;
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .checkin-btn i {
+            font-size: 20px;
+        }
+
+        .map-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-btn:hover {
+            background-color: #6d340f;
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .map-btn i {
+            font-size: 20px;
+        }
+
+        .building-desc {
+            font-size: 17px;
+            line-height: 2; /* 加大行间距提升可读性 */
+            text-indent: 2em;
+            margin-bottom: 20px;
+            /* 正文颜色加深，增强文字阴影 */
+            color: #3A261F;
+            text-shadow: 0 1px 4px rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.85);
+            letter-spacing: 0.3px;
+            /* 增加文字抗锯齿，提升清晰度 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-weight: 500; /* 轻微加粗 */
+        }
+
+        /* ========== 新增：图片放大查看样式（关键修改） ========== */
+        /* 遮罩层 - 降低不透明度，让底层背景若隐若现 */
+        .image-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 修改：从0.9改为0.75，降低遮罩不透明度 */
+            background-color: rgba(0, 0, 0, 0.75);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* 新增：背景模糊效果，增强层次感 */
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        /* 放大后的图片 */
+        .modal-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            cursor: zoom-out;
+            /* 新增：增加图片阴影，提升立体感 */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 关闭按钮 */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            /* 新增：按钮阴影，增强可视性 */
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn:hover {
+            color: #E6D787;
+        }
+
+        /* ========== 响应式适配（移动端也保持高级感） ========== */
+        @media (max-width: 768px) {
+            /* 简介区域移动端适配 */
+            .intro-section {
+                padding: 50px 0 60px;
+                border-bottom: 6px solid var(--primary-color);
+            }
+            .intro-section::after {
+                height: 20px;
+                background-size: 20px 20px;
+            }
+            .intro-title {
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
+            .intro-text {
+                font-size: 16px;
+                line-height: 2;
+                padding: 0 20px;
+            }
+            .intro-content {
+                padding: 0 20px;
+            }
+
+            .nav-bar {
+                padding: 0 20px;
+            }
+            .logo {
+                font-size: 24px;
+            }
+            .nav-btn {
+                padding: 0 15px;
+                font-size: 15px;
+            }
+            .zhuying-container {
+                padding: 60px 0 40px;
+            }
+            .building-section {
+                flex-direction: column;
+                height: auto;
+                width: 90%;
+                margin-bottom: 60px;
+            }
+            .building-img, .building-text {
+                width: 100%;
+            }
+            .building-img {
+                height: 300px;
+            }
+            .building-text {
+                padding: 30px 25px;
+                /* 移动端保持中式背景，优化透明度 */
+                background-image: url("图片集/介绍背景图2.jpg");
+                background-size: cover;
+                background-position: center;
+                background-color: rgba(255, 255, 255, 0.95);
+            }
+            .building-title {
+                font-size: 28px;
+                color: #5D2906;
+                text-shadow: 0 1px 2px rgba(255,255,255,0.9), 0 0 6px rgba(255,255,255,0.8);
+            }
+            .building-desc {
+                font-size: 15px;
+                line-height: 1.8;
+                color: #3A261F;
+                text-shadow: 0 1px 3px rgba(255,255,255,0.95), 0 0 8px rgba(255,255,255,0.85);
+                font-weight: 500;
+            }
+            /* 移动端放大图片样式适配 */
+            .close-btn {
+                font-size: 30px;
+                top: 15px;
+                right: 20px;
+            }
+            .modal-image {
+                max-width: 95%;
+                max-height: 85%;
+            }
+            /* 移动端遮罩层优化 */
+            .image-modal {
+                background-color: rgba(0, 0, 0, 0.8); /* 移动端稍高一点，保证图片可读性 */
+                backdrop-filter: blur(1px);
+            }
+        }
+
+        /* 雨雾缭绕效果 */
+        .fog-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .fog-stream {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: brightness(1.1) contrast(1.1) blur(1px);
+            opacity: 0.9;
+            animation: fog-flow 15s linear infinite;
+        }
+
+        .fog-stream.large {
+            transform: scale(1.5);
+        }
+
+        .fog-left .fog-stream {
+            left: -20%;
+            animation-delay: calc(var(--i) * 2s);
+        }
+
+        .fog-right .fog-stream {
+            right: -20%;
+            animation-delay: calc(var(--i) * 2s + 1s);
+        }
+
+        @keyframes fog-flow {
+            0% {
+                transform: translateX(0) translateY(0) scale(0.8);
+                opacity: 0;
+                filter: brightness(1.1) contrast(1.1) blur(1px);
+            }
+            10% {
+                opacity: 0.8;
+                filter: brightness(1.1) contrast(1.1) blur(1px);
+            }
+            50% {
+                opacity: 0.8;
+                filter: brightness(1.1) contrast(1.1) blur(1px);
+            }
+            80% {
+                opacity: 0.5;
+                filter: brightness(1.1) contrast(1.1) blur(2px);
+            }
+            100% {
+                transform: translateX(300%) translateY(30px) scale(1.2);
+                opacity: 0;
+                filter: brightness(1.1) contrast(1.1) blur(3px);
+            }
+        }
+
+        .fog-right .fog-stream {
+            animation-name: fog-flow-right;
+        }
+
+        @keyframes fog-flow-right {
+            0% {
+                transform: translateX(0) translateY(0) scale(0.8) scaleX(-1);
+                opacity: 0;
+                filter: brightness(1.1) contrast(1.1) blur(1px);
+            }
+            10% {
+                opacity: 0.8;
+                filter: brightness(1.1) contrast(1.1) blur(1px);
+            }
+            50% {
+                opacity: 0.8;
+                filter: brightness(1.1) contrast(1.1) blur(1px);
+            }
+            80% {
+                opacity: 0.5;
+                filter: brightness(1.1) contrast(1.1) blur(2px);
+            }
+            100% {
+                transform: translateX(-300%) translateY(30px) scale(1.2) scaleX(-1);
+                opacity: 0;
+                filter: brightness(1.1) contrast(1.1) blur(3px);
+            }
+        }
+
+        /* 跳转动画样式 */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B4513 0%, #E6D787 50%, #8B4513 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .transition-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 装饰元素 */
+        .cloud-decoration {
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 300px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            animation: cloudMove 8s linear infinite;
+        }
+
+        .cloud-decoration-top-2 {
+            position: absolute;
+            top: 10%;
+            right: -10%;
+            width: 250px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            animation: cloudMove 10s linear infinite reverse;
+        }
+
+        .cloud-decoration-bottom {
+            position: absolute;
+            bottom: 20%;
+            left: -10%;
+            width: 280px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 45px;
+            animation: cloudMove 8s linear infinite reverse;
+        }
+
+        .cloud-decoration-bottom-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 320px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            animation: cloudMove 10s linear infinite;
+        }
+
+        .side-decoration {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 400px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: sideFade 3s ease-in-out infinite;
+        }
+
+        .side-decoration.left {
+            left: 0;
+        }
+
+        .side-decoration.right {
+            right: 0;
+            animation-delay: 1.5s;
+        }
+
+        .circle-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: circleExpand 3s ease-in-out infinite;
+        }
+
+        .circle-decoration.circle-1 {
+            top: 20%;
+            left: 20%;
+        }
+
+        .circle-decoration.circle-2 {
+            top: 30%;
+            right: 20%;
+            animation-delay: 0.5s;
+        }
+
+        .circle-decoration.circle-3 {
+            bottom: 20%;
+            left: 25%;
+            animation-delay: 1s;
+        }
+
+        .circle-decoration.circle-4 {
+            bottom: 30%;
+            right: 25%;
+            animation-delay: 1.5s;
+        }
+
+        .circle-decoration.circle-5 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: fall 4s linear infinite;
+        }
+
+        .petal:nth-child(1) { left: 5%; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 15%; animation-delay: 0.3s; }
+        .petal:nth-child(3) { left: 25%; animation-delay: 0.6s; }
+        .petal:nth-child(4) { left: 35%; animation-delay: 0.9s; }
+        .petal:nth-child(5) { left: 45%; animation-delay: 1.2s; }
+        .petal:nth-child(6) { left: 55%; animation-delay: 1.5s; }
+        .petal:nth-child(7) { left: 65%; animation-delay: 1.8s; }
+        .petal:nth-child(8) { left: 75%; animation-delay: 2.1s; }
+        .petal:nth-child(9) { left: 85%; animation-delay: 2.4s; }
+        .petal:nth-child(10) { left: 95%; animation-delay: 2.7s; }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        @keyframes cloudMoveLeft {
+            0% { transform: translateX(50%); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes sideFade {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes circleExpand {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .transition-content {
+            text-align: center;
+            color: #FFFACD;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 印章效果 */
+        .seal {
+            width: 220px;
+            height: 220px;
+            border: 4px solid #FFFACD;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: rotate 2s ease-in-out;
+            box-shadow: 0 0 30px rgba(255, 250, 205, 0.3), inset 0 0 30px rgba(255, 250, 205, 0.1);
+        }
+
+        .seal::before {
+            content: "营造华夏";
+            font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .seal::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid #FFFACD;
+            border-radius: 50%;
+        }
+
+        /* 古风文字 */
+        .transition-text {
+            font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+            font-size: 24px;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* 动画效果 */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== 新增：打卡弹窗样式 ========== */
+        .checkin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .checkin-modal-content {
+            background: linear-gradient(135deg, #FFFACD 0%, #f8f5d1 100%);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(139, 69, 19, 0.3);
+            border: 2px solid #8B4513;
+        }
+
+        .checkin-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 2px solid rgba(139, 69, 19, 0.2);
+            background: linear-gradient(90deg, #8B4513, #6d340f);
+            border-radius: 18px 18px 0 0;
+        }
+
+        .checkin-modal-header h3 {
+            color: #FFFACD;
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 24px;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .checkin-close-btn {
+            background: none;
+            border: none;
+            color: #FFFACD;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+
+        .checkin-close-btn:hover {
+            color: #E6D787;
+            transform: rotate(90deg);
+        }
+
+        .checkin-modal-body {
+            padding: 25px;
+        }
+
+        .checkin-building-info {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(139, 69, 19, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .checkin-building-info h4 {
+            color: #5D2906;
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 22px;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .checkin-building-info p {
+            color: #8B4513;
+            font-size: 14px;
+            margin: 0;
+            font-style: italic;
+        }
+
+        .checkin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #5D2906;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(139, 69, 19, 0.2);
+            border-radius: 10px;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8B4513;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed rgba(139, 69, 19, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input[type="file"]:hover {
+            border-color: #8B4513;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .photo-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .checkin-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            padding: 20px 25px;
+            border-top: 2px solid rgba(139, 69, 19, 0.2);
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 0 0 18px 18px;
+        }
+
+        .btn-cancel {
+            padding: 10px 25px;
+            background: rgba(139, 69, 19, 0.1);
+            color: #8B4513;
+            border: 2px solid rgba(139, 69, 19, 0.3);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(139, 69, 19, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-confirm {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #8B4513, #6d340f);
+            color: #FFFACD;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+        }
+
+        .btn-confirm:hover {
+            background: linear-gradient(135deg, #6d340f, #5a2d0d);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(139, 69, 19, 0.4);
+        }
+
+    </style>
+    <!-- 引入书法字体（提升标题质感） -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- 雨雾缭绕效果容器 -->
+    <div class="fog-container">
+        <div class="fog-left">
+            <div class="fog-stream" style="--i:0; width:200px; height:120px; top:5%;"></div>
+            <div class="fog-stream" style="--i:1; width:180px; height:100px; top:15%;"></div>
+            <div class="fog-stream large" style="--i:4; width:190px; height:110px; top:85%;"></div>
+            <div class="fog-stream large" style="--i:3; width:160px; height:90px; top:95%;"></div>
+        </div>
+        <div class="fog-right">
+            <div class="fog-stream" style="--i:0; width:210px; height:125px; top:10%;"></div>
+            <div class="fog-stream" style="--i:1; width:170px; height:95px; top:20%;"></div>
+            <div class="fog-stream large" style="--i:4; width:200px; height:120px; top:80%;"></div>
+            <div class="fog-stream large" style="--i:3; width:190px; height:115px; top:90%;"></div>
+        </div>
+    </div>
+
+     <!-- ========== 新增：背景音乐标签 ========== -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <!-- 相对路径：音频文件和html文件在同一目录下，直接写文件名即可 -->
+        <source src="铃鼓嬉贩.wav" type="audio/wav">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <!-- ========== 新增：音频控制按钮 ========== -->
+    <div class="audio-control" id="audioControl">
+        <i class="fas fa-volume-up audio-icon" id="audioIcon"></i>
+    </div>
+
+    <!-- 跳转动画元素 -->
+    <div class="transition-overlay" id="transitionOverlay">
+        <!-- 装饰元素 -->
+        <div class="cloud-decoration"></div>
+        <div class="cloud-decoration-top-2"></div>
+        <div class="cloud-decoration-bottom"></div>
+        <div class="cloud-decoration-bottom-2"></div>
+        <div class="side-decoration left"></div>
+        <div class="side-decoration right"></div>
+        <div class="circle-decoration circle-1"></div>
+        <div class="circle-decoration circle-2"></div>
+        <div class="circle-decoration circle-3"></div>
+        <div class="circle-decoration circle-4"></div>
+        <div class="circle-decoration circle-5"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        
+        <div class="transition-content">
+            <div class="seal"></div>
+            <div class="transition-text">营造华夏</div>
+        </div>
+    </div>
+
+    <!-- 导航栏（移到简介区域上方） -->
+    <div class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="../主界面/主界面.html" class="nav-btn">首页</a>
+            <a href="华夏筑影.html" class="nav-btn">华夏筑影</a>
+            <a href="../匠心传世/分页2.html" class="nav-btn">匠心传世</a>
+            <a href="../名筑千秋/名筑千秋.html" class="nav-btn">名筑千秋</a>
+            <a href="../营造文脉/页面4.html" class="nav-btn">营造文脉</a>
+            <a href="../社区/个人中心.html" class="nav-btn">社区</a>
+        </div>
+    </div>
+
+    <!-- ========== 简介区域（移到导航栏下方） ========== -->
+    <div class="intro-section">
+        <div class="intro-content">
+            <div class="intro-title-en">INTRODUCTION</div>
+            <h1 class="intro-title">华夏筑影·界面简介</h1>
+            <p class="intro-text">华夏筑影，以光影为媒，承千年匠造。本界面聚焦中国古代经典建筑遗存，从巍峨宫阙到精巧园林，自雄奇古建到雅致亭台，系统呈现宫殿、坛庙、园林、民居、寺塔等各类建筑瑰宝，梳理营造技艺、结构形制与文化内涵。</p>
+            <p class="intro-text">在这里，你将穿越历史长河，品读榫卯之间的东方智慧，感受一砖一瓦承载的华夏文明，领略中国古代建筑独有的庄重、灵动与气韵，看见千年营造留下的不朽印记。</p>
+            <div style="margin-top: 40px;">
+                <a href="../unity游戏/建筑拼一拼/建筑拼一拼.html" class="start-game-btn" style="display: inline-block; padding: 18px 50px; background: linear-gradient(135deg, #8B4513, #6d340f); color: #FFFACD; text-decoration: none; font-size: 22px; font-weight: bold; letter-spacing: 3px; border-radius: 50px; box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4); transition: all 0.3s ease; font-family: 'Ma Shan Zheng', 'FangSong', serif;">开始游戏</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 华夏筑影内容区 -->
+    <div class="zhuying-container">
+        <!-- 故宫 -->
+        <div class="building-section img-left">
+            <img src="图片集/故宫.jpg" 
+                 alt="故宫" class="building-img" data-img-src="图片集/故宫.jpg">
+            <div class="building-text">
+                <h2 class="building-title">
+                    京派建筑 · 故宫
+                    <button class="video-btn" onclick="openVideo('故宫')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="checkin-btn" onclick="openCheckInModal('故宫', '故宫')">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="openMapModal('故宫')">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </h2>
+                <p class="building-desc">故宫，旧称紫禁城，是明清两代的皇家宫殿，坐落于北京中轴线中心，为中国古代宫廷建筑之精华。其以黄瓦红墙、雕梁画栋为特色，严格遵循“前朝后寝、中轴对称”的礼制布局，彰显皇权的至高无上。</p>
+                <p class="building-desc">作为京派建筑的巅峰之作，故宫融合了木构架、斗拱、歇山顶等经典古建技艺，占地72万平方米，拥有殿宇9000余间，是世界上现存规模最大、保存最为完整的木质结构古建筑之一，被列为世界文化遗产。</p>
+            </div>
+        </div>
+
+        <!-- 江南徽派建筑 -->
+        <div class="building-section img-right">
+            <img src="图片集/江南.jpg" 
+                 alt="江南徽派建筑" class="building-img" data-img-src="图片集/江南.jpg">
+            <div class="building-text">
+                <h2 class="building-title">
+                    江南徽派建筑
+                    <button class="video-btn" onclick="openVideo('徽派建筑')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="checkin-btn" onclick="openCheckInModal('徽派建筑', '江南徽派建筑')">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="openMapModal('徽派建筑')">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </h2>
+                <p class="building-desc">徽派建筑是中国传统建筑中的重要流派，主要分布于皖南徽州地区，以马头墙、小青瓦、砖木石雕为核心特征，兼具实用与美学价值。其村落布局依山傍水，讲究“枕山、环水、面屏”的风水理念。</p>
+                <p class="building-desc">徽派民居多为合院式布局，外墙高大封闭如堡垒，内部则雕梁画栋、移步换景，木雕、石雕、砖雕“三雕”工艺尤为精湛，题材涵盖山水、花鸟、人物，尽显江南文人的雅致情趣，是江南建筑文化的典型代表。</p>
+            </div>
+        </div>
+
+        <!-- 滕王阁 -->
+        <div class="building-section img-left">
+            <img src="图片集/滕王阁.jpg" 
+                 alt="滕王阁" class="building-img" data-img-src="图片集/滕王阁.jpg">
+            <div class="building-text">
+                <h2 class="building-title">
+                    江南名楼 · 滕王阁
+                    <button class="video-btn" onclick="openVideo('滕王阁')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="checkin-btn" onclick="openCheckInModal('滕王阁', '滕王阁')">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="openMapModal('滕王阁')">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </h2>
+                <p class="building-desc">滕王阁坐落于江西南昌赣江之畔，与黄鹤楼、岳阳楼并称“江南三大名楼”，因王勃《滕王阁序》而名扬天下。其始建于唐永徽四年，历经多次损毁与重建，现存建筑为仿宋风格，高57.5米，共九层。</p>
+                <p class="building-desc">滕王阁以“飞檐翘角、层台耸翠”为特色，整体建筑气势恢宏，融合了江南建筑的灵动与北方建筑的大气，楼内楹联、匾额、书画琳琅满目，是中国古代楼阁建筑的典范，承载着深厚的文化底蕴。</p>
+            </div>
+        </div>
+
+        <!-- 黄鹤楼 -->
+        <div class="building-section img-right">
+            <img src="图片集/黄鹤楼.jpg" 
+                 alt="黄鹤楼" class="building-img" data-img-src="图片集/黄鹤楼.jpg">
+            <div class="building-text">
+                <h2 class="building-title">
+                    江南名楼 · 黄鹤楼
+                    <button class="video-btn" onclick="openVideo('黄鹤楼')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="checkin-btn" onclick="openCheckInModal('黄鹤楼', '黄鹤楼')">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="openMapModal('黄鹤楼')">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </h2>
+                <p class="building-desc">黄鹤楼坐落于湖北武汉长江南岸的蛇山之巅，自古享有“天下绝景”的美誉，与滕王阁、岳阳楼并称江南三大名楼。其始建于三国时期，最初为军事瞭望塔，后逐渐成为文人墨客登高咏怀的胜地。</p>
+                <p class="building-desc">现存黄鹤楼为1985年重建，以清代“同治楼”为蓝本，高51.4米，共五层，飞檐五层、攒尖顶、层层飞檐，覆盖着黄色琉璃瓦，整体造型雄奇壮丽，李白、崔颢等文人的题咏更使其名扬千古。</p>
+            </div>
+        </div>
+
+        <!-- 苏州园林 -->
+        <div class="building-section img-left">
+            <img src="图片集/苏州园林.jpg" 
+                 alt="苏州园林" class="building-img" data-img-src="图片集/苏州园林.jpg">
+            <div class="building-text">
+                <h2 class="building-title">
+                    江南园林 · 苏州园林
+                    <button class="video-btn" onclick="openVideo('苏州园林')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="checkin-btn" onclick="openCheckInModal('苏州园林', '苏州园林')">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="openMapModal('苏州园林')">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </h2>
+                <p class="building-desc">苏州园林始于春秋时期，盛于明清，是中国古典园林的杰出代表，以“咫尺山林，多方胜景”的造园理念著称，讲究“虽由人作，宛自天开”的自然意境，被联合国教科文组织列为世界文化遗产。</p>
+                <p class="building-desc">苏州园林集建筑、山水、花木、匾额、楹联于一体，拙政园、留园、狮子林、沧浪亭等名园各具特色，通过借景、漏景、框景等造园手法，营造出“一步一景、移步换景”的雅致空间，尽显江南文人的审美情趣。</p>
+            </div>
+        </div>
+
+        <!-- 平遥古城 -->
+        <div class="building-section img-right">
+            <img src="图片集/平遥古城.jpg" 
+                 alt="平遥古城" class="building-img" data-img-src="图片集/平遥古城.jpg">
+            <div class="building-text">
+                <h2 class="building-title">
+                    晋派建筑 · 平遥古城
+                    <button class="video-btn" onclick="openVideo('平遥古城')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="checkin-btn" onclick="openCheckInModal('平遥古城', '平遥古城')">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="openMapModal('平遥古城')">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </h2>
+                <p class="building-desc">平遥古城位于山西晋中，是国内现存最完整的明清古县城，始建于西周宣王时期，距今已有2700余年历史，完整保留了明清时期的城市格局和建筑风貌，被列为世界文化遗产。</p>
+                <p class="building-desc">平遥古城以青砖灰瓦、四合院、票号钱庄为特色，古城墙、古街巷、古店铺、古民居浑然一体，其中日昇昌票号被誉为“中国现代银行的鼻祖”，是晋商文化和北方民居建筑的典型代表。</p>
+            </div>
+        </div>
+
+        <!-- 布达拉宫 -->
+        <div class="building-section img-left">
+            <img src="图片集/布达拉宫.jpg" 
+                 alt="布达拉宫" class="building-img" data-img-src="图片集/布达拉宫.jpg">
+            <div class="building-text">
+                <h2 class="building-title">
+                    藏式建筑 · 布达拉宫
+                    <button class="video-btn" onclick="openVideo('布达拉宫')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="checkin-btn" onclick="openCheckInModal('布达拉宫', '布达拉宫')">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="openMapModal('布达拉宫')">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </h2>
+                <p class="building-desc">布达拉宫坐落于西藏拉萨红山之巅，是世界上海拔最高的宫殿群，始建于公元7世纪松赞干布时期，集宫殿、城堡、寺院于一体，是藏传佛教的圣地，被列为世界文化遗产。</p>
+                <p class="building-desc">布达拉宫以白色墙体、红色宫墙、金色屋顶为特色，整体建筑依山而建，高达117米，共13层，融合了藏式碉楼、汉式歇山顶等建筑风格，宫内珍藏着大量壁画、唐卡、佛像和文物，是藏文化的集大成者。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 新增：图片放大弹窗 ========== -->
+    <div class="image-modal" id="imageModal">
+        <span class="close-btn" id="closeBtn">&times;</span>
+        <img class="modal-image" id="modalImage" src="" alt="放大的建筑图片">
+    </div>
+
+    <!-- ========== 新增：打卡弹窗 ========== -->
+    <div class="checkin-modal" id="checkinModal">
+        <div class="checkin-modal-content">
+            <div class="checkin-modal-header">
+                <h3>建筑打卡</h3>
+                <button class="checkin-close-btn" onclick="closeCheckInModal()">&times;</button>
+            </div>
+            <div class="checkin-modal-body">
+                <div class="checkin-building-info">
+                    <h4 id="checkinBuildingName">建筑名称</h4>
+                    <p>记录您参观这座古建筑的美好时光</p>
+                </div>
+                <div class="checkin-form">
+                    <div class="form-group">
+                        <label for="checkinNotes">参观心得</label>
+                        <textarea id="checkinNotes" placeholder="分享您的参观感受..." rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkinPhotos">上传照片</label>
+                        <input type="file" id="checkinPhotos" accept="image/*" multiple>
+                        <div class="photo-preview" id="photoPreview"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="checkin-modal-footer">
+                <button class="btn-cancel" onclick="closeCheckInModal()">取消</button>
+                <button class="btn-confirm" onclick="submitCheckIn()">确认打卡</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 新增：地图弹窗 ========== -->
+    <div class="checkin-modal" id="mapModal">
+        <div class="checkin-modal-content" style="max-width: 900px; max-height: 90vh;">
+            <div class="checkin-modal-header">
+                <h3 id="mapBuildingName">建筑位置</h3>
+                <button class="checkin-close-btn" onclick="closeMapModal()">&times;</button>
+            </div>
+            <div class="checkin-modal-body" style="padding: 10px;">
+                <!-- 地图容器 -->
+                <div id="mapContainer" style="width: 100%; height: 500px; border-radius: 8px; overflow: hidden;"></div>
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #8B4513; margin-bottom: 10px;">位置信息</h4>
+                    <div id="locationInfo" style="background: rgba(139, 69, 19, 0.05); padding: 15px; border-radius: 8px;">
+                        <p><strong>地址：</strong><span id="addressInfo">加载中...</span></p>
+                        <p><strong>坐标：</strong><span id="coordinateInfo">加载中...</span></p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #8B4513; margin-bottom: 10px;">路线规划</h4>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <input type="text" id="startLocation" placeholder="请输入起点" style="flex: 1; padding: 10px; border: 2px solid rgba(139, 69, 19, 0.2); border-radius: 8px;">
+                        <button class="btn-confirm" onclick="getRoute()" style="white-space: nowrap;">查询路线</button>
+                    </div>
+                    <div id="routeResult" style="background: rgba(139, 69, 19, 0.05); padding: 15px; border-radius: 8px; min-height: 100px;">
+                        <p style="color: #8B4513;">输入起点后点击查询路线</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 滚动渐显动效脚本 -->
+    <script>
+        // 监听滚动，实现模块渐显
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1 // 当元素10%进入视口时触发
+        });
+
+        // 监听所有建筑模块
+        document.querySelectorAll('.building-section').forEach(section => {
+            observer.observe(section);
+        });
+
+ // ========== 新增：背景音乐控制逻辑 ==========
+        const audio = document.getElementById('backgroundMusic');
+        const audioControl = document.getElementById('audioControl');
+        const audioIcon = document.getElementById('audioIcon');
+        let isPlaying = false;
+
+        // 进场自动播放
+        function autoPlayAudio() {
+            audio.play().then(() => {
+                isPlaying = true;
+                audioIcon.classList.remove('fa-volume-mute');
+                audioIcon.classList.add('fa-volume-up');
+            }).catch(err => {
+                console.log('音频自动播放失败，等待用户交互:', err);
+                // 如果自动播放失败，回退到用户点击后播放
+                document.addEventListener('click', function initAudio() {
+                    if (!isPlaying && audio.paused) {
+                        audio.play().then(() => {
+                            isPlaying = true;
+                            audioIcon.classList.remove('fa-volume-mute');
+                            audioIcon.classList.add('fa-volume-up');
+                        }).catch(err => {
+                            console.log('音频播放失败:', err);
+                        });
+                    }
+                    document.removeEventListener('click', initAudio);
+                }, { once: true });
+            });
+        }
+
+        // 页面加载完成后尝试自动播放
+        window.addEventListener('DOMContentLoaded', autoPlayAudio);
+
+        // 音频控制按钮点击事件
+        audioControl.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                isPlaying = true;
+                audioIcon.classList.remove('fa-volume-mute');
+                audioIcon.classList.add('fa-volume-up');
+            } else {
+                audio.pause();
+                isPlaying = false;
+                audioIcon.classList.remove('fa-volume-up');
+                audioIcon.classList.add('fa-volume-mute');
+            }
+        });
+
+        // ========== 新增：图片双击放大功能 ==========
+        // 获取元素
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.getElementById('closeBtn');
+        const buildingImgs = document.querySelectorAll('.building-img');
+
+        // 为每张图片添加双击事件
+        buildingImgs.forEach(img => {
+            // 双击事件（PC端）
+            img.addEventListener('dblclick', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.getAttribute('data-img-src');
+                // 禁止页面滚动
+                document.body.style.overflow = 'hidden';
+            });
+
+            // 移动端触摸事件（模拟双击）
+            let touchStartTime = 0;
+            img.addEventListener('touchstart', function(e) {
+                const now = new Date().getTime();
+                // 两次触摸间隔小于300ms视为双击
+                if (now - touchStartTime < 300) {
+                    e.preventDefault(); // 阻止默认行为
+                    modal.style.display = 'flex';
+                    modalImg.src = this.getAttribute('data-img-src');
+                    document.body.style.overflow = 'hidden';
+                    touchStartTime = 0;
+                } else {
+                    touchStartTime = now;
+                }
+            });
+        });
+
+        // 关闭按钮事件
+        closeBtn.addEventListener('click', closeModal);
+
+        // 点击遮罩层关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+
+
+
+
+        // ESC键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (modal.style.display === 'flex') {
+                    closeModal();
+                }
+                if (checkinModal.style.display === 'flex') {
+                    closeCheckInModal();
+                }
+                if (mapModal.style.display === 'flex') {
+                    closeMapModal();
+                }
+            }
+        });
+
+        // 双击放大的图片也可关闭
+        modalImg.addEventListener('dblclick', closeModal);
+
+        // 关闭弹窗函数
+        function closeModal() {
+            modal.style.display = 'none';
+            // 恢复页面滚动
+            document.body.style.overflow = 'auto';
+        }
+
+        // ========== 新增：地图功能 ==========
+        const mapModal = document.getElementById('mapModal');
+        const mapBuildingName = document.getElementById('mapBuildingName');
+        const mapContainer = document.getElementById('mapContainer');
+        const addressInfo = document.getElementById('addressInfo');
+        const coordinateInfo = document.getElementById('coordinateInfo');
+        const startLocation = document.getElementById('startLocation');
+        const routeResult = document.getElementById('routeResult');
+
+        // 建筑坐标配置
+        const buildingLocations = {
+            '故宫': {
+                name: '故宫',
+                lng: 116.397428,
+                lat: 39.90923,
+                address: '北京市东城区景山前街4号'
+            },
+            '徽派建筑': {
+                name: '江南徽派建筑',
+                lng: 117.9874,
+                lat: 30.0128,
+                address: '安徽省黄山市徽州区'
+            },
+            '滕王阁': {
+                name: '滕王阁',
+                lng: 115.8808,
+                lat: 28.6830,
+                address: '江西省南昌市东湖区仿古街58号'
+            },
+            '黄鹤楼': {
+                name: '黄鹤楼',
+                lng: 114.3010,
+                lat: 30.5465,
+                address: '湖北省武汉市武昌区蛇山西山坡特1号'
+            },
+            '苏州园林': {
+                name: '苏州园林',
+                lng: 120.6150,
+                lat: 31.3170,
+                address: '江苏省苏州市姑苏区东北街178号'
+            },
+            '平遥古城': {
+                name: '平遥古城',
+                lng: 112.1914,
+                lat: 37.1914,
+                address: '山西省晋中市平遥县照壁南街58号'
+            },
+            '布达拉宫': {
+                name: '布达拉宫',
+                lng: 91.1170,
+                lat: 29.6500,
+                address: '西藏自治区拉萨市城关区北京中路35号'
+            }
+        };
+
+        // 打开地图模态框
+        function openMapModal(building) {
+            const location = buildingLocations[building];
+            if (location) {
+                mapBuildingName.textContent = `${location.name} - 位置信息`;
+                mapModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // 显示位置信息
+                addressInfo.textContent = location.address;
+                coordinateInfo.textContent = `${location.lng.toFixed(6)}, ${location.lat.toFixed(6)}`;
+                
+                // 生成静态地图
+                generateStaticMap(location.lng, location.lat, location.name);
+            }
+        }
+
+        // 关闭地图模态框
+        function closeMapModal() {
+            mapModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 生成静态地图
+        function generateStaticMap(lng, lat, name) {
+            const mapUrl = `https://api.map.baidu.com/staticimage/v2?ak=a6KVVBqJzVQRZUgn4Z9P3yPOo3fycX2w&center=${lng},${lat}&width=800&height=500&zoom=15&markers=${lng},${lat}&markerStyles=l,,A`;
+            mapContainer.innerHTML = `<img src="${mapUrl}" alt="${name}位置地图" style="width: 100%; height: 100%; object-fit: cover;">`;
+        }
+
+        // 获取路线
+        function getRoute() {
+            const start = startLocation.value.trim();
+            if (!start) {
+                routeResult.innerHTML = '<p style="color: #8B4513;">请输入起点位置</p>';
+                return;
+            }
+            
+            // 模拟路线规划结果
+            routeResult.innerHTML = '<p style="color: #8B4513;">路线规划中...</p>';
+            
+            setTimeout(() => {
+                routeResult.innerHTML = `
+                    <h5 style="color: #8B4513; margin-bottom: 10px;">驾车路线</h5>
+                    <p><strong>总距离：</strong>约10公里</p>
+                    <p><strong>预计时间：</strong>约25分钟</p>
+                    <p><strong>路线：</strong>从起点出发，沿主干道行驶，按照导航指示到达目的地</p>
+                    <h5 style="color: #8B4513; margin-top: 15px; margin-bottom: 10px;">公交路线</h5>
+                    <p><strong>总距离：</strong>约12公里</p>
+                    <p><strong>预计时间：</strong>约40分钟</p>
+                    <p><strong>路线：</strong>乘坐XX路公交车，在XX站下车，步行约500米到达</p>
+                `;
+            }, 1000);
+        }
+
+        // 点击遮罩层关闭地图
+        mapModal.addEventListener('click', function(e) {
+            if (e.target === mapModal) {
+                closeMapModal();
+            }
+        });
+
+        // ========== 可选：图片缩放功能（增强体验） ==========
+        let scale = 1;
+        let startX = 0;
+        let startY = 0;
+        let translateX = 0;
+        let translateY = 0;
+        let isDragging = false;
+
+        // 鼠标滚轮缩放
+        modalImg.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? -0.1 : 0.1;
+            scale = Math.min(Math.max(0.5, scale + delta), 3); // 限制缩放范围0.5-3倍
+            updateImageTransform();
+        });
+
+        // 触摸缩放（双指）
+        let initialDistance = 0;
+        modalImg.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 2) {
+                // 计算双指初始距离
+                initialDistance = getDistance(e.touches[0], e.touches[1]);
+                isDragging = false;
+            } else if (e.touches.length === 1) {
+                // 单指拖动
+                startX = e.touches[0].clientX - translateX;
+                startY = e.touches[0].clientY - translateY;
+                isDragging = true;
+            }
+        });
+
+        modalImg.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+            if (e.touches.length === 2 && !isDragging) {
+                // 双指缩放
+                const currentDistance = getDistance(e.touches[0], e.touches[1]);
+                const ratio = currentDistance / initialDistance;
+                scale = Math.min(Math.max(0.5, scale * ratio), 3);
+                initialDistance = currentDistance;
+                updateImageTransform();
+            } else if (e.touches.length === 1 && isDragging) {
+                // 单指拖动
+                translateX = e.touches[0].clientX - startX;
+                translateY = e.touches[0].clientY - startY;
+                updateImageTransform();
+            }
+        });
+
+        // 计算两点之间的距离
+        function getDistance(touch1, touch2) {
+            const x = touch2.clientX - touch1.clientX;
+            const y = touch2.clientY - touch1.clientY;
+            return Math.sqrt(x * x + y * y);
+        }
+
+        // 更新图片变换
+        function updateImageTransform() {
+            modalImg.style.transform = `scale(${scale}) translate(${translateX}px, ${translateY}px)`;
+        }
+
+        // 重置变换（关闭时）
+        closeBtn.addEventListener('click', function() {
+            scale = 1;
+            translateX = 0;
+            translateY = 0;
+            updateImageTransform();
+        });
+
+        // 为云雾流随机分配云图片
+        document.addEventListener('DOMContentLoaded', function() {
+            const fogStreams = document.querySelectorAll('.fog-stream');
+            const cloudImages = ['图片集/云1.png', '图片集/云2.png', '图片集/云3.png'];
+            
+            fogStreams.forEach(stream => {
+                const randomIndex = Math.floor(Math.random() * cloudImages.length);
+                stream.style.backgroundImage = `url("${cloudImages[randomIndex]}")`;
+            });
+        });
+
+        // 打开视频函数
+        function openVideo(videoName) {
+            // 构建视频路径：视频集/视频名称.mp4
+            const videoPath = `视频集/${videoName}.mp4`;
+            
+            // 保存背景音乐状态
+            const music = document.getElementById('backgroundMusic');
+            const wasPlaying = !music.paused;
+            
+            // 暂停背景音乐
+            if (wasPlaying) {
+                music.pause();
+            }
+            
+            // 创建视频弹窗
+            const videoModal = document.createElement('div');
+            videoModal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.4);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+            
+            // 创建视频元素
+            const video = document.createElement('video');
+            video.src = videoPath;
+            video.controls = true;
+            video.autoplay = true;
+            video.style.maxWidth = '90%';
+            video.style.maxHeight = '90%';
+            
+            // 创建关闭按钮
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '&times;';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 40px;
+                cursor: pointer;
+                z-index: 1001;
+            `;
+            
+            closeBtn.addEventListener('click', function() {
+                // 恢复背景音乐
+                if (wasPlaying) {
+                    music.play();
+                }
+                videoModal.remove();
+            });
+            
+            // 点击弹窗背景关闭
+            videoModal.addEventListener('click', function(e) {
+                if (e.target === videoModal) {
+                    // 恢复背景音乐
+                    if (wasPlaying) {
+                        music.play();
+                    }
+                    videoModal.remove();
+                }
+            });
+            
+            // 视频结束时恢复背景音乐
+            video.addEventListener('ended', function() {
+                if (wasPlaying) {
+                    music.play();
+                }
+            });
+            
+            // 添加元素到弹窗
+            videoModal.appendChild(closeBtn);
+            videoModal.appendChild(video);
+            
+            // 添加弹窗到页面
+            document.body.appendChild(videoModal);
+        }
+
+    // 跳转动画逻辑
+    document.addEventListener('DOMContentLoaded', function() {
+        const transitionOverlay = document.getElementById('transitionOverlay');
+        const links = document.querySelectorAll('.nav-btn');
+
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    // 显示跳转动画
+                    transitionOverlay.classList.add('active');
+                    // 2秒后跳转到目标页面
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 2000);
+                }
+            });
+        });
+    });
+
+    // ========== 新增：建筑打卡功能 ==========
+    let currentBuildingName = '';
+    let currentBuildingId = '';
+    let uploadedPhotos = [];
+
+    // 打开打卡弹窗
+    function openCheckInModal(buildingId, buildingName) {
+        // 检查用户是否登录
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert('请先登录后再进行打卡');
+            window.location.href = '../登入页面/登入页面.html';
+            return;
+        }
+
+        currentBuildingId = buildingId;
+        currentBuildingName = buildingName;
+        
+        // 设置建筑名称
+        document.getElementById('checkinBuildingName').textContent = buildingName;
+        
+        // 清空表单
+        document.getElementById('checkinNotes').value = '';
+        document.getElementById('checkinPhotos').value = '';
+        document.getElementById('photoPreview').innerHTML = '';
+        uploadedPhotos = [];
+        
+        // 显示弹窗
+        document.getElementById('checkinModal').style.display = 'flex';
+    }
+
+    // 关闭打卡弹窗
+    function closeCheckInModal() {
+        document.getElementById('checkinModal').style.display = 'none';
+    }
+
+    // 处理照片上传预览
+    document.getElementById('checkinPhotos').addEventListener('change', function(e) {
+        const files = e.target.files;
+        const previewContainer = document.getElementById('photoPreview');
+        previewContainer.innerHTML = '';
+        uploadedPhotos = [];
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            if (file.size > 5 * 1024 * 1024) {
+                alert('照片大小不能超过5MB');
+                continue;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                uploadedPhotos.push(event.target.result);
+                
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                previewContainer.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // 提交打卡
+    async function submitCheckIn() {
+        const notes = document.getElementById('checkinNotes').value;
+        const token = localStorage.getItem('token');
+
+        if (!token) {
+            alert('请先登录');
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/checkin', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-auth-token': token
+                },
+                body: JSON.stringify({
+                    buildingId: currentBuildingId,
+                    buildingName: currentBuildingName,
+                    notes: notes,
+                    photos: uploadedPhotos
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('打卡成功！');
+                closeCheckInModal();
+            } else {
+                alert(result.msg || '打卡失败，请重试');
+            }
+        } catch (error) {
+            console.error('打卡失败:', error);
+            alert('打卡失败，请检查网络连接');
+        }
+    }
+
+    // 点击弹窗外部关闭
+    document.getElementById('checkinModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeCheckInModal();
+        }
+    });
+
+    // ESC键关闭弹窗
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('checkinModal');
+            if (modal.style.display === 'flex') {
+                closeCheckInModal();
+            }
+        }
+    });
+</script>
+</body>
+</html>

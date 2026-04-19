@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: yingzao-huaxia
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: cd backend && npm install
+    startCommand: node backend/server.js
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: DOUBAO_API_KEY
+        sync: false

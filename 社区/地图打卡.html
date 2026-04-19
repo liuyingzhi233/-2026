@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地图打卡 - 营造华夏</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=a6KVVBqJzVQRZUgn4Z9P3yPOo3fycX2w"></script>
+    <style>
+        :root {
+            --primary-color: #8B4513; /* 棕褐色 */
+            --secondary-color: #D2B48C; /* 棕褐色浅 */
+            --accent-color: #D4AF37; /* 金黄色 */
+            --text-dark: #3D3229; /* 深棕色 */
+            --text-light: #5C4B37; /* 中棕色 */
+            --bg-light: #F8F0E3; /* 米白色 */
+            --paper-color: #FFFFFF; /* 白色 */
+            --shadow-sm: 0 2px 8px rgba(139, 69, 19, 0.1);
+            --shadow-md: 0 4px 16px rgba(139, 69, 19, 0.15);
+            --shadow-lg: 0 8px 24px rgba(139, 69, 19, 0.2);
+            --radius-sm: 4px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-base: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background-color: #F5EFE6;
+            background-image: url('主界面/书信2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(245, 239, 230, 0.7);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            z-index: -1;
+        }
+
+        /* 导航栏 */
+        .nav-bar {
+            background: linear-gradient(180deg, var(--primary-color) 0%, #6B340F 100%);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-right: auto;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: var(--transition-base);
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn i {
+            font-size: 16px;
+        }
+
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+            transition: var(--transition-base);
+            transform: translateX(-50%);
+        }
+
+        .nav-btn:hover::after {
+            width: 80%;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-family: "Ma Shan Zheng", cursive;
+        }
+
+        .page-description {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-top: 20px;
+        }
+
+        /* 地图容器 */
+        .map-container {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        /* 建筑信息弹窗 */
+        .building-popup {
+            position: absolute;
+            background: var(--paper-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            width: 250px;
+            z-index: 20;
+            display: none;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .building-popup::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid var(--paper-color);
+        }
+
+        .building-popup h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .building-popup p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .popup-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition-base);
+        }
+
+        .popup-btn:hover {
+            background: #7A1D26;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* 打卡动画 */
+        .flag-animation {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            z-index: 15;
+            display: none;
+        }
+
+        .flag-pole {
+            width: 4px;
+            height: 50px;
+            background: #8B4513;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flag {
+            width: 25px;
+            height: 15px;
+            background: linear-gradient(90deg, var(--accent-color) 0%, #FFA500 100%);
+            position: absolute;
+            top: 5px;
+            left: 7px;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        /* 打卡成功弹窗 */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .success-modal-content {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .success-modal h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .success-modal p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .modal-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition-base);
+        }
+
+        .modal-btn:hover {
+            background: #7A1D26;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* 打卡统计 */
+        .checkin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .stat-hint {
+            font-size: 12px;
+            color: var(--accent-color);
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        /* 打卡列表模态框 */
+        .checkin-list-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .checkin-list-content {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .checkin-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .checkin-list-title {
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition-base);
+        }
+
+        .close-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .checkin-list {
+            list-style: none;
+        }
+
+        .checkin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--secondary-color);
+            transition: var(--transition-base);
+        }
+
+        .checkin-item:hover {
+            background: var(--bg-light);
+        }
+
+        .checkin-item:last-child {
+            border-bottom: none;
+        }
+
+        .checkin-item-name {
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .checkin-item-date {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .empty-list {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-list i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        /* 导航栏激活状态 */
+        .nav-btn.active {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn.active::after {
+            width: 80%;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .nav-btn {
+                padding: 0 15px;
+                font-size: 15px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .map-container {
+                padding: 20px;
+            }
+
+            .map-wrapper {
+                height: 400px;
+            }
+
+            .building-popup {
+                width: 200px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="个人中心.html" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                返回个人中心
+            </a>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">建筑地图打卡</h1>
+            <p class="page-description">在地图上标记你参观过的古代建筑，留下你的足迹</p>
+        </div>
+
+        <!-- 打卡统计 -->
+        <div class="checkin-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="stat-number" id="totalCheckins">0</div>
+                <div class="stat-label">总打卡数</div>
+            </div>
+            <div class="stat-card" onclick="showCheckInList()" style="cursor: pointer;">
+                <div class="stat-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="stat-number" id="visitedBuildings">0</div>
+                <div class="stat-label">已参观建筑</div>
+                <div class="stat-hint">点击查看</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="stat-number" id="completionRate">0%</div>
+                <div class="stat-label">完成率</div>
+            </div>
+        </div>
+
+        <!-- 地图容器 -->
+        <div class="map-container">
+            <div class="map-wrapper">
+                <div id="chinaMap" style="width: 100%; height: 100%;"></div>
+                
+                <!-- 建筑信息弹窗 -->
+                <div class="building-popup" id="buildingPopup">
+                    <h3 id="popupBuildingName"></h3>
+                    <p id="popupBuildingDesc"></p>
+                    <button class="popup-btn" onclick="checkInBuilding()">打卡</button>
+                </div>
+
+                <!-- 打卡动画 -->
+                <div class="flag-animation" id="flagAnimation">
+                    <div class="flag-pole"></div>
+                    <div class="flag"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 打卡成功弹窗 -->
+    <div class="success-modal" id="successModal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <i class="fas fa-flag-checkered"></i>
+            </div>
+            <h3>打卡成功！</h3>
+            <p>你已经成功打卡了 <span id="successBuildingName"></span></p>
+            <button class="modal-btn" onclick="closeSuccessModal()">确定</button>
+        </div>
+    </div>
+
+    <!-- 打卡列表模态框 -->
+    <div class="checkin-list-modal" id="checkinListModal">
+        <div class="checkin-list-content">
+            <div class="checkin-list-header">
+                <h3 class="checkin-list-title">
+                    <i class="fas fa-list"></i> 已打卡建筑
+                </h3>
+                <button class="close-btn" onclick="closeCheckInList()">&times;</button>
+            </div>
+            <ul class="checkin-list" id="checkinList">
+                <!-- 打卡列表将通过JavaScript动态生成 -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentBuilding = null;
+        let map = null;
+        let markers = [];
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initBaiduMap();
+            checkLoginStatus();
+        });
+
+        // 检查登录状态
+        function checkLoginStatus() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('请先登录后再进行打卡操作');
+                // 可以跳转到登录页面
+                // window.location.href = 'login.html';
+            } else {
+                // 已登录，获取打卡数据
+                fetchUserCheckIns();
+            }
+        }
+
+        // 初始化百度地图
+        function initBaiduMap() {
+            // 创建地图实例
+            map = new BMap.Map("chinaMap");
+            
+            // 设置地图中心点为中国
+            const centerPoint = new BMap.Point(116.404, 39.915);
+            map.centerAndZoom(centerPoint, 5);
+            
+            // 添加地图控件
+            map.addControl(new BMap.NavigationControl());
+            map.addControl(new BMap.ScaleControl());
+            map.addControl(new BMap.OverviewMapControl());
+            map.addControl(new BMap.MapTypeControl());
+            
+            // 启用滚轮缩放
+            map.enableScrollWheelZoom(true);
+            
+            // 添加北京南站标记
+            const beijingSouthStation = new BMap.Point(116.378665, 39.865949);
+            const stationMarker = new BMap.Marker(beijingSouthStation);
+            map.addOverlay(stationMarker);
+            
+            // 添加北京南站信息窗口
+            const stationInfo = new BMap.InfoWindow("北京南站", {
+                width: 100,
+                height: 50,
+                title: "北京南站"
+            });
+            stationMarker.addEventListener("click", function() {
+                this.openInfoWindow(stationInfo);
+            });
+            
+            // 建筑数据
+            const buildings = [
+                { name: "故宫", desc: "北京故宫，中国明清两代的皇家宫殿", lat: 39.916345, lng: 116.397155 },
+                { name: "长城", desc: "中国长城，世界文化遗产，中华民族的象征", lat: 40.431908, lng: 116.570374 },
+                { name: "颐和园", desc: "北京颐和园，中国古典园林杰作", lat: 39.999644, lng: 116.275555 },
+                { name: "天坛", desc: "北京天坛，明清皇帝祭天的场所", lat: 39.882633, lng: 116.412909 },
+                { name: "秦始皇兵马俑", desc: "陕西秦始皇兵马俑，世界第八大奇迹", lat: 34.385333, lng: 109.272556 },
+                { name: "平遥古城", desc: "山西平遥古城，保存完好的明清古城", lat: 37.21475, lng: 112.191139 },
+                { name: "云冈石窟", desc: "山西云冈石窟，中国四大石窟之一", lat: 40.061639, lng: 113.201389 },
+                { name: "龙门石窟", desc: "河南龙门石窟，中国四大石窟之一", lat: 34.373556, lng: 112.470833 },
+                { name: "拙政园", desc: "江苏拙政园，苏州园林代表作", lat: 31.299722, lng: 120.585556 },
+                { name: "黄鹤楼", desc: "湖北黄鹤楼，江南三大名楼之一", lat: 30.544933, lng: 114.305278 },
+                { name: "滕王阁", desc: "江西滕王阁，江南三大名楼之一", lat: 28.682361, lng: 115.858333 },
+                { name: "乐山大佛", desc: "四川乐山大佛，世界最大的石刻佛像", lat: 29.544167, lng: 103.776944 },
+                { name: "大足石刻", desc: "重庆大足石刻，中国晚期石窟艺术代表作", lat: 29.720833, lng: 105.725556 },
+                { name: "布达拉宫", desc: "西藏布达拉宫，藏传佛教圣地", lat: 29.650833, lng: 91.107222 },
+                { name: "莫高窟", desc: "甘肃莫高窟，中国四大石窟之一", lat: 40.132778, lng: 94.631667 }
+            ];
+            
+            // 添加建筑标记
+            buildings.forEach(building => {
+                const point = new BMap.Point(building.lng, building.lat);
+                const marker = new BMap.Marker(point);
+                
+                // 存储建筑信息
+                marker.buildingInfo = building;
+                
+                // 添加点击事件
+                marker.addEventListener("click", function(e) {
+                    currentBuilding = {
+                        name: building.name,
+                        desc: building.desc,
+                        lat: building.lat,
+                        lng: building.lng
+                    };
+                    
+                    // 显示弹窗
+                    showBuildingPopup(e.point);
+                });
+                
+                map.addOverlay(marker);
+                markers.push(marker);
+            });
+            
+            // 点击地图关闭弹窗
+            map.addEventListener("click", function() {
+                document.getElementById('buildingPopup').style.display = 'none';
+            });
+        }
+        
+        // 显示建筑信息弹窗
+        function showBuildingPopup(point) {
+            if (!currentBuilding) return;
+            
+            const popup = document.getElementById('buildingPopup');
+            document.getElementById('popupBuildingName').textContent = currentBuilding.name;
+            document.getElementById('popupBuildingDesc').textContent = currentBuilding.desc;
+            
+            // 将地图坐标转换为屏幕坐标
+            const pixel = map.pointToOverlayPixel(point);
+            const mapElement = document.getElementById('chinaMap');
+            const mapRect = mapElement.getBoundingClientRect();
+            const mapWrapper = document.querySelector('.map-wrapper');
+            const wrapperRect = mapWrapper.getBoundingClientRect();
+            
+            // 计算弹窗位置
+            const left = pixel.x - 125 + (mapRect.left - wrapperRect.left);
+            const top = pixel.y - 100 + (mapRect.top - wrapperRect.top);
+            
+            popup.style.left = left + 'px';
+            popup.style.top = top + 'px';
+            popup.style.display = 'block';
+        }
+
+        // 打卡建筑
+        function checkInBuilding() {
+            if (!currentBuilding) return;
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('请先登录后再进行打卡操作');
+                return;
+            }
+
+            // 获取建筑的经纬度
+            const buildingLat = currentBuilding.lat;
+            const buildingLng = currentBuilding.lng;
+
+            if (!buildingLat || !buildingLng) {
+                alert('该建筑位置信息缺失，无法进行打卡');
+                return;
+            }
+
+            // 获取用户当前位置
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+
+                        // 计算距离（使用Haversine公式）
+                        const distance = calculateDistance(userLat, userLng, buildingLat, buildingLng);
+
+                        if (distance <= 100) { // 100米内允许打卡
+                            // 显示打卡动画
+                            showCheckInAnimation();
+
+                            // 调用后端API进行打卡
+                            fetch('/api/checkin', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'x-auth-token': token
+                                },
+                                body: JSON.stringify({
+                                    buildingId: currentBuilding.name,
+                                    buildingName: currentBuilding.name,
+                                    notes: '',
+                                    photos: [],
+                                    userLat: userLat,
+                                    userLng: userLng,
+                                    buildingLat: buildingLat,
+                                    buildingLng: buildingLng
+                                })
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    // 打卡成功
+                                    setTimeout(() => {
+                                        document.getElementById('successBuildingName').textContent = currentBuilding.name;
+                                        document.getElementById('successModal').style.display = 'flex';
+                                        // 更新打卡数据
+                                        fetchUserCheckIns();
+                                    }, 1500);
+                                } else {
+                                    // 打卡失败
+                                    alert(data.msg || '打卡失败，请重试');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('打卡失败:', error);
+                                alert('网络错误，请重试');
+                            });
+                        } else {
+                            // 距离太远，不允许打卡
+                            alert(`您当前距离${currentBuilding.name}还有${Math.round(distance)}米，请到达建筑附近后再进行打卡`);
+                        }
+                    },
+                    function(error) {
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                alert('定位权限被拒绝，请开启位置权限后再进行打卡');
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                alert('位置信息不可用，请检查定位服务是否开启');
+                                break;
+                            case error.TIMEOUT:
+                                alert('获取位置超时，请重试');
+                                break;
+                            case error.UNKNOWN_ERROR:
+                                alert('获取位置时发生未知错误');
+                                break;
+                        }
+                    }
+                );
+            } else {
+                alert('您的浏览器不支持地理定位功能，无法进行打卡');
+            }
+        }
+
+        // 计算两点之间的距离（Haversine公式）
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371e3; // 地球半径（米）
+            const φ1 = lat1 * Math.PI / 180;
+            const φ2 = lat2 * Math.PI / 180;
+            const Δφ = (lat2 - lat1) * Math.PI / 180;
+            const Δλ = (lon2 - lon1) * Math.PI / 180;
+
+            const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
+                      Math.cos(φ1) * Math.cos(φ2) *
+                      Math.sin(Δλ/2) * Math.sin(Δλ/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+            return R * c;
+        }
+
+        // 显示打卡动画
+        function showCheckInAnimation() {
+            if (!currentBuilding) return;
+            
+            const flagAnimation = document.getElementById('flagAnimation');
+            
+            // 将建筑经纬度转换为屏幕坐标
+            const point = new BMap.Point(currentBuilding.lng, currentBuilding.lat);
+            const pixel = map.pointToOverlayPixel(point);
+            const mapElement = document.getElementById('chinaMap');
+            const mapRect = mapElement.getBoundingClientRect();
+            const mapWrapper = document.querySelector('.map-wrapper');
+            const wrapperRect = mapWrapper.getBoundingClientRect();
+            
+            // 计算动画位置
+            const left = pixel.x - 20 + (mapRect.left - wrapperRect.left);
+            const top = pixel.y - 60 + (mapRect.top - wrapperRect.top);
+            
+            flagAnimation.style.left = left + 'px';
+            flagAnimation.style.top = top + 'px';
+            flagAnimation.style.display = 'block';
+
+            // 动画结束后隐藏
+            setTimeout(() => {
+                flagAnimation.style.display = 'none';
+            }, 2000);
+        }
+
+        // 关闭成功弹窗
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // 显示打卡列表
+        function showCheckInList() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('请先登录后再查看打卡记录');
+                return;
+            }
+
+            const modal = document.getElementById('checkinListModal');
+            const list = document.getElementById('checkinList');
+            
+            // 显示加载中
+            list.innerHTML = '<div class="empty-list"><i class="fas fa-spinner fa-spin"></i><p>加载中...</p></div>';
+            
+            // 调用后端API获取打卡记录
+            fetch('/api/checkin', {
+                headers: {
+                    'x-auth-token': token
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 清空列表
+                list.innerHTML = '';
+                
+                if (data.success && data.checkIns.length > 0) {
+                    // 生成打卡列表
+                    data.checkIns.forEach(building => {
+                        const li = document.createElement('li');
+                        li.className = 'checkin-item';
+                        li.innerHTML = `
+                            <span class="checkin-item-name">${building.buildingName}</span>
+                            <span class="checkin-item-date">${new Date(building.checkInDate).toLocaleDateString()}</span>
+                        `;
+                        list.appendChild(li);
+                    });
+                } else {
+                    // 显示空列表提示
+                    list.innerHTML = `
+                        <div class="empty-list">
+                            <i class="fas fa-flag"></i>
+                            <p>还没有打卡记录</p>
+                            <p>快去地图上打卡吧！</p>
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('获取打卡记录失败:', error);
+                list.innerHTML = `
+                    <div class="empty-list">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>获取打卡记录失败</p>
+                        <p>请稍后重试</p>
+                    </div>
+                `;
+            });
+            
+            // 显示模态框
+            modal.style.display = 'flex';
+        }
+
+        // 关闭打卡列表
+        function closeCheckInList() {
+            document.getElementById('checkinListModal').style.display = 'none';
+        }
+
+        // 获取用户打卡记录
+        function fetchUserCheckIns() {
+            const token = localStorage.getItem('token');
+            if (!token) return;
+
+            // 调用后端API获取打卡统计
+            fetch('/api/checkin/stats', {
+                headers: {
+                    'x-auth-token': token
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateStats(data.stats);
+                }
+            })
+            .catch(error => {
+                console.error('获取打卡统计失败:', error);
+            });
+        }
+
+        // 更新统计
+        function updateStats(stats) {
+            const totalBuildings = 15; // 总建筑数
+            const visitedCount = stats ? stats.uniqueBuildings : 0;
+            const completionRate = Math.round((visitedCount / totalBuildings) * 100);
+
+            document.getElementById('totalCheckins').textContent = stats ? stats.totalCheckIns : 0;
+            document.getElementById('visitedBuildings').textContent = visitedCount;
+            document.getElementById('completionRate').textContent = completionRate + '%';
+        }
+
+        // ESC键关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('buildingPopup').style.display = 'none';
+                document.getElementById('successModal').style.display = 'none';
+                document.getElementById('checkinListModal').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

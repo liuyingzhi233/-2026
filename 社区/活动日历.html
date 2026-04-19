@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活动日历 - 营造华夏</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4A3520;
+            --secondary-color: #D2B48C;
+            --accent-color: #D4AF37;
+            --text-dark: #3D3229;
+            --text-light: #5C4B37;
+            --bg-light: #F8F0E3;
+            --paper-color: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(74, 53, 32, 0.1);
+            --shadow-md: 0 4px 16px rgba(74, 53, 32, 0.15);
+            --shadow-lg: 0 8px 24px rgba(74, 53, 32, 0.2);
+            --radius-sm: 4px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-base: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background-color: #F5EFE6;
+            background-image: url('../主界面/总背景.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        /* 背景模糊层 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(245, 239, 230, 0.7);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            z-index: -1;
+        }
+
+        .nav-bar {
+            background: linear-gradient(180deg, var(--primary-color) 0%, #3A2918 100%);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-right: auto;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: var(--transition-base);
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn i {
+            font-size: 16px;
+        }
+
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+            transition: var(--transition-base);
+            transform: translateX(-50%);
+        }
+
+        .nav-btn:hover::after {
+            width: 80%;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-family: "Ma Shan Zheng", cursive;
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-description {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-top: 20px;
+        }
+
+        .calendar-container {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3A2918 100%);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .calendar-title {
+            font-family: "Ma Shan Zheng", cursive;
+            font-size: 36px;
+            color: white;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .calendar-nav-btn {
+            background: #503706;
+            color: #f8f6f6;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-size: 20px;
+        }
+
+        .calendar-nav-btn:hover {
+            background: #72550b;
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .calendar-month {
+            font-size: 24px;
+            color: white;
+            font-weight: 600;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .calendar-grid {
+            margin-bottom: 30px;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: 600;
+            color: #333333;
+            padding: 15px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            border-radius: var(--radius-md);
+            font-size: 16px;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .day {
+            padding: 20px;
+            text-align: center;
+            background: #f8f8f8;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-base);
+            position: relative;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px solid transparent;
+        }
+
+        .day:hover {
+            background: #e8e8e8;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+        }
+
+        .day-number {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .day-events {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .day-event {
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 3px;
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: #3D3229;
+        }
+
+        .day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .day.today {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3A2918 100%);
+            color: white;
+            border: 2px solid var(--accent-color);
+        }
+
+        .day.today .day-number {
+            color: white;
+        }
+
+        .day.other-month {
+            color: var(--text-light);
+            opacity: 0.5;
+            background: #E8E0D5;
+        }
+
+        .day.other-month:hover {
+            background: var(--secondary-color);
+        }
+
+        .events-section {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+        }
+
+        .events-section h3 {
+            font-family: "Ma Shan Zheng", cursive;
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .event-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFF0E6 100%);
+            border-radius: var(--radius-md);
+            padding: 25px;
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition-base);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .event-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .event-date-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .event-date-box .day {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .event-date-box .month {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .event-location {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .event-description {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .event-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .event-badge.lecture {
+            background: #E8F4FD;
+            color: #1976D2;
+        }
+
+        .event-badge.tour {
+            background: #F3E5F5;
+            color: #7B1FA2;
+        }
+
+        .event-badge.workshop {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .event-badge.exhibition {
+            background: #E8F5E9;
+            color: #388E3C;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-btn {
+                padding: 0 15px;
+                font-size: 15px;
+            }
+
+            .page-title {
+                font-size: 36px;
+            }
+
+            .calendar-container,
+            .events-section {
+                padding: 20px;
+            }
+
+            .calendar-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .calendar-title {
+                font-size: 28px;
+            }
+
+            .day {
+                padding: 10px;
+                min-height: 70px;
+            }
+
+            .day-number {
+                font-size: 16px;
+            }
+
+            .day-event {
+                font-size: 9px;
+            }
+
+            .event-card {
+                flex-direction: column;
+            }
+
+            .event-date-box {
+                min-width: auto;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="个人中心.html" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                返回个人中心
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1 class="page-title">建筑文化活动日历</h1>
+            <p class="page-description">探索与中国古代建筑相关的精彩文化活动</p>
+        </div>
+
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <h2 class="calendar-title">活动日历</h2>
+                <div class="calendar-nav">
+                    <button class="calendar-nav-btn" onclick="changeMonth(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="calendar-month" id="calendarMonth"></span>
+                    <button class="calendar-nav-btn" onclick="changeMonth(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="calendar-weekdays">
+                    <div class="weekday">日</div>
+                    <div class="weekday">一</div>
+                    <div class="weekday">二</div>
+                    <div class="weekday">三</div>
+                    <div class="weekday">四</div>
+                    <div class="weekday">五</div>
+                    <div class="weekday">六</div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+            </div>
+        </div>
+
+        <div class="events-section">
+            <h3>本月活动</h3>
+            <div class="event-list" id="eventList"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentDate = new Date();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initCalendar();
+        });
+
+        function initCalendar() {
+            updateCalendar();
+        }
+
+        function updateCalendar() {
+            const calendarMonthElement = document.getElementById('calendarMonth');
+            const calendarDaysElement = document.getElementById('calendarDays');
+            const eventListElement = document.getElementById('eventList');
+
+            const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+            calendarMonthElement.textContent = `${currentDate.getFullYear()}年 ${monthNames[currentDate.getMonth()]}`;
+
+            calendarDaysElement.innerHTML = '';
+
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const startDate = new Date(firstDay);
+            startDate.setDate(startDate.getDate() - firstDay.getDay());
+
+            const events = generateCalendarEvents(currentDate);
+
+            for (let i = 0; i < 42; i++) {
+                const date = new Date(startDate);
+                date.setDate(startDate.getDate() + i);
+
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day';
+
+                const today = new Date();
+                if (date.getDate() === today.getDate() && 
+                    date.getMonth() === today.getMonth() && 
+                    date.getFullYear() === today.getFullYear()) {
+                    dayElement.classList.add('today');
+                }
+
+                if (date.getMonth() !== currentDate.getMonth()) {
+                    dayElement.classList.add('other-month');
+                }
+
+                const dateKey = `${date.getMonth() + 1}-${date.getDate()}`;
+                const dayEvents = events.filter(e => e.dateKey === dateKey);
+
+                if (dayEvents.length > 0) {
+                    dayElement.classList.add('has-event');
+                }
+
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = date.getDate();
+                dayElement.appendChild(dayNumber);
+
+                if (dayEvents.length > 0) {
+                    const dayEventsContainer = document.createElement('div');
+                    dayEventsContainer.className = 'day-events';
+                    dayEvents.slice(0, 2).forEach(event => {
+                        const eventElement = document.createElement('div');
+                        eventElement.className = 'day-event';
+                        eventElement.textContent = event.name;
+                        dayEventsContainer.appendChild(eventElement);
+                    });
+                    dayElement.appendChild(dayEventsContainer);
+                }
+
+                dayElement.addEventListener('click', () => selectDate(date));
+                calendarDaysElement.appendChild(dayElement);
+            }
+
+            eventListElement.innerHTML = '';
+            events.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'event-card';
+                eventCard.innerHTML = `
+                    <div class="event-date-box">
+                        <div class="day">${event.day}</div>
+                        <div class="month">${event.month}</div>
+                    </div>
+                    <div class="event-info">
+                        <div class="event-title">${event.name}</div>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${event.location}
+                        </div>
+                        <div class="event-description">${event.description}</div>
+                        <span class="event-badge ${event.type}">${event.typeText}</span>
+                    </div>
+                `;
+                eventListElement.appendChild(eventCard);
+            });
+        }
+
+        function generateCalendarEvents(date) {
+            const month = date.getMonth() + 1;
+            const year = date.getFullYear();
+
+            const eventsData = {
+                1: [
+                    { dateKey: '1-5', day: '5', month: '1月', name: '故宫建筑讲座', location: '北京故宫博物院', description: '深入了解故宫的建筑艺术和历史文化', type: 'lecture', typeText: '讲座' },
+                    { dateKey: '1-15', day: '15', month: '1月', name: '苏州园林导览', location: '苏州拙政园', description: '专业导游带领游览苏州园林，感受江南园林之美', type: 'tour', typeText: '导览' },
+                    { dateKey: '1-25', day: '25', month: '1月', name: '长城保护工作坊', location: '八达岭长城', description: '参与长城保护工作，了解文物保护知识', type: 'workshop', typeText: '工作坊' }
+                ],
+                2: [
+                    { dateKey: '2-8', day: '8', month: '2月', name: '天坛文化体验', location: '北京天坛', description: '体验古代祭天仪式，感受皇家建筑文化', type: 'exhibition', typeText: '体验' },
+                    { dateKey: '2-18', day: '18', month: '2月', name: '颐和园摄影活动', location: '北京颐和园', description: '专业摄影师指导，拍摄颐和园美景', type: 'tour', typeText: '活动' },
+                    { dateKey: '2-28', day: '28', month: '2月', name: '平遥古城研学', location: '山西平遥古城', description: '深度研学平遥古城的建筑与历史文化', type: 'workshop', typeText: '研学' }
+                ],
+                3: [
+                    { dateKey: '3-15', day: '15', month: '3月', name: '故宫建筑讲座', location: '北京故宫博物院', description: '深入了解故宫的建筑艺术和历史文化', type: 'lecture', typeText: '讲座' },
+                    { dateKey: '3-20', day: '20', month: '3月', name: '苏州园林导览', location: '苏州拙政园', description: '专业导游带领游览苏州园林，感受江南园林之美', type: 'tour', typeText: '导览' },
+                    { dateKey: '3-25', day: '25', month: '3月', name: '长城保护工作坊', location: '八达岭长城', description: '参与长城保护工作，了解文物保护知识', type: 'workshop', typeText: '工作坊' }
+                ],
+                4: [
+                    { dateKey: '4-10', day: '10', month: '4月', name: '云冈石窟探秘', location: '山西云冈石窟', description: '探索云冈石窟的艺术瑰宝，了解佛教艺术', type: 'tour', typeText: '探秘' },
+                    { dateKey: '4-20', day: '20', month: '4月', name: '龙门石窟文化日', location: '河南龙门石窟', description: '龙门石窟文化主题活动，体验石窟艺术', type: 'exhibition', typeText: '文化日' },
+                    { dateKey: '4-30', day: '30', month: '4月', name: '黄鹤楼诗词会', location: '湖北黄鹤楼', description: '在黄鹤楼举办诗词会，感受文人雅士情怀', type: 'lecture', typeText: '诗词会' }
+                ],
+                5: [
+                    { dateKey: '5-5', day: '5', month: '5月', name: '布达拉宫文化展', location: '西藏布达拉宫', description: '布达拉宫文化展览，展示藏式建筑艺术', type: 'exhibition', typeText: '展览' },
+                    { dateKey: '5-15', day: '15', month: '5月', name: '莫高窟艺术讲座', location: '甘肃莫高窟', description: '莫高窟艺术讲座，了解敦煌文化', type: 'lecture', typeText: '讲座' },
+                    { dateKey: '5-25', day: '25', month: '5月', name: '乐山大佛导览', location: '四川乐山大佛', description: '专业导览乐山大佛，感受石刻艺术魅力', type: 'tour', typeText: '导览' }
+                ],
+                6: [
+                    { dateKey: '6-8', day: '8', month: '6月', name: '大足石刻研学', location: '重庆大足石刻', description: '深度研学大足石刻，了解晚期石窟艺术', type: 'workshop', typeText: '研学' },
+                    { dateKey: '6-18', day: '18', month: '6月', name: '拙政园荷花节', location: '苏州拙政园', description: '拙政园荷花节，欣赏夏日荷花美景', type: 'exhibition', typeText: '节日' },
+                    { dateKey: '6-28', day: '28', month: '6月', name: '滕王阁诗会', location: '江西滕王阁', description: '在滕王阁举办诗会，传承古典文化', type: 'lecture', typeText: '诗会' }
+                ],
+                7: [
+                    { dateKey: '7-5', day: '5', month: '7月', name: '故宫暑期特展', location: '北京故宫博物院', description: '故宫暑期特别展览，展示珍贵文物', type: 'exhibition', typeText: '特展' },
+                    { dateKey: '7-15', day: '15', month: '7月', name: '长城夜游活动', location: '八达岭长城', description: '长城夜游活动，欣赏长城夜景', type: 'tour', typeText: '夜游' },
+                    { dateKey: '7-25', day: '25', month: '7月', name: '苏州园林夜游', location: '苏州园林', description: '苏州园林夜游活动，感受江南夜景', type: 'tour', typeText: '夜游' }
+                ],
+                8: [
+                    { dateKey: '8-8', day: '8', month: '8月', name: '天坛祭天仪式重现', location: '北京天坛', description: '重现古代祭天仪式，体验皇家文化', type: 'exhibition', typeText: '重现' },
+                    { dateKey: '8-18', day: '18', month: '8月', name: '颐和园荷花节', location: '北京颐和园', description: '颐和园荷花节，欣赏皇家园林荷花', type: 'exhibition', typeText: '节日' },
+                    { dateKey: '8-28', day: '28', month: '8月', name: '平遥古城文化节', location: '山西平遥古城', description: '平遥古城文化节，体验古城文化', type: 'exhibition', typeText: '文化节' }
+                ],
+                9: [
+                    { dateKey: '9-5', day: '5', month: '9月', name: '云冈石窟艺术展', location: '山西云冈石窟', description: '云冈石窟艺术展览，展示石窟艺术', type: 'exhibition', typeText: '展览' },
+                    { dateKey: '9-15', day: '15', month: '9月', name: '龙门石窟摄影大赛', location: '河南龙门石窟', description: '龙门石窟摄影大赛，记录石窟美景', type: 'workshop', typeText: '摄影大赛' },
+                    { dateKey: '9-25', day: '25', month: '9月', name: '黄鹤楼中秋诗会', location: '湖北黄鹤楼', description: '黄鹤楼中秋诗会，共赏明月诗词', type: 'lecture', typeText: '诗会' }
+                ],
+                10: [
+                    { dateKey: '10-5', day: '5', month: '10月', name: '布达拉宫朝圣之旅', location: '西藏布达拉宫', description: '布达拉宫朝圣之旅，感受宗教文化', type: 'tour', typeText: '朝圣' },
+                    { dateKey: '10-15', day: '15', month: '10月', name: '莫高窟文化周', location: '甘肃莫高窟', description: '莫高窟文化周活动，深入了解敦煌文化', type: 'exhibition', typeText: '文化周' },
+                    { dateKey: '10-25', day: '25', month: '10月', name: '乐山大佛文化节', location: '四川乐山大佛', description: '乐山大佛文化节，体验石刻文化', type: 'exhibition', typeText: '文化节' }
+                ],
+                11: [
+                    { dateKey: '11-8', day: '8', month: '11月', name: '大足石刻艺术展', location: '重庆大足石刻', description: '大足石刻艺术展览，展示石刻艺术', type: 'exhibition', typeText: '展览' },
+                    { dateKey: '11-18', day: '18', month: '11月', name: '拙政园秋色摄影', location: '苏州拙政园', description: '拙政园秋色摄影活动，捕捉秋日美景', type: 'workshop', typeText: '摄影' },
+                    { dateKey: '11-28', day: '28', month: '11月', name: '滕王阁文化讲座', location: '江西滕王阁', description: '滕王阁文化讲座，了解名楼历史', type: 'lecture', typeText: '讲座' }
+                ],
+                12: [
+                    { dateKey: '12-5', day: '5', month: '12月', name: '故宫冬季特展', location: '北京故宫博物院', description: '故宫冬季特别展览，展示冬季文物', type: 'exhibition', typeText: '特展' },
+                    { dateKey: '12-15', day: '15', month: '12月', name: '长城冰雪节', location: '八达岭长城', description: '长城冰雪节，体验冰雪长城', type: 'exhibition', typeText: '冰雪节' },
+                    { dateKey: '12-25', day: '25', month: '12月', name: '苏州园林冬景', location: '苏州园林', description: '苏州园林冬景游览，感受冬日园林', type: 'tour', typeText: '游览' }
+                ]
+            };
+
+            return eventsData[month] || [];
+        }
+
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            updateCalendar();
+        }
+
+        function selectDate(date) {
+            console.log('Selected date:', date);
+        }
+    </script>
+</body>
+</html>

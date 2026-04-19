@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古建筑旅游攻略 - 营造华夏</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #D4AF37;
+            --text-dark: #2C2416;
+            --text-light: #5C4B37;
+            --paper-color: #F9F5F0;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 2px 8px rgba(139, 69, 19, 0.1);
+            --shadow-md: 0 4px 16px rgba(139, 69, 19, 0.15);
+            --transition-base: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: var(--paper-color);
+            background-image: url('../华夏筑影/图片集/背景.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(249, 245, 240, 0.7);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            z-index: -1;
+        }
+
+        /* 导航栏 */
+        .nav-bar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6B3510 100%);
+            color: white;
+            padding: 0 30px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: var(--transition-base);
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn i {
+            font-size: 16px;
+        }
+
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+            transition: var(--transition-base);
+            transform: translateX(-50%);
+        }
+
+        .nav-btn:hover::after {
+            width: 80%;
+        }
+
+        /* 主内容区 */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-family: "Ma Shan Zheng", cursive;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .page-description {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 攻略列表 */
+        .travel-guide-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* 攻略卡片 */
+        .guide-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .guide-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .guide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-base);
+        }
+
+        .guide-card:hover .guide-image img {
+            transform: scale(1.05);
+        }
+
+        .guide-content {
+            padding: 25px;
+        }
+
+        .guide-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .guide-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .guide-description {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .guide-highlights {
+            margin-bottom: 20px;
+        }
+
+        .guide-highlights h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .highlight-item i {
+            color: var(--primary-color);
+            margin-top: 4px;
+        }
+
+        .guide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--secondary-color);
+        }
+
+        .guide-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .guide-tag {
+            background: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+        }
+
+        .guide-more {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition-base);
+        }
+
+        .guide-more:hover {
+            background: #7A1D26;
+            transform: translateY(-2px);
+        }
+
+        /* 旅游小贴士 */
+        .travel-tips {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6B3510 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 50px;
+        }
+
+        .tips-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tips-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .tip-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-item p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* 模态框样式 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: var(--paper-color);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6B3510 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition-base);
+        }
+
+        .modal-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body .detail-summary {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-body h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: var(--primary-color);
+        }
+
+        .modal-body ul {
+            margin: 10px 0 20px 20px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .modal-body ul ul {
+            margin: 5px 0 10px 20px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #E0E0E0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition-base);
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6B3510 100%);
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0 15px;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+            
+            .nav-btn {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+            
+            .main-container {
+                padding: 20px 15px;
+            }
+            
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .travel-guide-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .travel-tips {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="个人中心.html" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                返回个人中心
+            </a>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">
+                热门古建筑旅游攻略
+            </h1>
+            <p class="page-description">探索中国古代建筑的魅力，获取最实用的旅游指南</p>
+        </div>
+
+        <!-- 攻略列表 -->
+        <div class="travel-guide-list">
+            <!-- 故宫博物院攻略 -->
+            <div class="guide-card">
+                <div class="guide-image">
+                    <img src="../华夏筑影/图片集/故宫.jpg" alt="故宫博物院">
+                </div>
+                <div class="guide-content">
+                    <h3 class="guide-title">故宫博物院</h3>
+                    <div class="guide-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>北京 · 明清皇家宫殿</span>
+                    </div>
+                    <p class="guide-description">
+                        故宫博物院是中国明清两代的皇家宫殿，旧称紫禁城，是中国乃至世界上保存最完整、规模最大的木质结构古建筑群。
+                    </p>
+                    <div class="guide-highlights">
+                        <h4>游览亮点：</h4>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>太和殿：明清皇帝举行大典的地方</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>乾清宫：清代皇帝居住的正宫</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>御花园：皇家园林，供皇帝和后妃游乐</span>
+                        </div>
+                    </div>
+                    <div class="guide-footer">
+                        <div class="guide-tags">
+                            <span class="guide-tag">世界遗产</span>
+                            <span class="guide-tag">皇家建筑</span>
+                            <span class="guide-tag">必游景点</span>
+                        </div>
+                        <button class="guide-more">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 长城攻略 -->
+            <div class="guide-card">
+                <div class="guide-image">
+                    <img src="../华夏筑影/图片集/长城.jpg" alt="长城">
+                </div>
+                <div class="guide-content">
+                    <h3 class="guide-title">长城</h3>
+                    <div class="guide-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>北京 · 世界文化遗产</span>
+                    </div>
+                    <p class="guide-description">
+                        长城是中国古代的伟大防御工程，是世界上最伟大的建筑之一，也是世界文化遗产。
+                    </p>
+                    <div class="guide-highlights">
+                        <h4>游览亮点：</h4>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>八达岭长城：最具代表性的段落</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>慕田峪长城：风景秀丽，游客较少</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>司马台长城：保留原始风貌，险峻壮观</span>
+                        </div>
+                    </div>
+                    <div class="guide-footer">
+                        <div class="guide-tags">
+                            <span class="guide-tag">世界遗产</span>
+                            <span class="guide-tag">军事防御</span>
+                            <span class="guide-tag">户外徒步</span>
+                        </div>
+                        <button class="guide-more">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 苏州园林攻略 -->
+            <div class="guide-card">
+                <div class="guide-image">
+                    <img src="../华夏筑影/图片集/苏州园林.jpg" alt="苏州园林">
+                </div>
+                <div class="guide-content">
+                    <h3 class="guide-title">苏州园林</h3>
+                    <div class="guide-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>江苏 · 古典园林代表作</span>
+                    </div>
+                    <p class="guide-description">
+                        苏州园林是中国古典园林的杰出代表，以其精美的设计、巧妙的布局和深厚的文化底蕴闻名于世。
+                    </p>
+                    <div class="guide-highlights">
+                        <h4>游览亮点：</h4>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>拙政园：苏州最大的古典园林</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>留园：以奇石闻名，布局精巧</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>网师园：小巧玲珑，意境深远</span>
+                        </div>
+                    </div>
+                    <div class="guide-footer">
+                        <div class="guide-tags">
+                            <span class="guide-tag">世界遗产</span>
+                            <span class="guide-tag">古典园林</span>
+                            <span class="guide-tag">文化艺术</span>
+                        </div>
+                        <button class="guide-more">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 莫高窟攻略 -->
+            <div class="guide-card">
+                <div class="guide-image">
+                    <img src="../华夏筑影/图片集/莫高窟.jpg" alt="莫高窟">
+                </div>
+                <div class="guide-content">
+                    <h3 class="guide-title">莫高窟</h3>
+                    <div class="guide-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>甘肃 · 佛教艺术宝库</span>
+                    </div>
+                    <p class="guide-description">
+                        莫高窟是中国四大石窟之一，以其丰富的壁画和彩塑闻名于世，是研究中国古代艺术的重要宝库。
+                    </p>
+                    <div class="guide-highlights">
+                        <h4>游览亮点：</h4>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>壁画艺术：保存了大量唐代至元代的壁画</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>彩塑：形态各异的佛像和菩萨像</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>藏经洞：发现大量古代文献和艺术品</span>
+                        </div>
+                    </div>
+                    <div class="guide-footer">
+                        <div class="guide-tags">
+                            <span class="guide-tag">世界遗产</span>
+                            <span class="guide-tag">佛教艺术</span>
+                            <span class="guide-tag">历史文化</span>
+                        </div>
+                        <button class="guide-more">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 布达拉宫攻略 -->
+            <div class="guide-card">
+                <div class="guide-image">
+                    <img src="../华夏筑影/图片集/布达拉宫.jpg" alt="布达拉宫">
+                </div>
+                <div class="guide-content">
+                    <h3 class="guide-title">布达拉宫</h3>
+                    <div class="guide-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>西藏 · 藏式建筑精华</span>
+                    </div>
+                    <p class="guide-description">
+                        布达拉宫是西藏最具代表性的建筑，是藏传佛教的圣地，也是世界上海拔最高的古代宫殿。
+                    </p>
+                    <div class="guide-highlights">
+                        <h4>游览亮点：</h4>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>红宫：存放历代达赖喇嘛灵塔</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>白宫：达赖喇嘛的起居和办公场所</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>金顶：由黄金和珠宝装饰的屋顶</span>
+                        </div>
+                    </div>
+                    <div class="guide-footer">
+                        <div class="guide-tags">
+                            <span class="guide-tag">世界遗产</span>
+                            <span class="guide-tag">藏式建筑</span>
+                            <span class="guide-tag">宗教圣地</span>
+                        </div>
+                        <button class="guide-more">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 颐和园攻略 -->
+            <div class="guide-card">
+                <div class="guide-image">
+                    <img src="../华夏筑影/图片集/颐和园.jpg" alt="颐和园">
+                </div>
+                <div class="guide-content">
+                    <h3 class="guide-title">颐和园</h3>
+                    <div class="guide-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>北京 · 皇家园林</span>
+                    </div>
+                    <p class="guide-description">
+                        颐和园是中国现存规模最大、保存最完整的皇家园林，被誉为皇家园林博物馆。
+                    </p>
+                    <div class="guide-highlights">
+                        <h4>游览亮点：</h4>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>佛香阁：全园的中心建筑</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>长廊：世界上最长的画廊</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <span>昆明湖：仿杭州西湖建造</span>
+                        </div>
+                    </div>
+                    <div class="guide-footer">
+                        <div class="guide-tags">
+                            <span class="guide-tag">世界遗产</span>
+                            <span class="guide-tag">皇家园林</span>
+                            <span class="guide-tag">自然风光</span>
+                        </div>
+                        <button class="guide-more">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 旅游小贴士 -->
+        <div class="travel-tips">
+            <h2 class="tips-title">
+                <i class="fas fa-lightbulb"></i>
+                旅游小贴士
+            </h2>
+            <div class="tips-content">
+                <div class="tip-item">
+                    <h4>
+                        <i class="fas fa-clock"></i>
+                        最佳游览时间
+                    </h4>
+                    <p>春季（4-5月）和秋季（9-10月）是游览古建筑的最佳季节，气候适宜，景色优美。</p>
+                </div>
+                <div class="tip-item">
+                    <h4>
+                        <i class="fas fa-ticket-alt"></i>
+                        门票信息
+                    </h4>
+                    <p>大多数古建筑景点需要提前预约门票，建议通过官方渠道购买，避免现场排队。</p>
+                </div>
+                <div class="tip-item">
+                    <h4>
+                        <i class="fas fa-map-marked"></i>
+                        交通指南
+                    </h4>
+                    <p>建议使用公共交通工具前往，或选择包车服务。部分景点周边停车位有限。</p>
+                </div>
+                <div class="tip-item">
+                    <h4>
+                        <i class="fas fa-camera"></i>
+                        摄影建议
+                    </h4>
+                    <p>早晨和黄昏是拍摄古建筑的黄金时间，光线柔和，能展现建筑的美感。</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 旅游攻略详情数据
+        const guideDetails = {
+            "故宫博物院": {
+                title: "故宫博物院（北京）",
+                content: `
+                    <p class="detail-summary">明清皇宫，世界最大木质宫殿群，必须提前 7 天预约。</p>
+                    <h4>1. 核心信息</h4>
+                    <ul>
+                        <li>门票：旺季（4.1-10.31）60 元；淡季（11.1-3.31）40 元。珍宝馆、钟表馆各 30 元（强烈建议购买）。</li>
+                        <li>预约：唯一渠道为 故宫博物院 小程序，提前 7 天晚 8 点抢票，周一闭馆。</li>
+                        <li>开放：8:30-17:00（16:00 停止入园）。</li>
+                        <li>交通：地铁 1 号线天安门东 / 西站，步行至 午门（唯一入口）。</li>
+                    </ul>
+                    <h4>2. 精华路线（3-4 小时）</h4>
+                    <p>午门 → 太和殿 → 中和殿 → 保和殿 → 乾清宫 → 交泰殿 → 坤宁宫 → 珍宝馆（九龙壁） → 钟表馆 → 御花园 → 神武门（出口）</p>
+                    <h4>3. 必看亮点</h4>
+                    <ul>
+                        <li>太和殿："金銮殿"，皇权象征。</li>
+                        <li>珍宝馆：金瓯永固杯、点翠凤冠。</li>
+                        <li>钟表馆：11:00/14:00 有机械钟表演。</li>
+                        <li>慈宁宫：雕塑馆，秋季银杏配红墙出片。</li>
+                    </ul>
+                    <h4>4. 避坑贴士</h4>
+                    <ul>
+                        <li>全程单向游览，不走回头路。</li>
+                        <li>自带水和干粮，园内餐饮较贵。</li>
+                        <li>穿舒适鞋，全程步行约 3-5 公里。</li>
+                    </ul>
+                `
+            },
+            "长城": {
+                title: "长城（北京段）",
+                content: `
+                    <p class="detail-summary">世界七大奇迹，推荐 八达岭（经典）、慕田峪（人少）、司马台（夜游）。</p>
+                    <h4>1. 八达岭长城（最经典）</h4>
+                    <ul>
+                        <li>门票：旺季 45 元，淡季 40 元。</li>
+                        <li>交通：</li>
+                        <ul>
+                            <li>高铁：清河站 / 北京北站 → 八达岭长城站（25 分钟，约 26 元）。</li>
+                            <li>公交：德胜门 877 路（12 元，直达）。</li>
+                        </ul>
+                        <li>路线（2-3 小时）：</li>
+                        <ul>
+                            <li>轻松线：缆车上北 7 楼 → 北 8 楼（好汉坡） → 缆车下（适合老人小孩）。</li>
+                            <li>经典线：北 1 楼 → 北 4 楼 → 北 8 楼（最高点）。</li>
+                            <li>小众线：走南线（南 1 - 南 4 楼），人少景美。</li>
+                        </ul>
+                    </ul>
+                    <h4>2. 慕田峪长城（最美）</h4>
+                    <ul>
+                        <li>特色：植被覆盖率 90%，索道 + 滑道好玩。</li>
+                        <li>交通：市区直通车或自驾约 1.5 小时。</li>
+                        <li>玩法：索道上，滑道下，体验感强。</li>
+                    </ul>
+                    <h4>3. 通用贴士</h4>
+                    <ul>
+                        <li>最佳时间：早 8 点前或下午 3 点后，避开人流。</li>
+                        <li>装备：防滑运动鞋、防晒、水、少量零食。</li>
+                        <li>拍照：北 8 楼、敌楼窗口、慕田峪 14-16 号敌楼视野佳。</li>
+                    </ul>
+                `
+            },
+            "苏州园林": {
+                title: "苏州园林（苏州）",
+                content: `
+                    <p class="detail-summary">咫尺之内再造乾坤，首推 拙政园、留园、狮子林。</p>
+                    <h4>1. 核心信息（2026）</h4>
+                    <ul>
+                        <li>拙政园：旺季 80 元，淡季 70 元（最大、最经典）。</li>
+                        <li>留园：旺季 55 元，淡季 45 元（建筑细节极致）。</li>
+                        <li>狮子林：40 元（假山迷宫，亲子首选）。</li>
+                        <li>预约：苏州园林旅游 公众号，提前 1-7 天 预约，现场不售票。</li>
+                        <li>最佳时间：7:30 开园即入，人最少。</li>
+                    </ul>
+                    <h4>2. 一日精华路线</h4>
+                    <p>拙政园（2h）→ 苏州博物馆（免费，需预约）→ 狮子林（1h）→ 平江路（午餐）→ 留园（1.5h）</p>
+                    <h4>3. 必看亮点</h4>
+                    <ul>
+                        <li>拙政园：与谁同坐轩（扇形窗景）、小飞虹（廊桥倒影）、远香堂（夏季赏荷）。</li>
+                        <li>留园：冠云峰（太湖石三绝）、五峰仙馆、光影回廊。</li>
+                        <li>狮子林：假山迷宫，9 条路线 21 个洞口。</li>
+                    </ul>
+                    <h4>4. 穿搭与美食</h4>
+                    <ul>
+                        <li>穿搭：汉服、新中式长裙，白墙黛瓦前超上镜。</li>
+                        <li>美食：平江路 / 山塘街吃苏式汤面、松鼠桂鱼、梅花糕。</li>
+                    </ul>
+                `
+            },
+            "莫高窟": {
+                title: "莫高窟（敦煌）",
+                content: `
+                    <p class="detail-summary">沙漠中的艺术宝库，A 类票需提前 7 天预约，含数字电影 + 8 个洞窟。</p>
+                    <h4>1. 核心信息</h4>
+                    <ul>
+                        <li>门票：</li>
+                        <ul>
+                            <li>A 类票（238 元）：含数字中心 2 场电影 + 8 个洞窟 + 往返大巴（必选）。</li>
+                            <li>B 类票（100 元）：仅 4 个洞窟（应急）。</li>
+                        </ul>
+                        <li>预约：莫高窟参观预约网 公众号，提前 7 天 抢票。</li>
+                        <li>开放：旺季（4-11 月）8:00-18:00；淡季 9:00-17:30。</li>
+                        <li>交通：敦煌站打车约 30 元到数字展示中心，换乘景区大巴。</li>
+                    </ul>
+                    <h4>2. 参观流程（约 3-4 小时）</h4>
+                    <p>数字中心：先看《千年莫高》《梦幻佛宫》（球幕）→ 景区大巴：前往莫高窟洞窟区 → 洞窟参观：跟随讲解员，严禁拍照、触摸、打闪光灯。</p>
+                    <h4>3. 必看洞窟</h4>
+                    <ul>
+                        <li>96 窟（九层楼）：莫高窟标志，弥勒大佛。</li>
+                        <li>17 窟（藏经洞）：文物发现地。</li>
+                        <li>148 窟：涅槃卧佛。</li>
+                        <li>特窟推荐：45 窟（盛唐彩塑）、257 窟（九色鹿）。</li>
+                    </ul>
+                    <h4>4. 周边联动</h4>
+                    <ul>
+                        <li>鸣沙山月牙泉（必去）：门票 110 元，三天有效，看日落、骑骆驼。</li>
+                        <li>沙洲夜市：吃驴肉黄面、杏皮水。</li>
+                    </ul>
+                `
+            },
+            "布达拉宫": {
+                title: "布达拉宫（拉萨）",
+                content: `
+                    <p class="detail-summary">世界屋脊的明珠，提前 10 天预约，注意高反。</p>
+                    <h4>1. 核心信息</h4>
+                    <ul>
+                        <li>门票：旺季（5-10 月）200 元；淡季（11-4 月）100 元；12-3 月 15 日免费（需预约）。</li>
+                        <li>预约：布达拉宫票务预订系统 小程序，提前 10 天 8:30 抢票。</li>
+                        <li>开放：9:00-16:00，周一闭馆。</li>
+                        <li>交通：拉萨市区打车约 15 元到南门（散客入口）。</li>
+                    </ul>
+                    <h4>2. 精华路线（2.5-3 小时，单向）</h4>
+                    <p>南门 → 雪城 → 之字形石阶 → 德央夏广场 → 白宫（东大殿） → 红宫（五世达赖灵塔殿） → 金顶 → 西门出</p>
+                    <h4>3. 高反与贴士</h4>
+                    <ul>
+                        <li>高反预防：初到拉萨先适应 1-2 天，不剧烈运动，多喝水。</li>
+                        <li>宫内禁忌：严禁拍照，顺时针参观，不指佛像。</li>
+                        <li>装备：保暖衣物、防晒、墨镜、防滑鞋。</li>
+                    </ul>
+                `
+            },
+            "颐和园": {
+                title: "颐和园（北京）",
+                content: `
+                    <p class="detail-summary">中国现存最大皇家园林，联票更划算，必登佛香阁。</p>
+                    <h4>1. 核心信息</h4>
+                    <ul>
+                        <li>门票：旺季 30 元，联票 60 元（含园中园）；淡季 20 元，联票 50 元。</li>
+                        <li>预约：颐和园 公众号实名预约。</li>
+                        <li>开放：旺季 6:30-18:00；淡季 7:00-17:00。</li>
+                        <li>交通：地铁 4 号线北宫门站（近北宫门）、西苑站（近东宫门）。</li>
+                    </ul>
+                    <h4>2. 精华路线（3 小时）</h4>
+                    <p>北宫门 → 苏州街 → 四大部洲 → 佛香阁 → 长廊 → 石舫 → 十七孔桥 → 新建宫门出</p>
+                    <h4>3. 必看亮点</h4>
+                    <ul>
+                        <li>佛香阁：俯瞰昆明湖与十七孔桥全景。</li>
+                        <li>长廊：728 米，绘有 14000 余幅彩画。</li>
+                        <li>十七孔桥：冬至前后下午可见 "金光穿洞" 奇观。</li>
+                        <li>画中游：乾隆梦中楼阁，网红打卡点。</li>
+                    </ul>
+                    <h4>4. 体验项目</h4>
+                    <ul>
+                        <li>游船：石舫至南湖岛，单程约 40 元，省力看湖景。</li>
+                        <li>冰场：冬季湖面结冰时开放，体验皇家冰嬉。</li>
+                    </ul>
+                `
+            }
+        };
+
+        // 创建详情模态框
+        function createDetailModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.id = 'detailModal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modalTitle"></h3>
+                        <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+                    </div>
+                    <div class="modal-body" id="modalContent">
+                    </div>
+                    <div class="modal-footer">
+                        <button class="modal-btn confirm" onclick="closeDetailModal()">关闭</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 显示详情模态框
+        function showDetailModal(title) {
+            const modal = document.getElementById('detailModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            if (guideDetails[title]) {
+                modalTitle.textContent = guideDetails[title].title;
+                modalContent.innerHTML = guideDetails[title].content;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // 关闭详情模态框
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 旅游攻略详情查看功能
+        document.querySelectorAll('.guide-more').forEach(button => {
+            button.addEventListener('click', function() {
+                const guideTitle = this.closest('.guide-card').querySelector('.guide-title').textContent;
+                showDetailModal(guideTitle);
+            });
+        });
+
+        // 页面加载完成后创建模态框
+        window.onload = function() {
+            createDetailModal();
+        };
+    </script>
+</body>
+</html>

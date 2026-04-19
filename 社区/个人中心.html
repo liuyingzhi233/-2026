@@ -1,0 +1,4802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区 - 营造华夏</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #D4C4B0;
+            --accent-color: #B8860B;
+            --text-dark: #2C2416;
+            --text-light: #6B5B4F;
+            --bg-light: #F5F0E8;
+            --paper-color: #FDF8F0;
+            --shadow-sm: 0 2px 8px rgba(44, 36, 22, 0.08);
+            --shadow-md: 0 4px 16px rgba(44, 36, 22, 0.12);
+            --shadow-lg: 0 8px 24px rgba(44, 36, 22, 0.15);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --transition-base: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background-color: #E8DCC8;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E"),
+                linear-gradient(135deg, #E8DCC8 0%, #D4C4B0 50%, #C9B8A3 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* 导航栏 */
+        .nav-bar {
+            background: linear-gradient(180deg, #3D3229 0%, #2C2416 100%);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(44, 36, 22, 0.3);
+            border-bottom: 2px solid #B8860B;
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-right: auto;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: var(--transition-base);
+        }
+
+        .nav-btn:last-child {
+            border-right: none;
+        }
+
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+            transition: var(--transition-base);
+            transform: translateX(-50%);
+        }
+
+        .nav-btn:hover {
+            color: var(--secondary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn:hover::after {
+            width: 80%;
+        }
+
+        .nav-btn.active {
+            color: var(--secondary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn.active::after {
+            width: 80%;
+        }
+
+        /* 左侧隐藏式个人面板 */
+        .side-panel {
+            position: fixed;
+            left: -320px;
+            top: 70px;
+            width: 320px;
+            height: calc(100vh - 70px);
+            background: var(--paper-color);
+            box-shadow: var(--shadow-lg);
+            z-index: 99;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            border-right: 2px solid var(--accent-color);
+        }
+
+        .side-panel.active {
+            left: 0;
+        }
+
+        .panel-trigger {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 100px;
+            background: linear-gradient(180deg, var(--primary-color), #A52A2A);
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+            z-index: 98;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-base);
+            box-shadow: var(--shadow-md);
+        }
+
+        .panel-trigger:hover {
+            width: 25px;
+        }
+
+        .panel-trigger i {
+            color: white;
+            font-size: 12px;
+        }
+
+        .panel-content {
+            padding: 30px 25px;
+        }
+
+        .panel-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: block;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .panel-name {
+            text-align: center;
+            font-size: 24px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .panel-phone {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .panel-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid var(--secondary-color);
+            border-bottom: 1px solid var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .stat-item p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .panel-menu {
+            list-style: none;
+        }
+
+        .panel-menu li {
+            padding: 12px 15px;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            margin-bottom: 5px;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-menu li:hover {
+            background: var(--secondary-color);
+        }
+
+        .panel-menu li.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .panel-menu li i {
+            width: 20px;
+        }
+
+        .admin-entry {
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+            border: 1px solid #FFD54F;
+            color: #F57C00 !important;
+        }
+
+        .admin-entry:hover {
+            background: linear-gradient(135deg, #FFECB3 0%, #FFE082 100%);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: var(--transition-base);
+        }
+
+        .logout-btn:hover {
+            background: #A52A2A;
+        }
+
+        /* 主内容区 */
+        .main-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            padding-left: 40px;
+        }
+
+        /* 发帖区 */
+        .post-editor {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--secondary-color);
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2000;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: none;
+        }
+
+        /* 遮罩层 */
+        .post-editor-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        /* 浮动发帖按钮 */
+        .floating-post-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #7A1D26 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 16px rgba(157, 41, 51, 0.4);
+            transition: var(--transition-base);
+            z-index: 1000;
+        }
+
+        .floating-post-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(157, 41, 51, 0.5);
+        }
+
+        .floating-post-btn:active {
+            transform: scale(0.95);
+        }
+
+        .editor-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .close-editor-btn {
+            background: var(--secondary-color);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            transition: var(--transition-base);
+            margin-left: auto;
+        }
+
+        .close-editor-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .editor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .editor-title-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-family: inherit;
+            transition: var(--transition-base);
+        }
+
+        .editor-title-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .editor-content {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 15px;
+            transition: var(--transition-base);
+        }
+
+        .editor-content:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .editor-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tag-input {
+            padding: 8px 12px;
+            border: 1px dashed var(--secondary-color);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            width: 150px;
+        }
+
+        .tag-badge {
+            background: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tag-badge .remove-tag {
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        .tag-badge .remove-tag:hover {
+            opacity: 1;
+        }
+
+        .editor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-tools {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tool-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 18px;
+            transition: var(--transition-base);
+        }
+
+        .tool-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* 表情选择器 */
+        .emoji-picker {
+            background: var(--paper-color);
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .emoji-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-base);
+        }
+
+        .emoji-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        /* 图片上传预览 */
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin: 10px 0;
+            border-radius: var(--radius-md);
+        }
+
+        .publish-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-family: inherit;
+        }
+
+        .publish-btn:hover {
+            background: #A52A2A;
+            transform: translateY(-2px);
+        }
+
+        .publish-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 话题广场标题 */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-tab {
+            padding: 8px 20px;
+            background: var(--paper-color);
+            border: 1px solid var(--secondary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* 搜索栏 */
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        /* 轮播卡片模块 */
+        .carousel-module {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            height: 350px;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-inner {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-item {
+            flex: 0 0 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* 地图打卡卡片 */
+        .map-checkin-card {
+            background: linear-gradient(135deg, #8B0000 0%, #A52A2A 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+        }
+
+        .map-checkin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20style%20map%20background%2C%20traditional%20paper%20texture%2C%20subtle%20pattern&image_size=landscape_16_9');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .map-checkin-card .card-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-checkin-card .map-checkin-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            margin-top: 0;
+        }
+
+        .map-checkin-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .map-checkin-description {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .card-action-btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B0000;
+            border: none;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-base);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .card-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 215, 0, 0.4);
+        }
+
+        .map-checkin-card .card-action-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        /* 活动日历卡片 */
+        .calendar-card {
+            background: linear-gradient(135deg, #2C2416 0%, #3D3229 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+        }
+
+        .calendar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20calendar%20background%2C%20traditional%20pattern%2C%20subtle%20texture&image_size=landscape_16_9');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .calendar-card .card-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calendar-card .card-action-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        /* 旅游推荐卡片 */
+        .travel-card {
+            background: linear-gradient(135deg, #1E3A5F 0%, #2C5282 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+        }
+
+        .travel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('图片集/图片1.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .travel-card .card-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-image {
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .travel-card .card-action-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        .travel-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .travel-description {
+            color: rgba(255,255,255,0.8);
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .route-planner {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .route-planner h4 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .route-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .route-inputs input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+        }
+
+        .route-inputs input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .route-inputs button {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B0000;
+            border: none;
+            padding: 0 20px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .route-inputs button:hover {
+            transform: translateY(-2px);
+        }
+
+        .route-result {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            min-height: 100px;
+        }
+
+        .route-result p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+        }
+
+        .travel-preview {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* 智能路线规划卡片 */
+        .route-card {
+            background: linear-gradient(135deg, #1E5631 0%, #2D7A4A 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+        }
+
+        .route-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20road%20map%20background%2C%20traditional%20style%2C%20green%20tones%2C%20subtle%20pattern&image_size=landscape_16_9');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .route-card .card-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .route-card .card-action-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        .route-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .route-description {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .route-planner-panel {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .route-input-group {
+            margin-bottom: 15px;
+        }
+
+        .route-input-group label {
+            display: block;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .route-input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        .route-input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .route-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .route-option {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .route-option input {
+            display: none;
+        }
+
+        .route-option span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 14px;
+            transition: var(--transition-base);
+        }
+
+        .route-option input:checked + span {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-color: #FFD700;
+            color: #1E5631;
+        }
+
+        .route-plan-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #1E5631;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition-base);
+        }
+
+        .route-plan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 215, 0, 0.4);
+        }
+
+        .route-result-panel {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            min-height: 120px;
+        }
+
+        .route-placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* 智能天气系统卡片 */
+        .weather-card {
+            background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+        }
+
+        .weather-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20sky%20clouds%20background%2C%20traditional%20style%2C%20blue%20tones%2C%20peaceful&image_size=landscape_16_9');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .weather-card .card-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .weather-card .card-action-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        .weather-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .weather-description {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .weather-search-panel {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .weather-input-group {
+            flex: 1;
+        }
+
+        .weather-input-group label {
+            display: block;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .weather-input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        .weather-input-group select option {
+            background: #357ABD;
+            color: white;
+        }
+
+        .weather-query-btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #357ABD;
+            border: none;
+            padding: 0 25px;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-base);
+            align-self: flex-end;
+            height: 46px;
+        }
+
+        .weather-query-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 215, 0, 0.4);
+        }
+
+        .weather-display-panel {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .weather-icon {
+            font-size: 60px;
+            color: #FFD700;
+        }
+
+        .weather-temp {
+            font-size: 48px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .weather-desc {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+        }
+
+        .weather-details {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .weather-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+        }
+
+        .weather-detail-item i {
+            color: #FFD700;
+        }
+
+        .weather-suggestion {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .weather-suggestion i {
+            color: #FFD700;
+            font-size: 18px;
+        }
+
+        /* 建筑诗文欣赏卡片 */
+        .poetry-card {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+        }
+
+        .poetry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('图片集/图片1.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .poetry-card .card-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .poetry-card .card-action-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        .poetry-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .poetry-description {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .poetry-preview {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .poetry-quote {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .poetry-text {
+            color: white;
+            font-size: 22px;
+            font-style: italic;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+        }
+
+        .poetry-author {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        /* 功能预览样式 */
+        .feature-preview {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-icons {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .feature-icon-item i {
+            font-size: 36px;
+            color: #FFD700;
+        }
+
+        .feature-icon-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .feature-desc {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* 天气预览样式 */
+        .weather-preview-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .weather-preview-main i {
+            font-size: 60px;
+            color: #FFD700;
+        }
+
+        .weather-preview-main .temp {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .weather-preview-main .city {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .travel-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(10px);
+            transition: var(--transition-base);
+        }
+
+        .travel-item:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .travel-image {
+            width: 100px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .travel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .travel-info h4 {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .travel-info p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .calendar-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .calendar-description {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .calendar-preview {
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-month {
+            color: var(--secondary-color);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calendar-nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: var(--transition-base);
+        }
+
+        .calendar-nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .calendar-events {
+            color: white;
+            font-size: 14px;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-date {
+            background: var(--accent-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            margin-right: 12px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .event-name {
+            flex: 1;
+        }
+
+        /* 轮播控制 */
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-dark);
+            transition: var(--transition-base);
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .carousel-control:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .carousel-control.prev {
+            left: 20px;
+        }
+
+        .carousel-control.next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .indicator.active {
+            background: white;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .carousel-module {
+                height: 300px;
+            }
+            
+            .map-checkin-card,
+            .calendar-card {
+                padding: 25px;
+            }
+            
+            .travel-card {
+                padding: 25px;
+            }
+            
+            .travel-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .travel-image {
+                width: 100%;
+                max-width: 150px;
+                margin: 0 auto;
+            }
+            
+            .travel-card .card-action-btn {
+                bottom: 25px;
+                right: 25px;
+            }
+            
+            .map-checkin-title,
+            .calendar-title {
+                font-size: 24px;
+            }
+            
+            .map-checkin-description,
+            .calendar-description {
+                font-size: 16px;
+            }
+            
+            .carousel-control {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+            
+            .carousel-control.prev {
+                left: 10px;
+            }
+            
+            .carousel-control.next {
+                right: 10px;
+            }
+            
+            .floating-post-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .post-editor {
+                width: 95%;
+                max-width: none;
+                padding: 20px;
+            }
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--paper-color);
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            padding: 0 15px;
+            transition: var(--transition-base);
+        }
+
+        .search-input-wrapper:focus-within {
+            border-color: var(--primary-color);
+        }
+
+        .search-icon {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .search-input-wrapper input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .search-input-wrapper input::placeholder {
+            color: var(--text-light);
+        }
+
+        .search-clear {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 5px;
+            transition: var(--transition-base);
+        }
+
+        .search-clear:hover {
+            color: var(--primary-color);
+        }
+
+        /* 帖子卡片 */
+        .post-card {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--secondary-color);
+            transition: var(--transition-base);
+        }
+
+        .post-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .post-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .post-author-info {
+            flex: 1;
+        }
+
+        .post-author-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .post-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .post-title {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .post-title:hover {
+            color: var(--primary-color);
+        }
+
+        .post-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .post-content:hover {
+            color: var(--text-light);
+        }
+
+        .post-images {
+            margin: 15px 0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition-base);
+        }
+
+        .post-image:hover {
+            transform: scale(1.02);
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .post-tag {
+            background: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition-base);
+        }
+
+        .post-tag:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--secondary-color);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-base);
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .action-btn.liked {
+            color: #E74C3C;
+        }
+
+        .action-btn.collected {
+            color: #F39C12;
+        }
+
+        .action-btn i {
+            font-size: 16px;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-base);
+        }
+
+        .delete-btn:hover {
+            color: #E74C3C;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .reported-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #FFF3CD;
+            color: #856404;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #FFEEBA;
+        }
+
+        .reported-info {
+            background: #FFFBF0;
+            border: 1px solid #FFE4B5;
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .report-reasons {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: var(--radius-sm);
+        }
+
+        .report-reason-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--secondary-color);
+            font-size: 13px;
+        }
+
+        .report-reason-item:last-child {
+            border-bottom: none;
+        }
+
+        .reporter {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .reason-text {
+            color: var(--text-dark);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .admin-action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .admin-action-btn.dismiss {
+            background: #27AE60;
+            color: white;
+        }
+
+        .admin-action-btn.dismiss:hover {
+            background: #219A52;
+        }
+
+        .admin-action-btn.delete {
+            background: #E74C3C;
+            color: white;
+        }
+
+        .admin-action-btn.delete:hover {
+            background: #C0392B;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-body textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 10px 25px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition-base);
+        }
+
+        .modal-btn.cancel {
+            background: var(--secondary-color);
+            border: none;
+            color: var(--text-dark);
+        }
+
+        .modal-btn.confirm {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            background: #A52A2A;
+        }
+
+        /* 帖子详情模态框 */
+        .post-detail-modal {
+            max-width: 700px;
+            max-height: 85vh;
+        }
+
+        /* 个人设置模态框 */
+        .settings-modal {
+            max-width: 600px;
+        }
+
+        .settings-body {
+            display: flex;
+            gap: 0;
+        }
+
+        .settings-tabs {
+            width: 140px;
+            border-right: 1px solid var(--secondary-color);
+            padding-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .settings-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 15px;
+            background: none;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-dark);
+            transition: var(--transition-base);
+            margin-bottom: 5px;
+            text-align: left;
+        }
+
+        .settings-tab:hover {
+            background: var(--secondary-color);
+        }
+
+        .settings-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .settings-content {
+            flex: 1;
+            padding-left: 20px;
+            min-height: 300px;
+        }
+
+        .settings-panel {
+            display: none;
+        }
+
+        .settings-panel.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition-base);
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .settings-save-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .settings-save-btn:hover {
+            background: #A52A2A;
+        }
+
+        /* 头像上传 */
+        .avatar-group {
+            margin-bottom: 30px;
+        }
+
+        .avatar-uploader {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-upload-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-base);
+        }
+
+        .avatar-upload-btn:hover {
+            background: #A52A2A;
+        }
+
+        .post-detail-body {
+            padding: 0;
+        }
+
+        .detail-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        .detail-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .detail-author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-author-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .detail-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .detail-post-title {
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .detail-images {
+            margin-bottom: 20px;
+        }
+
+        .detail-images img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+        }
+
+        .detail-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+        }
+
+        .detail-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-stats {
+            display: flex;
+            gap: 20px;
+            padding: 15px 0;
+            border-top: 1px solid var(--secondary-color);
+            border-bottom: 1px solid var(--secondary-color);
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .detail-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .detail-stats i {
+            color: var(--primary-color);
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .detail-action-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--secondary-color);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+        .detail-action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .detail-action-btn.liked {
+            background: #E74C3C;
+            color: white;
+        }
+
+        .detail-action-btn.collected {
+            background: #F39C12;
+            color: white;
+        }
+
+        .comments-section {
+            border-top: 2px solid var(--secondary-color);
+            padding-top: 20px;
+        }
+
+        .comments-title {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comments-title i {
+            color: var(--primary-color);
+        }
+
+        .comments-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--secondary-color);
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .comment-content-wrapper {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        /* 提示消息 */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            padding: 15px 25px;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 500;
+            z-index: 2000;
+            animation: toastSlide 0.3s ease;
+        }
+
+        @keyframes toastSlide {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            background: #27AE60;
+        }
+
+        .toast.error {
+            background: #E74C3C;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        /* 评论卡片 */
+        .comment-card {
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--secondary-color);
+            transition: var(--transition-base);
+        }
+
+        .comment-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .comment-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--secondary-color);
+        }
+
+        .comment-post-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .comment-post-info i {
+            color: var(--accent-color);
+        }
+
+        .comment-post-title {
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition-base);
+        }
+
+        .comment-post-title:hover {
+            text-decoration: underline;
+        }
+
+        .comment-time {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .comment-card-content {
+            padding: 15px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .comment-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .comment-action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .comment-action-btn.view {
+            background: var(--secondary-color);
+            color: var(--text-dark);
+        }
+
+        .comment-action-btn.view:hover {
+            background: #C9B8A3;
+        }
+
+        .comment-action-btn.delete {
+            background: transparent;
+            color: #E74C3C;
+            border: 1px solid #E74C3C;
+        }
+
+        .comment-action-btn.delete:hover {
+            background: #E74C3C;
+            color: white;
+        }
+
+        /* 登录提示 */
+        .login-prompt {
+            text-align: center;
+            padding: 40px;
+            background: var(--paper-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 30px;
+        }
+
+        .login-prompt p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .login-prompt a {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: var(--transition-base);
+        }
+
+        .login-prompt a:hover {
+            background: #A52A2A;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0 15px;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+            
+            .nav-btn {
+                padding: 0 12px;
+                font-size: 14px;
+            }
+            
+            .main-container {
+                padding: 0 15px;
+                padding-left: 35px;
+            }
+            
+            .post-images {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="../主界面/主界面.html" class="nav-btn">首页</a>
+            <a href="../华夏筑影/华夏筑影.html" class="nav-btn">华夏筑影</a>
+            <a href="../匠心传世/分页2.html" class="nav-btn">匠心传世</a>
+            <a href="../名筑千秋/名筑千秋.html" class="nav-btn">名筑千秋</a>
+            <a href="../营造文脉/页面4.html" class="nav-btn">营造文脉</a>
+            <a href="个人中心.html" class="nav-btn active">社区</a>
+        </div>
+    </nav>
+
+    <!-- 左侧面板触发器 -->
+    <div class="panel-trigger" id="panelTrigger">
+        <i class="fas fa-chevron-right"></i>
+    </div>
+
+    <!-- 浮动发帖按钮 -->
+    <button class="floating-post-btn" id="floatingPostBtn" onclick="togglePostEditor()">
+        <i class="fas fa-pen"></i>
+    </button>
+
+    <!-- 发帖遮罩层 -->
+    <div class="post-editor-overlay" id="postEditorOverlay" onclick="togglePostEditor()"></div>
+
+    <!-- 左侧隐藏式个人面板 -->
+    <aside class="side-panel" id="sidePanel">
+        <div class="panel-content">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23D4C4B0'/%3E%3Ctext x='75' y='85' font-family='Arial' font-size='60' fill='%235D4E37' text-anchor='middle'%3E%E7%94%A8%3C/text%3E%3C/svg%3E" alt="头像" class="panel-avatar" id="panelAvatar">
+            <h3 class="panel-name" id="panelName">建筑爱好者</h3>
+            <p class="panel-phone" id="panelPhone">未登录</p>
+            
+            <div class="panel-stats">
+                <div class="stat-item">
+                    <h4 id="postCount">0</h4>
+                    <p>帖子</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="commentCount">0</h4>
+                    <p>评论</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="collectCount">0</h4>
+                    <p>收藏</p>
+                </div>
+            </div>
+            
+            <ul class="panel-menu">
+                <li class="active" data-view="all">
+                    <i class="fas fa-globe"></i>
+                    <span>话题广场</span>
+                </li>
+                <li data-view="my">
+                    <i class="fas fa-user"></i>
+                    <span>我的帖子</span>
+                </li>
+                <li data-view="comments">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>我的评论</span>
+                </li>
+                <li data-view="collected">
+                    <i class="fas fa-bookmark"></i>
+                    <span>我的收藏</span>
+                </li>
+                <li data-view="profile">
+                    <i class="fas fa-cog"></i>
+                    <span>个人设置</span>
+                </li>
+                <li class="admin-entry" id="adminEntry" style="display: none;" onclick="goToAdmin()">
+                    <i class="fas fa-crown"></i>
+                    <span>管理后台</span>
+                </li>
+                <li class="admin-entry" id="postManageEntry" style="display: none;" data-view="reported">
+                    <i class="fas fa-flag"></i>
+                    <span>帖子管理</span>
+                </li>
+            </ul>
+            
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> 退出登录
+            </button>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+        <!-- 轮播卡片模块 -->
+        <div class="carousel-module">
+            <div class="carousel-wrapper">
+                <div class="carousel-inner">
+                    <!-- 第一张卡片：建筑地图打卡 -->
+                    <div class="carousel-item">
+                        <div class="map-checkin-card">
+                            <div class="card-content">
+                                <h3 class="map-checkin-title">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                    建筑地图打卡
+                                </h3>
+                                <p class="map-checkin-description">探索中国古代建筑的魅力，在地图上标记你的足迹</p>
+                                <button class="card-action-btn" onclick="window.location.href='地图打卡.html'">
+                                    <i class="fas fa-flag"></i>
+                                    开始打卡
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第二张卡片：活动日历 -->
+                    <div class="carousel-item">
+                        <div class="calendar-card">
+                            <div class="card-content">
+                                <h3 class="calendar-title">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    建筑文化活动日历
+                                </h3>
+                                <p class="calendar-description">了解与中国古代建筑相关的文化活动</p>
+                                <div class="calendar-preview">
+                                    <div class="calendar-header">
+                                        <span class="calendar-month" id="calendarMonth">2024年3月</span>
+                                        <div class="calendar-nav">
+                                            <button class="calendar-nav-btn" onclick="changeCalendarMonth(-1)">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                            <button class="calendar-nav-btn" onclick="changeCalendarMonth(1)">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="calendar-events" id="calendarEvents">
+                                        <div class="event-item">
+                                            <span class="event-date">3月15日</span>
+                                            <span class="event-name">故宫建筑讲座</span>
+                                        </div>
+                                        <div class="event-item">
+                                            <span class="event-date">3月20日</span>
+                                            <span class="event-name">苏州园林导览</span>
+                                        </div>
+                                        <div class="event-item">
+                                            <span class="event-date">3月25日</span>
+                                            <span class="event-name">长城保护工作坊</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="card-action-btn" onclick="window.location.href='活动日历.html'">
+                                    <i class="fas fa-calendar-check"></i>
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第三张卡片：旅游推荐攻略 -->
+                    <div class="carousel-item">
+                        <div class="travel-card">
+                            <div class="card-content">
+                                <div class="card-image">
+                                    <img src="华夏筑影/图片集/故宫.jpg" alt="旅游攻略">
+                                </div>
+                                <h3 class="travel-title">
+                                    <i class="fas fa-map-signs"></i>
+                                    热门古建筑旅游攻略
+                                </h3>
+                                <p class="travel-description">探索中国古代建筑的魅力，获取最实用的旅游指南</p>
+                                <button class="card-action-btn" onclick="window.location.href='旅游攻略.html'">
+                                    <i class="fas fa-suitcase"></i>
+                                    查看攻略
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第四张卡片：智能路线规划 -->
+                    <div class="carousel-item">
+                        <div class="route-card">
+                            <div class="card-content">
+                                <h3 class="route-title">
+                                    <i class="fas fa-route"></i>
+                                    智能路线规划
+                                </h3>
+                                <p class="route-description">为您规划最佳的古建筑参观路线，节省时间，提升体验</p>
+                                
+                                <div class="feature-preview">
+                                    <div class="feature-icons">
+                                        <div class="feature-icon-item">
+                                            <i class="fas fa-car"></i>
+                                            <span>驾车</span>
+                                        </div>
+                                        <div class="feature-icon-item">
+                                            <i class="fas fa-bus"></i>
+                                            <span>公交</span>
+                                        </div>
+                                        <div class="feature-icon-item">
+                                            <i class="fas fa-walking"></i>
+                                            <span>步行</span>
+                                        </div>
+                                    </div>
+                                    <p class="feature-desc">支持多种出行方式，智能规划最优路线</p>
+                                </div>
+                                
+                                <button class="card-action-btn" onclick="window.location.href='智能路线规划.html'">
+                                    <i class="fas fa-arrow-right"></i>
+                                    进入规划
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第五张卡片：智能天气系统 -->
+                    <div class="carousel-item">
+                        <div class="weather-card">
+                            <div class="card-content">
+                                <h3 class="weather-title">
+                                    <i class="fas fa-cloud-sun"></i>
+                                    智能天气系统
+                                </h3>
+                                <p class="weather-description">实时查询古建筑所在地天气，为您的参观提供贴心建议</p>
+                                
+                                <div class="feature-preview">
+                                    <div class="weather-preview-main">
+                                        <i class="fas fa-sun"></i>
+                                        <span class="temp">24°C</span>
+                                        <span class="city">北京</span>
+                                    </div>
+                                    <p class="feature-desc">实时天气数据，智能参观建议</p>
+                                </div>
+                                
+                                <button class="card-action-btn" onclick="window.location.href='智能天气查询.html'">
+                                    <i class="fas fa-arrow-right"></i>
+                                    查询天气
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第六张卡片：建筑诗文欣赏 -->
+                    <div class="carousel-item">
+                        <div class="poetry-card">
+                            <div class="card-content">
+                                <h3 class="poetry-title">
+                                    <i class="fas fa-book-open"></i>
+                                    建筑诗文欣赏
+                                </h3>
+                                <p class="poetry-description">品味与中国古代建筑相关的经典诗文，感受建筑与文学的完美融合</p>
+                                
+                                <div class="poetry-preview">
+                                    <div class="poetry-quote">
+                                        <p class="poetry-text">"飞流直下三千尺，疑是银河落九天"</p>
+                                        <p class="poetry-author">— 李白《望庐山瀑布》</p>
+                                    </div>
+                                    <p class="feature-desc">精选建筑相关诗文，领略建筑之美</p>
+                                </div>
+                                
+                                <button class="card-action-btn" onclick="window.location.href='建筑诗文欣赏.html'">
+                                    <i class="fas fa-arrow-right"></i>
+                                    欣赏诗文
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 轮播控制按钮 -->
+                <button class="carousel-control prev" onclick="prevCarouselSlide()">
+                    <i class="fas fa-angle-left"></i>
+                </button>
+                <button class="carousel-control next" onclick="nextCarouselSlide()">
+                    <i class="fas fa-angle-right"></i>
+                </button>
+                
+                <!-- 轮播指示器 -->
+                <div class="carousel-indicators">
+                    <button class="indicator active" onclick="goToCarouselSlide(0)"></button>
+                    <button class="indicator" onclick="goToCarouselSlide(1)"></button>
+                    <button class="indicator" onclick="goToCarouselSlide(2)"></button>
+                    <button class="indicator" onclick="goToCarouselSlide(3)"></button>
+                    <button class="indicator" onclick="goToCarouselSlide(4)"></button>
+                    <button class="indicator" onclick="goToCarouselSlide(5)"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 发帖区 -->
+        <div class="post-editor" id="postEditor">
+            <div class="editor-header">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23D4C4B0'/%3E%3Ctext x='75' y='85' font-family='Arial' font-size='60' fill='%235D4E37' text-anchor='middle'%3E%E7%94%A8%3C/text%3E%3C/svg%3E" alt="头像" class="editor-avatar" id="editorAvatar">
+                <input type="text" class="editor-title-input" id="postTitle" placeholder="请输入帖子标题...">
+                <button class="close-editor-btn" onclick="togglePostEditor()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <textarea class="editor-content" id="postContent" placeholder="分享你对建筑的见解、心得或发现..."></textarea>
+            <div class="editor-tags" id="tagContainer">
+                <input type="text" class="tag-input" id="tagInput" placeholder="添加标签（回车确认）">
+            </div>
+            <div class="editor-footer">
+                <div class="editor-tools">
+                    <button class="tool-btn" title="添加图片">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="tool-btn" title="添加表情">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                </div>
+                <button class="publish-btn" id="publishBtn">
+                    <i class="fas fa-paper-plane"></i> 发布
+                </button>
+            </div>
+        </div>
+
+        <!-- 登录提示 -->
+        <div class="login-prompt" id="loginPrompt">
+            <p><i class="fas fa-user-circle" style="font-size: 40px; margin-bottom: 15px; display: block;"></i></p>
+            <p>登录后即可发帖、点赞和收藏</p>
+            <a href="../登入页面/登入页面.html">立即登录</a>
+        </div>
+
+        <!-- 话题广场 -->
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i>
+                <span id="viewTitle">话题广场</span>
+            </h2>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-sort="latest">最新</button>
+                <button class="filter-tab" data-sort="hot">热门</button>
+            </div>
+        </div>
+        
+        <!-- 搜索栏 -->
+        <div class="search-bar">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="搜索帖子（标题、标签、作者）..." onkeyup="handleSearch(event)">
+                <button class="search-clear" onclick="clearSearch()" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 帖子列表 -->
+        <div id="postList">
+            <div class="empty-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>加载中...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 举报模态框 -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-flag"></i> 举报帖子</h3>
+                <button class="modal-close" onclick="closeModal('reportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="reportReason" placeholder="请输入举报原因..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('reportModal')">取消</button>
+                <button class="modal-btn confirm" onclick="submitReport()">提交举报</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 评论模态框 -->
+    <div class="modal" id="commentModal" style="z-index: 1100;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-comment"></i> 发表评论</h3>
+                <button class="modal-close" onclick="closeModal('commentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="commentContent" placeholder="写下你的评论..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('commentModal')">取消</button>
+                <button class="modal-btn confirm" onclick="submitComment()">发表</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人设置模态框 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> 个人设置</h3>
+                <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+            </div>
+            <div class="settings-body">
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="info">
+                        <i class="fas fa-user"></i> 个人信息
+                    </button>
+                    <button class="settings-tab" data-tab="password">
+                        <i class="fas fa-lock"></i> 修改密码
+                    </button>
+                    <button class="settings-tab" data-tab="feedback">
+                        <i class="fas fa-comment-dots"></i> 意见反馈
+                    </button>
+                </div>
+                
+                <div class="settings-content">
+                    <!-- 个人信息 -->
+                    <div class="settings-panel active" id="infoPanel">
+                        <div class="form-group avatar-group">
+                            <label>头像</label>
+                            <div class="avatar-uploader">
+                                <div class="avatar-preview" id="avatarPreview">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23D4C4B0'/%3E%3Ctext x='75' y='85' font-family='Arial' font-size='60' fill='%235D4E37' text-anchor='middle'%3E%E7%94%A8%3C/text%3E%3C/svg%3E" alt="头像" id="currentAvatar">
+                                </div>
+                                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                                <button class="avatar-upload-btn" onclick="document.getElementById('avatarInput').click()">
+                                    <i class="fas fa-camera"></i> 更换头像
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>昵称</label>
+                            <input type="text" id="settingsName" placeholder="请输入昵称">
+                        </div>
+                        <div class="form-group">
+                            <label>个人简介</label>
+                            <textarea id="settingsBio" placeholder="介绍一下自己吧..." rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>性别</label>
+                            <select id="settingsGender">
+                                <option value="">未设置</option>
+                                <option value="male">男</option>
+                                <option value="female">女</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>所在地</label>
+                            <input type="text" id="settingsLocation" placeholder="请输入所在地">
+                        </div>
+                        <button class="settings-save-btn" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> 保存修改
+                        </button>
+                    </div>
+                    
+                    <!-- 修改密码 -->
+                    <div class="settings-panel" id="passwordPanel">
+                        <div class="form-group">
+                            <label>当前密码</label>
+                            <input type="password" id="currentPassword" placeholder="请输入当前密码">
+                        </div>
+                        <div class="form-group">
+                            <label>新密码</label>
+                            <input type="password" id="newPassword" placeholder="请输入新密码">
+                        </div>
+                        <div class="form-group">
+                            <label>确认新密码</label>
+                            <input type="password" id="confirmPassword" placeholder="请再次输入新密码">
+                        </div>
+                        <button class="settings-save-btn" onclick="changePassword()">
+                            <i class="fas fa-key"></i> 修改密码
+                        </button>
+                    </div>
+                    
+                    <!-- 意见反馈 -->
+                    <div class="settings-panel" id="feedbackPanel">
+                        <div class="form-group">
+                            <label>反馈类型</label>
+                            <select id="feedbackType">
+                                <option value="suggestion">功能建议</option>
+                                <option value="bug">问题反馈</option>
+                                <option value="content">内容纠错</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>反馈内容</label>
+                            <textarea id="feedbackContent" placeholder="请详细描述您的建议或遇到的问题..." rows="5"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>联系方式（选填）</label>
+                            <input type="text" id="feedbackContact" placeholder="方便我们与您联系">
+                        </div>
+                        <button class="settings-save-btn" onclick="submitFeedback()">
+                            <i class="fas fa-paper-plane"></i> 提交反馈
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 帖子详情模态框 -->
+    <div class="modal" id="postDetailModal">
+        <div class="modal-content post-detail-modal">
+            <div class="modal-header">
+                <h3 id="detailTitle"><i class="fas fa-file-alt"></i> 帖子详情</h3>
+                <button class="modal-close" onclick="closeModal('postDetailModal')">&times;</button>
+            </div>
+            <div class="post-detail-body">
+                <div class="detail-author">
+                    <img src="" alt="头像" class="detail-avatar" id="detailAvatar">
+                    <div class="detail-author-info">
+                        <span class="detail-author-name" id="detailAuthorName"></span>
+                        <span class="detail-time" id="detailTime"></span>
+                    </div>
+                </div>
+                <h2 class="detail-post-title" id="detailPostTitle"></h2>
+                <div class="detail-images" id="detailImages"></div>
+                <div class="detail-content" id="detailContent"></div>
+                <div class="detail-tags" id="detailTags"></div>
+                <div class="detail-stats">
+                    <span><i class="fas fa-heart"></i> <span id="detailLikes">0</span> 赞</span>
+                    <span><i class="fas fa-bookmark"></i> <span id="detailCollects">0</span> 收藏</span>
+                    <span><i class="fas fa-comment"></i> <span id="detailComments">0</span> 评论</span>
+                </div>
+                <div class="detail-actions">
+                    <button class="detail-action-btn" id="detailLikeBtn" onclick="toggleLikeFromDetail()">
+                        <i class="fas fa-heart"></i> 点赞
+                    </button>
+                    <button class="detail-action-btn" id="detailCollectBtn" onclick="toggleCollectFromDetail()">
+                        <i class="fas fa-bookmark"></i> 收藏
+                    </button>
+                    <button class="detail-action-btn" onclick="openCommentFromDetail()">
+                        <i class="fas fa-comment"></i> 评论
+                    </button>
+                </div>
+                
+                <div class="comments-section">
+                    <h4 class="comments-title"><i class="fas fa-comments"></i> 全部评论</h4>
+                    <div class="comments-list" id="commentsList">
+                        <div class="empty-state">
+                            <i class="fas fa-comment-slash"></i>
+                            <p>暂无评论</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.API_URL || `${location.origin}/api`);
+        let currentUser = null;
+        let currentView = 'all';
+        let currentSort = 'latest';
+        let currentTags = [];
+        let searchKeyword = '';
+        let postImages = [];
+        let avatarImage = '';
+        let reportingPostId = null;
+        let commentingPostId = null;
+        let currentDetailPost = null;
+        
+        // 轮播相关变量
+        let currentCarouselSlide = 0;
+        let calendarCurrentDate = new Date();
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            initPanelTrigger();
+            initPostEditor();
+            initPanelMenu();
+            initFilterTabs();
+            initCarousel();
+            initCalendar();
+            
+            // 添加头像上传事件监听器
+            const avatarInput = document.getElementById('avatarInput');
+            if (avatarInput) {
+                avatarInput.addEventListener('change', handleAvatarUpload);
+            }
+            
+            // 全局图片错误处理
+            document.addEventListener('error', function(e) {
+                if (e.target.tagName === 'IMG' && e.target.dataset.fallback === 'true') {
+                    e.target.style.display = 'none';
+                }
+            }, true);
+        });
+
+        // 轮播功能
+        function initCarousel() {
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const carouselInner = document.querySelector('.carousel-inner');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            if (carouselInner) {
+                carouselInner.style.transform = `translateX(-${currentCarouselSlide * 100}%)`;
+            }
+            
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentCarouselSlide);
+            });
+        }
+
+        function nextCarouselSlide() {
+            const slides = document.querySelectorAll('.carousel-item');
+            if (slides.length > 0) {
+                currentCarouselSlide = (currentCarouselSlide + 1) % slides.length;
+                updateCarousel();
+            }
+        }
+
+        function prevCarouselSlide() {
+            const slides = document.querySelectorAll('.carousel-item');
+            if (slides.length > 0) {
+                currentCarouselSlide = (currentCarouselSlide - 1 + slides.length) % slides.length;
+                updateCarousel();
+            }
+        }
+
+        function goToCarouselSlide(index) {
+            const slides = document.querySelectorAll('.carousel-item');
+            if (index >= 0 && index < slides.length) {
+                currentCarouselSlide = index;
+                updateCarousel();
+            }
+        }
+
+        // 日历功能
+        function initCalendar() {
+            updateCalendar();
+        }
+
+        function updateCalendar() {
+            const calendarMonthElement = document.getElementById('calendarMonth');
+            const calendarEventsElement = document.getElementById('calendarEvents');
+            
+            if (!calendarMonthElement || !calendarEventsElement) return;
+            
+            // 设置当前月份
+            const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+            calendarMonthElement.textContent = `${calendarCurrentDate.getFullYear()}年${monthNames[calendarCurrentDate.getMonth()]}`;
+            
+            // 模拟活动数据（实际项目中可以从后端获取）
+            const events = generateCalendarEvents(calendarCurrentDate);
+            
+            // 清空并重新生成活动列表
+            calendarEventsElement.innerHTML = '';
+            events.forEach(event => {
+                const eventItem = document.createElement('div');
+                eventItem.className = 'event-item';
+                eventItem.innerHTML = `
+                    <span class="event-date">${event.date}</span>
+                    <span class="event-name">${event.name}</span>
+                `;
+                calendarEventsElement.appendChild(eventItem);
+            });
+        }
+
+        function generateCalendarEvents(date) {
+            const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+            const month = monthNames[date.getMonth()];
+            const year = date.getFullYear();
+            
+            // 模拟不同月份的活动
+            const eventsData = {
+                '1月': [
+                    { date: '1月5日', name: '故宫建筑讲座' },
+                    { date: '1月15日', name: '苏州园林导览' },
+                    { date: '1月25日', name: '长城保护工作坊' }
+                ],
+                '2月': [
+                    { date: '2月8日', name: '天坛文化体验' },
+                    { date: '2月18日', name: '颐和园摄影活动' },
+                    { date: '2月28日', name: '平遥古城研学' }
+                ],
+                '3月': [
+                    { date: '3月15日', name: '故宫建筑讲座' },
+                    { date: '3月20日', name: '苏州园林导览' },
+                    { date: '3月25日', name: '长城保护工作坊' }
+                ],
+                '4月': [
+                    { date: '4月10日', name: '云冈石窟探秘' },
+                    { date: '4月20日', name: '龙门石窟文化日' },
+                    { date: '4月30日', name: '黄鹤楼诗词会' }
+                ],
+                '5月': [
+                    { date: '5月5日', name: '布达拉宫文化展' },
+                    { date: '5月15日', name: '莫高窟艺术讲座' },
+                    { date: '5月25日', name: '乐山大佛导览' }
+                ],
+                '6月': [
+                    { date: '6月8日', name: '大足石刻研学' },
+                    { date: '6月18日', name: '拙政园荷花节' },
+                    { date: '6月28日', name: '滕王阁诗会' }
+                ],
+                '7月': [
+                    { date: '7月5日', name: '故宫暑期特展' },
+                    { date: '7月15日', name: '长城夜游活动' },
+                    { date: '7月25日', name: '苏州园林夜游' }
+                ],
+                '8月': [
+                    { date: '8月8日', name: '天坛祭天仪式重现' },
+                    { date: '8月18日', name: '颐和园荷花节' },
+                    { date: '8月28日', name: '平遥古城文化节' }
+                ],
+                '9月': [
+                    { date: '9月5日', name: '云冈石窟艺术展' },
+                    { date: '9月15日', name: '龙门石窟摄影大赛' },
+                    { date: '9月25日', name: '黄鹤楼中秋诗会' }
+                ],
+                '10月': [
+                    { date: '10月5日', name: '布达拉宫朝圣之旅' },
+                    { date: '10月15日', name: '莫高窟文化周' },
+                    { date: '10月25日', name: '乐山大佛文化节' }
+                ],
+                '11月': [
+                    { date: '11月8日', name: '大足石刻艺术展' },
+                    { date: '11月18日', name: '拙政园秋色摄影' },
+                    { date: '11月28日', name: '滕王阁文化讲座' }
+                ],
+                '12月': [
+                    { date: '12月5日', name: '故宫冬季特展' },
+                    { date: '12月15日', name: '长城冰雪节' },
+                    { date: '12月25日', name: '苏州园林冬景' }
+                ]
+            };
+            
+            return eventsData[month] || [];
+        }
+
+        function changeCalendarMonth(direction) {
+            calendarCurrentDate.setMonth(calendarCurrentDate.getMonth() + direction);
+            updateCalendar();
+        }
+
+        // 检查登录状态
+        async function checkAuth() {
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                document.getElementById('loginPrompt').style.display = 'block';
+                document.getElementById('postEditor').style.display = 'none';
+                loadPosts();
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/user/me`, {
+                    headers: { 'x-auth-token': token }
+                });
+                
+                if (response.ok) {
+                    currentUser = await response.json();
+                    document.getElementById('loginPrompt').style.display = 'none';
+                    document.getElementById('postEditor').style.display = 'none';
+                    updatePanelInfo();
+                    
+                    if (currentUser.role === 'admin') {
+                        document.getElementById('adminEntry').style.display = 'flex';
+                        document.getElementById('postManageEntry').style.display = 'flex';
+                    }
+                }
+            } catch (error) {
+                console.error('获取用户信息失败:', error);
+            }
+            
+            loadPosts();
+        }
+
+        // 切换发帖模块显示/隐藏
+        function togglePostEditor() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('请先登录后再发帖');
+                window.location.href = '登入页面/登入页面.html';
+                return;
+            }
+            
+            const postEditor = document.getElementById('postEditor');
+            const overlay = document.getElementById('postEditorOverlay');
+            
+            if (postEditor.style.display === 'none' || postEditor.style.display === '') {
+                postEditor.style.display = 'block';
+                overlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            } else {
+                postEditor.style.display = 'none';
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // 更新面板信息
+        function updatePanelInfo() {
+            if (!currentUser) return;
+            
+            const name = currentUser.personalInfo?.name || '建筑爱好者';
+            document.getElementById('panelName').textContent = name;
+            document.getElementById('panelPhone').textContent = currentUser.phone;
+            
+            if (currentUser.personalInfo?.avatar) {
+                document.getElementById('panelAvatar').src = currentUser.personalInfo.avatar;
+                document.getElementById('editorAvatar').src = currentUser.personalInfo.avatar;
+            }
+            
+            loadUserStats();
+        }
+
+        // 加载用户统计
+        async function loadUserStats() {
+            if (!currentUser) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/post/user/my`, {
+                    headers: { 'x-auth-token': localStorage.getItem('token') }
+                });
+                
+                if (response.ok) {
+                    const posts = await response.json();
+                    document.getElementById('postCount').textContent = posts.length;
+                    
+                    let totalCollects = 0;
+                    posts.forEach(post => {
+                        totalCollects += post.collects?.length || 0;
+                    });
+                    
+                    document.getElementById('collectCount').textContent = totalCollects;
+                }
+            } catch (error) {
+                console.error('获取统计数据失败:', error);
+            }
+            
+            try {
+                const commentResponse = await fetch(`${API_URL}/post/user/comments?limit=1`, {
+                    headers: { 'x-auth-token': localStorage.getItem('token') }
+                });
+                
+                if (commentResponse.ok) {
+                    const data = await commentResponse.json();
+                    document.getElementById('commentCount').textContent = data.total || 0;
+                }
+            } catch (error) {
+                console.error('获取评论统计失败:', error);
+            }
+        }
+
+        // 初始化面板触发器
+        function initPanelTrigger() {
+            const trigger = document.getElementById('panelTrigger');
+            const panel = document.getElementById('sidePanel');
+            let isHovering = false;
+            
+            trigger.addEventListener('mouseenter', () => {
+                panel.classList.add('active');
+                trigger.style.opacity = '0';
+            });
+            
+            panel.addEventListener('mouseenter', () => {
+                isHovering = true;
+            });
+            
+            panel.addEventListener('mouseleave', () => {
+                isHovering = false;
+                setTimeout(() => {
+                    if (!isHovering) {
+                        panel.classList.remove('active');
+                        trigger.style.opacity = '1';
+                    }
+                }, 300);
+            });
+        }
+
+        // 初始化发帖编辑器
+        function initPostEditor() {
+            const tagInput = document.getElementById('tagInput');
+            const publishBtn = document.getElementById('publishBtn');
+            
+            tagInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = tagInput.value.trim();
+                    if (tag && currentTags.length < 5) {
+                        currentTags.push(tag);
+                        renderTags();
+                        tagInput.value = '';
+                    }
+                }
+            });
+            
+            publishBtn.addEventListener('click', publishPost);
+            
+            // 等待DOM加载完成后绑定工具按钮事件
+            setTimeout(() => {
+                const toolButtons = document.querySelectorAll('.tool-btn');
+                if (toolButtons.length >= 2) {
+                    const imageBtn = toolButtons[0];
+                    const emojiBtn = toolButtons[1];
+                    
+                    // 添加图片按钮点击事件
+                    imageBtn.addEventListener('click', () => {
+                        const input = document.createElement('input');
+                        input.type = 'file';
+                        input.accept = 'image/*';
+                        input.onchange = handleImageUpload;
+                        input.click();
+                    });
+                    
+                    // 添加表情按钮点击事件
+                    emojiBtn.addEventListener('click', (e) => {
+                        e.stopPropagation(); // 阻止事件冒泡
+                        toggleEmojiPicker();
+                    });
+                }
+            }, 100);
+        }
+
+        // 渲染标签
+        function renderTags() {
+            const container = document.getElementById('tagContainer');
+            const tagInput = document.getElementById('tagInput');
+            
+            container.innerHTML = '';
+            currentTags.forEach((tag, index) => {
+                const badge = document.createElement('span');
+                badge.className = 'tag-badge';
+                badge.innerHTML = `#${tag} <span class="remove-tag" onclick="removeTag(${index})">&times;</span>`;
+                container.appendChild(badge);
+            });
+            
+            container.appendChild(tagInput);
+        }
+
+        // 移除标签
+        function removeTag(index) {
+            currentTags.splice(index, 1);
+            renderTags();
+        }
+
+        // 发布帖子
+        async function publishPost() {
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+            
+            if (!title || !content) {
+                showToast('请填写标题和内容', 'error');
+                return;
+            }
+            
+            const publishBtn = document.getElementById('publishBtn');
+            publishBtn.disabled = true;
+            publishBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 发布中...';
+            
+            try {
+                const response = await fetch(`${API_URL}/post`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({
+                        title,
+                        content,
+                        tags: currentTags,
+                        images: postImages
+                    })
+                });
+                
+                if (response.ok) {
+                    showToast('发布成功！', 'success');
+                    document.getElementById('postTitle').value = '';
+                    document.getElementById('postContent').value = '';
+                    currentTags = [];
+                    postImages = [];
+                    renderTags();
+                    loadPosts();
+                    loadUserStats();
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '发布失败', 'error');
+                }
+            } catch (error) {
+                console.error('发布失败:', error);
+                showToast('发布失败，请重试', 'error');
+            }
+            
+            publishBtn.disabled = false;
+            publishBtn.innerHTML = '<i class="fas fa-paper-plane"></i> 发布';
+        }
+
+        // 初始化面板菜单
+        function initPanelMenu() {
+            const menuItems = document.querySelectorAll('.panel-menu li');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const view = item.dataset.view;
+                    
+                    if (view === 'profile') {
+                        openSettingsModal();
+                        return;
+                    }
+                    
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    currentView = view;
+                    updateViewTitle();
+                    loadPosts();
+                });
+            });
+            
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+        }
+
+        // 更新视图标题
+        function updateViewTitle() {
+            const titles = {
+                'all': '话题广场',
+                'my': '我的帖子',
+                'comments': '我的评论',
+                'collected': '我的收藏',
+                'reported': '帖子管理（被举报）'
+            };
+            document.getElementById('viewTitle').textContent = titles[currentView] || '话题广场';
+        }
+
+        // 初始化筛选标签
+        function initFilterTabs() {
+            const tabs = document.querySelectorAll('.filter-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentSort = tab.dataset.sort;
+                    loadPosts();
+                });
+            });
+        }
+
+        // 加载帖子
+        async function loadPosts() {
+            const container = document.getElementById('postList');
+            
+            if (currentView === 'comments') {
+                loadComments();
+                return;
+            }
+            
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>加载中...</p></div>';
+            
+            let url = `${API_URL}/post`;
+            
+            // 添加时间戳防止缓存
+            url += `?t=${Date.now()}`;
+            
+            if (currentView === 'my') {
+                url = `${API_URL}/post/user/my`;
+            } else if (currentView === 'collected') {
+                url = `${API_URL}/post/user/collected`;
+            } else if (currentView === 'reported') {
+                url = `${API_URL}/post/admin/reported`;
+            }
+            
+            // 添加时间戳防止缓存
+            if (!url.includes('?t=')) {
+                url += `?t=${Date.now()}`;
+            }
+            
+            // 添加搜索参数
+            if (searchKeyword && searchKeyword.trim()) {
+                url += `&keyword=${encodeURIComponent(searchKeyword.trim())}`;
+            }
+            
+            try {
+                const headers = {};
+                const token = localStorage.getItem('token');
+                if (token) {
+                    headers['x-auth-token'] = token;
+                }
+                
+                const response = await fetch(url, { headers, cache: 'no-store' });
+                
+                if (response.ok) {
+                    let posts = await response.json();
+                    
+                    // 前端搜索过滤
+                    if (searchKeyword && searchKeyword.trim()) {
+                        const keyword = searchKeyword.trim().toLowerCase();
+                        posts = posts.filter(post => {
+                            const titleMatch = post.title && post.title.toLowerCase().includes(keyword);
+                            const tagMatch = post.tags && post.tags.some(tag => 
+                                tag.toLowerCase().includes(keyword)
+                            );
+                            const authorMatch = post.author && post.author.personalInfo && 
+                                post.author.personalInfo.name && 
+                                post.author.personalInfo.name.toLowerCase().includes(keyword);
+                            return titleMatch || tagMatch || authorMatch;
+                        });
+                    }
+                    
+                    if (currentSort === 'hot') {
+                        posts.sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0));
+                    }
+                    
+                    renderPosts(posts);
+                } else {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>加载失败</p></div>';
+                }
+            } catch (error) {
+                console.error('加载帖子失败:', error);
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>加载失败，请检查网络</p></div>';
+            }
+        }
+
+        // 处理搜索
+        function handleSearch(event) {
+            const keyword = event.target.value;
+            searchKeyword = keyword;
+            
+            const clearBtn = document.querySelector('.search-clear');
+            if (keyword && keyword.trim()) {
+                clearBtn.style.display = 'block';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+            
+            // 防抖，延迟搜索
+            clearTimeout(window.searchTimeout);
+            window.searchTimeout = setTimeout(() => {
+                loadPosts();
+            }, 300);
+        }
+
+        // 清除搜索
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchKeyword = '';
+            document.querySelector('.search-clear').style.display = 'none';
+            loadPosts();
+        }
+
+        // 处理头像上传
+        function handleAvatarUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imageUrl = event.target.result;
+                avatarImage = imageUrl;
+                document.getElementById('currentAvatar').src = imageUrl;
+                showToast('头像预览成功', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 处理图片上传
+        async function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // 检查文件类型
+            if (!file.type.startsWith('image/')) {
+                showToast('请选择图片文件', 'error');
+                return;
+            }
+            
+            // 检查文件大小（限制为10MB）
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('图片大小不能超过10MB', 'error');
+                return;
+            }
+            
+            // 创建FormData对象
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            try {
+                showToast('正在上传图片...', 'info');
+                
+                const response = await fetch(`${API_URL}/upload`, {
+                    method: 'POST',
+                    headers: {
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    postImages.push(result.imageUrl);
+                    showToast('图片上传成功', 'success');
+                } else {
+                    const error = await response.json();
+                    showToast(error.message || '图片上传失败', 'error');
+                }
+            } catch (error) {
+                console.error('上传图片错误:', error);
+                showToast('图片上传失败，请检查网络', 'error');
+            }
+        }
+
+        // 切换表情选择器
+        function toggleEmojiPicker() {
+            let emojiPicker = document.getElementById('emojiPicker');
+            if (emojiPicker) {
+                emojiPicker.remove();
+                return;
+            }
+            
+            emojiPicker = document.createElement('div');
+            emojiPicker.id = 'emojiPicker';
+            emojiPicker.className = 'emoji-picker';
+            
+            const emojis = ['😊', '😂', '❤️', '👍', '🎉', '🔥', '🤔', '😎', '🤩', '😍', '😢', '😡', '🤗', '👏', '✨'];
+            
+            emojis.forEach(emoji => {
+                const emojiBtn = document.createElement('button');
+                emojiBtn.className = 'emoji-btn';
+                emojiBtn.textContent = emoji;
+                emojiBtn.onclick = () => {
+                    const content = document.getElementById('postContent');
+                    content.value += emoji;
+                    emojiPicker.remove();
+                };
+                emojiPicker.appendChild(emojiBtn);
+            });
+            
+            const emojiButton = document.querySelector('.tool-btn:nth-child(2)');
+            const rect = emojiButton.getBoundingClientRect();
+            emojiPicker.style.position = 'absolute';
+            emojiPicker.style.top = `${rect.bottom + 10}px`;
+            emojiPicker.style.left = `${rect.left}px`;
+            emojiPicker.style.zIndex = '2001';
+            
+            document.body.appendChild(emojiPicker);
+            
+            // 点击其他地方关闭表情选择器
+            document.addEventListener('click', function closeEmojiPicker(e) {
+                if (!emojiPicker.contains(e.target) && e.target !== emojiButton) {
+                    emojiPicker.remove();
+                    document.removeEventListener('click', closeEmojiPicker);
+                }
+            });
+        }
+
+        // 加载用户评论
+        async function loadComments() {
+            const container = document.getElementById('postList');
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>加载中...</p></div>';
+            
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                
+                const response = await fetch(`${API_URL}/post/user/comments`, {
+                    headers: {
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    renderComments(data.comments || []);
+                } else {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>加载失败</p></div>';
+                }
+            } catch (error) {
+                console.error('加载评论失败:', error);
+                if (error.name === 'AbortError') {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-clock"></i><p>加载超时，请重试</p></div>';
+                } else {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>加载失败，请检查网络</p></div>';
+                }
+            }
+        }
+
+        // 渲染评论列表
+        function renderComments(comments) {
+            const container = document.getElementById('postList');
+            
+            if (comments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comment-slash"></i>
+                        <p>暂无评论</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = comments.map(comment => `
+                <div class="comment-card">
+                    <div class="comment-card-header">
+                        <div class="comment-post-info">
+                            <i class="fas fa-file-alt"></i>
+                            <span class="comment-post-title" onclick="viewPost('${comment.post._id}')">${comment.post.title}</span>
+                        </div>
+                        <span class="comment-time">${formatTime(comment.createdAt)}</span>
+                    </div>
+                    <div class="comment-card-content">${comment.content}</div>
+                    <div class="comment-card-actions">
+                        <button class="comment-action-btn view" onclick="viewPost('${comment.post._id}')">
+                            <i class="fas fa-eye"></i> 查看帖子
+                        </button>
+                        <button class="comment-action-btn delete" onclick="deleteMyComment('${comment.post._id}', '${comment._id}')">
+                            <i class="fas fa-trash"></i> 删除
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 查看帖子
+        function viewPost(postId) {
+            currentPostId = postId;
+            openPostDetail(postId);
+        }
+
+        // 删除我的评论
+        async function deleteMyComment(postId, commentId) {
+            if (!confirm('确定要删除这条评论吗？')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/post/comment/${postId}/${commentId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'x-auth-token': localStorage.getItem('token')
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showToast('评论已删除', 'success');
+                    loadComments();
+                } else {
+                    showToast(data.msg || '删除失败', 'error');
+                }
+            } catch (error) {
+                console.error('删除评论失败:', error);
+                showToast('删除失败，请重试', 'error');
+            }
+        }
+
+        // 渲染帖子
+        function renderPosts(posts) {
+            const container = document.getElementById('postList');
+            
+            if (!posts || posts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>暂无帖子，快来发表第一个吧！</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = posts.map(post => {
+                const author = post.author?.personalInfo?.name || '建筑爱好者';
+                const authorPhone = post.author?.phone || '未知';
+                const time = new Date(post.createdAt).toLocaleString('zh-CN');
+                const isLiked = currentUser && post.likes?.some(like => like._id === currentUser._id);
+                const isCollected = currentUser && post.collects?.some(collect => collect._id === currentUser._id);
+                const isAuthor = currentUser && post.author?._id === currentUser._id;
+                const isAdmin = currentUser && currentUser.role === 'admin';
+                const canDelete = isAuthor || isAdmin;
+                
+                return `
+                    <div class="post-card" data-post-id="${post._id}">
+                        <div class="post-header">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23D4C4B0'/%3E%3Ctext x='75' y='85' font-family='Arial' font-size='60' fill='%235D4E37' text-anchor='middle'%3E${author.charAt(0)}%3C/text%3E%3C/svg%3E" alt="头像" class="post-avatar">
+                            <div class="post-author-info">
+                                <div class="post-author-name">${author}</div>
+                                <div class="post-time">${time}</div>
+                            </div>
+                            ${canDelete ? `
+                                <button class="delete-btn" onclick="deletePost('${post._id}')" title="删除帖子">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                        ${post.images && post.images.length > 0 ? `
+                            <div class="post-images">
+                                <img src="${post.images[0].startsWith('http') ? post.images[0] : (post.images[0].startsWith('/') ? post.images[0] : '/' + post.images[0])}" alt="帖子图片" class="post-image" data-fallback="true">
+                            </div>
+                        ` : ''}
+                        <h3 class="post-title" onclick="openPostDetail('${post._id}')">${post.title}</h3>
+                        <p class="post-content" onclick="openPostDetail('${post._id}')">${post.content.length > 20 ? post.content.substring(0, 20) + '...' : post.content}</p>
+                        ${post.tags && post.tags.length > 0 ? `
+                            <div class="post-tags">
+                                ${post.tags.map(tag => `<span class="post-tag">#${tag}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                        ${post.isReported && isAdmin ? `
+                            <div class="reported-info">
+                                <div class="reported-badge">
+                                    <i class="fas fa-exclamation-triangle"></i> 已被举报 (${post.reports?.length || 0}次)
+                                </div>
+                                <div class="report-reasons">
+                                    ${post.reports?.map(r => `
+                                        <div class="report-reason-item">
+                                            <span class="reporter">${r.user?.personalInfo?.name || r.user?.phone || '匿名用户'}</span>
+                                            <span class="reason-text">：${r.reason}</span>
+                                        </div>
+                                    `).join('') || ''}
+                                </div>
+                                <div class="admin-actions">
+                                    <button class="admin-action-btn dismiss" onclick="dismissReport('${post._id}')">
+                                        <i class="fas fa-check"></i> 忽略举报
+                                    </button>
+                                    <button class="admin-action-btn delete" onclick="deletePost('${post._id}')">
+                                        <i class="fas fa-trash"></i> 删除帖子
+                                    </button>
+                                </div>
+                            </div>
+                        ` : ''}
+                        <div class="post-actions">
+                            <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${post._id}')">
+                                <i class="fas fa-heart"></i>
+                                <span>${post.likes?.length || 0}</span>
+                            </button>
+                            <button class="action-btn ${isCollected ? 'collected' : ''}" onclick="toggleCollect('${post._id}')">
+                                <i class="fas fa-bookmark"></i>
+                                <span>${post.collects?.length || 0}</span>
+                            </button>
+                            <button class="action-btn" onclick="openCommentModal('${post._id}')">
+                                <i class="fas fa-comment"></i>
+                                <span>${post.comments?.length || 0}</span>
+                            </button>
+                            <button class="action-btn" onclick="openReportModal('${post._id}')">
+                                <i class="fas fa-flag"></i>
+                                <span>举报</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 点赞
+        async function toggleLike(postId) {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/post/like/${postId}`, {
+                    method: 'PUT',
+                    headers: { 'x-auth-token': localStorage.getItem('token') }
+                });
+                
+                if (response.ok) {
+                    // 只更新当前帖子的点赞状态，不重新加载整个列表
+                    const postCard = document.querySelector(`[data-post-id="${postId}"]`);
+                    if (postCard) {
+                        const likeBtn = postCard.querySelector('.action-btn');
+                        const heartIcon = likeBtn.querySelector('.fa-heart');
+                        
+                        if (heartIcon) {
+                            // 切换点赞状态
+                            if (likeBtn.classList.contains('liked')) {
+                                likeBtn.classList.remove('liked');
+                                heartIcon.classList.remove('fas');
+                                heartIcon.classList.add('far');
+                            } else {
+                                likeBtn.classList.add('liked');
+                                heartIcon.classList.remove('far');
+                                heartIcon.classList.add('fas');
+                            }
+                        }
+                    }
+                    
+                    // 如果在详情页，也更新详情页的点赞状态
+                    if (currentDetailPost && currentDetailPost._id === postId) {
+                        const detailLikeBtn = document.getElementById('detailLikeBtn');
+                        if (detailLikeBtn) {
+                            if (detailLikeBtn.classList.contains('liked')) {
+                                detailLikeBtn.classList.remove('liked');
+                            } else {
+                                detailLikeBtn.classList.add('liked');
+                            }
+                            // 更新点赞数
+                            const likesSpan = document.getElementById('detailLikes');
+                            if (likesSpan) {
+                                const currentLikes = parseInt(likesSpan.textContent);
+                                likesSpan.textContent = detailLikeBtn.classList.contains('liked') ? currentLikes + 1 : currentLikes - 1;
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('点赞失败:', error);
+            }
+        }
+
+        // 收藏
+        async function toggleCollect(postId) {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/post/collect/${postId}`, {
+                    method: 'PUT',
+                    headers: { 'x-auth-token': localStorage.getItem('token') }
+                });
+                
+                if (response.ok) {
+                    // 只更新当前帖子的收藏状态，不重新加载整个列表
+                    const postCard = document.querySelector(`[data-post-id="${postId}"]`);
+                    if (postCard) {
+                        // 找到收藏按钮（它是第二个action-btn）
+                        const actionBtns = postCard.querySelectorAll('.action-btn');
+                        if (actionBtns.length >= 2) {
+                            const collectBtn = actionBtns[1];
+                            const bookmarkIcon = collectBtn.querySelector('.fa-bookmark');
+                            
+                            if (bookmarkIcon) {
+                                // 切换收藏状态
+                                if (collectBtn.classList.contains('collected')) {
+                                    collectBtn.classList.remove('collected');
+                                    bookmarkIcon.classList.remove('fas');
+                                    bookmarkIcon.classList.add('far');
+                                } else {
+                                    collectBtn.classList.add('collected');
+                                    bookmarkIcon.classList.remove('far');
+                                    bookmarkIcon.classList.add('fas');
+                                }
+                            }
+                        }
+                    }
+                    
+                    // 如果在详情页，也更新详情页的收藏状态
+                    if (currentDetailPost && currentDetailPost._id === postId) {
+                        const detailCollectBtn = document.getElementById('detailCollectBtn');
+                        if (detailCollectBtn) {
+                            if (detailCollectBtn.classList.contains('collected')) {
+                                detailCollectBtn.classList.remove('collected');
+                            } else {
+                                detailCollectBtn.classList.add('collected');
+                            }
+                            // 更新收藏数
+                            const collectsSpan = document.getElementById('detailCollects');
+                            if (collectsSpan) {
+                                const currentCollects = parseInt(collectsSpan.textContent);
+                                collectsSpan.textContent = detailCollectBtn.classList.contains('collected') ? currentCollects + 1 : currentCollects - 1;
+                            }
+                        }
+                    }
+                    
+                    // 更新用户统计
+                    loadUserStats();
+                }
+            } catch (error) {
+                console.error('收藏失败:', error);
+            }
+        }
+
+        // 删除帖子
+        async function deletePost(postId) {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            
+            if (!confirm('确定要删除这篇帖子吗？此操作不可恢复。')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/post/${postId}`, {
+                    method: 'DELETE',
+                    headers: { 'x-auth-token': localStorage.getItem('token') }
+                });
+                
+                if (response.ok) {
+                    showToast('帖子已删除', 'success');
+                    loadPosts();
+                    loadUserStats();
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '删除失败', 'error');
+                }
+            } catch (error) {
+                console.error('删除失败:', error);
+                showToast('删除失败，请重试', 'error');
+            }
+        }
+
+        // 管理员忽略举报
+        async function dismissReport(postId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('没有权限执行此操作', 'error');
+                return;
+            }
+            
+            if (!confirm('确定要忽略此举报吗？')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/post/admin/dismiss/${postId}`, {
+                    method: 'PUT',
+                    headers: { 'x-auth-token': localStorage.getItem('token') }
+                });
+                
+                if (response.ok) {
+                    showToast('举报已忽略', 'success');
+                    loadPosts();
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '操作失败', 'error');
+                }
+            } catch (error) {
+                console.error('操作失败:', error);
+                showToast('操作失败，请重试', 'error');
+            }
+        }
+
+        // 打开帖子详情
+        async function openPostDetail(postId) {
+            try {
+                const headers = {};
+                const token = localStorage.getItem('token');
+                if (token) {
+                    headers['x-auth-token'] = token;
+                }
+                
+                const response = await fetch(`${API_URL}/post/${postId}`, { headers });
+                
+                if (response.ok) {
+                    const post = await response.json();
+                    currentDetailPost = post;
+                    renderPostDetail(post);
+                    document.getElementById('postDetailModal').classList.add('active');
+                } else {
+                    showToast('加载帖子详情失败', 'error');
+                }
+            } catch (error) {
+                console.error('加载帖子详情失败:', error);
+                showToast('加载失败，请重试', 'error');
+            }
+        }
+
+        // 渲染帖子详情
+        function renderPostDetail(post) {
+            const author = post.author?.personalInfo?.name || '建筑爱好者';
+            const time = new Date(post.createdAt).toLocaleString('zh-CN');
+            const isLiked = currentUser && post.likes?.some(like => like._id === currentUser._id);
+            const isCollected = currentUser && post.collects?.some(collect => collect._id === currentUser._id);
+            
+            document.getElementById('detailAuthorName').textContent = author;
+            document.getElementById('detailTime').textContent = time;
+            document.getElementById('detailPostTitle').textContent = post.title;
+            
+            // 显示帖子图片
+            const detailImages = document.getElementById('detailImages');
+            if (post.images && post.images.length > 0) {
+                detailImages.innerHTML = post.images.map(img => {
+                    const imgSrc = img.startsWith('http') ? img : (img.startsWith('/') ? img : '/' + img);
+                    return `<img src="${imgSrc}" alt="帖子图片" class="detail-image" data-fallback="true">`;
+                }).join('');
+            } else {
+                detailImages.innerHTML = '';
+            }
+            
+            document.getElementById('detailContent').textContent = post.content;
+            document.getElementById('detailLikes').textContent = post.likes?.length || 0;
+            document.getElementById('detailCollects').textContent = post.collects?.length || 0;
+            document.getElementById('detailComments').textContent = post.comments?.length || 0;
+            
+            const avatar = document.getElementById('detailAvatar');
+            avatar.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23D4C4B0'/%3E%3Ctext x='75' y='85' font-family='Arial' font-size='60' fill='%235D4E37' text-anchor='middle'%3E${author.charAt(0)}%3C/text%3E%3C/svg%3E`;
+            
+            const tagsContainer = document.getElementById('detailTags');
+            if (post.tags && post.tags.length > 0) {
+                tagsContainer.innerHTML = post.tags.map(tag => 
+                    `<span class="post-tag">#${tag}</span>`
+                ).join('');
+            } else {
+                tagsContainer.innerHTML = '';
+            }
+            
+            const likeBtn = document.getElementById('detailLikeBtn');
+            const collectBtn = document.getElementById('detailCollectBtn');
+            likeBtn.className = `detail-action-btn ${isLiked ? 'liked' : ''}`;
+            collectBtn.className = `detail-action-btn ${isCollected ? 'collected' : ''}`;
+            
+            renderComments(post.comments);
+        }
+
+        // 渲染评论列表
+        function renderComments(comments) {
+            const container = document.getElementById('commentsList');
+            
+            if (!comments || comments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comment-slash"></i>
+                        <p>暂无评论，快来发表第一条评论吧！</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = comments.map(comment => {
+                const author = comment.author?.personalInfo?.name || '建筑爱好者';
+                const time = new Date(comment.createdAt).toLocaleString('zh-CN');
+                
+                return `
+                    <div class="comment-item">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23D4C4B0'/%3E%3Ctext x='75' y='85' font-family='Arial' font-size='60' fill='%235D4E37' text-anchor='middle'%3E${author.charAt(0)}%3C/text%3E%3C/svg%3E" alt="头像" class="comment-avatar">
+                        <div class="comment-content-wrapper">
+                            <div class="comment-author">${author}</div>
+                            <div class="comment-text">${comment.content}</div>
+                            <div class="comment-time">${time}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 从详情页点赞
+        async function toggleLikeFromDetail() {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            if (!currentDetailPost) return;
+            
+            await toggleLike(currentDetailPost._id);
+            // 不重新加载帖子详情，只更新UI状态
+        }
+
+        // 从详情页收藏
+        async function toggleCollectFromDetail() {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            if (!currentDetailPost) return;
+            
+            await toggleCollect(currentDetailPost._id);
+            // 不重新加载帖子详情，只更新UI状态
+        }
+
+        // 从详情页打开评论
+        function openCommentFromDetail() {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            if (!currentDetailPost) return;
+            
+            commentingPostId = currentDetailPost._id;
+            document.getElementById('commentModal').classList.add('active');
+        }
+
+        // 打开举报模态框
+        function openReportModal(postId) {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            reportingPostId = postId;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        // 提交举报
+        async function submitReport() {
+            const reason = document.getElementById('reportReason').value.trim();
+            
+            if (!reason) {
+                showToast('请输入举报原因', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/post/report/${reportingPostId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({ reason })
+                });
+                
+                if (response.ok) {
+                    showToast('举报成功，我们会尽快处理', 'success');
+                    closeModal('reportModal');
+                    document.getElementById('reportReason').value = '';
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '举报失败', 'error');
+                }
+            } catch (error) {
+                console.error('举报失败:', error);
+                showToast('举报失败，请重试', 'error');
+            }
+        }
+
+        // 打开评论模态框
+        function openCommentModal(postId) {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            commentingPostId = postId;
+            document.getElementById('commentModal').classList.add('active');
+        }
+
+        // 提交评论
+        async function submitComment() {
+            const content = document.getElementById('commentContent').value.trim();
+            
+            if (!content) {
+                showToast('请输入评论内容', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/post/comment/${commentingPostId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({ content })
+                });
+                
+                if (response.ok) {
+                    showToast('评论成功', 'success');
+                    closeModal('commentModal');
+                    document.getElementById('commentContent').value = '';
+                    loadPosts();
+                    
+                    if (currentDetailPost && currentDetailPost._id === commentingPostId) {
+                        await openPostDetail(commentingPostId);
+                    }
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '评论失败', 'error');
+                }
+            } catch (error) {
+                console.error('评论失败:', error);
+                showToast('评论失败，请重试', 'error');
+            }
+        }
+
+        // 关闭模态框
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 退出登录
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '登入页面/登入页面.html';
+        }
+
+        // 打开个人设置模态框
+        function openSettingsModal() {
+            if (!currentUser) {
+                showToast('请先登录', 'error');
+                return;
+            }
+            
+            document.getElementById('settingsName').value = currentUser.personalInfo?.name || '';
+            document.getElementById('settingsBio').value = currentUser.personalInfo?.bio || '';
+            document.getElementById('settingsGender').value = currentUser.personalInfo?.gender || '';
+            document.getElementById('settingsLocation').value = currentUser.personalInfo?.location || '';
+            
+            document.getElementById('settingsModal').classList.add('active');
+            initSettingsTabs();
+        }
+
+        // 初始化设置标签切换
+        function initSettingsTabs() {
+            const tabs = document.querySelectorAll('.settings-tab');
+            const panels = document.querySelectorAll('.settings-panel');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    const tabName = tab.dataset.tab;
+                    document.getElementById(`${tabName}Panel`).classList.add('active');
+                });
+            });
+        }
+
+        // 保存个人信息
+        async function saveProfile() {
+            const name = document.getElementById('settingsName').value.trim();
+            const bio = document.getElementById('settingsBio').value.trim();
+            const gender = document.getElementById('settingsGender').value;
+            const location = document.getElementById('settingsLocation').value.trim();
+            
+            if (!name) {
+                showToast('请输入昵称', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/user/profile`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({
+                        name,
+                        bio,
+                        gender,
+                        location,
+                        avatar: avatarImage
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    currentUser = data.user || currentUser;
+                    currentUser.personalInfo = { 
+                        name, 
+                        bio, 
+                        gender, 
+                        location,
+                        avatar: avatarImage
+                    };
+                    showToast('保存成功！', 'success');
+                    updatePanelInfo();
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '保存失败', 'error');
+                }
+            } catch (error) {
+                console.error('保存失败:', error);
+                showToast('保存失败，请重试', 'error');
+            }
+        }
+
+        // 修改密码
+        async function changePassword() {
+            const currentPwd = document.getElementById('currentPassword').value;
+            const newPwd = document.getElementById('newPassword').value;
+            const confirmPwd = document.getElementById('confirmPassword').value;
+            
+            if (!currentPwd || !newPwd || !confirmPwd) {
+                showToast('请填写所有密码字段', 'error');
+                return;
+            }
+            
+            if (newPwd !== confirmPwd) {
+                showToast('两次输入的新密码不一致', 'error');
+                return;
+            }
+            
+            if (newPwd.length < 6) {
+                showToast('新密码长度至少6位', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/user/password`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({
+                        currentPassword: currentPwd,
+                        newPassword: newPwd
+                    })
+                });
+                
+                if (response.ok) {
+                    showToast('密码修改成功！', 'success');
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '密码修改失败', 'error');
+                }
+            } catch (error) {
+                console.error('密码修改失败:', error);
+                showToast('密码修改失败，请重试', 'error');
+            }
+        }
+
+        // 提交意见反馈
+        async function submitFeedback() {
+            const type = document.getElementById('feedbackType').value;
+            const content = document.getElementById('feedbackContent').value.trim();
+            const contact = document.getElementById('feedbackContact').value.trim();
+            
+            if (!content) {
+                showToast('请输入反馈内容', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/user/feedback`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-auth-token': localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({
+                        type,
+                        content,
+                        contact
+                    })
+                });
+                
+                if (response.ok) {
+                    showToast('感谢您的反馈！我们会认真处理', 'success');
+                    document.getElementById('feedbackContent').value = '';
+                    document.getElementById('feedbackContact').value = '';
+                } else {
+                    const data = await response.json();
+                    showToast(data.msg || '提交失败', 'error');
+                }
+            } catch (error) {
+                console.error('提交反馈失败:', error);
+                showToast('提交失败，请重试', 'error');
+            }
+        }
+
+        // 跳转到管理后台
+        function goToAdmin() {
+            window.location.href = 'admin.html';
+        }
+
+        // 格式化时间
+        function formatTime(dateStr) {
+            const date = new Date(dateStr);
+            const now = new Date();
+            const diff = now - date;
+            
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (minutes < 1) return '刚刚';
+            if (minutes < 60) return `${minutes}分钟前`;
+            if (hours < 24) return `${hours}小时前`;
+            if (days < 7) return `${days}天前`;
+            
+            return date.toLocaleDateString('zh-CN');
+        }
+
+        // 显示提示
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // 路线规划功能
+        function calculateRoute() {
+            const start = document.getElementById('startLoc').value.trim();
+            const dest = document.getElementById('destLoc').value.trim();
+            const resultDiv = document.getElementById('routeResult');
+
+            if (!start || !dest) {
+                resultDiv.innerHTML = '<p style="color: rgba(255, 255, 255, 0.8);">请输入起点和目的地</p>';
+                return;
+            }
+
+            // 模拟路线规划中
+            resultDiv.innerHTML = '<p style="color: rgba(255, 255, 255, 0.8);">路线规划中...</p>';
+
+            // 模拟API调用延迟
+            setTimeout(() => {
+                // 模拟路线规划结果
+                const routeResults = `
+                    <p><strong>起点：</strong>${start}</p>
+                    <p><strong>目的地：</strong>${dest}</p>
+                    <p><strong>驾车路线：</strong>全程约10公里，预计25分钟</p>
+                    <p><strong>公交路线：</strong>乘坐XX路公交车，在XX站下车，步行约500米</p>
+                    <p><strong>步行路线：</strong>全程约3公里，预计45分钟</p>
+                `;
+                resultDiv.innerHTML = routeResults;
+            }, 1000);
+        }
+
+        // 智能路线规划功能
+        function planRoute() {
+            const start = document.getElementById('startLocation').value.trim();
+            const dest = document.getElementById('destLocation').value.trim();
+            const transportMode = document.querySelector('input[name="transportMode"]:checked').value;
+            const resultPanel = document.getElementById('routeResultPanel');
+
+            if (!start || !dest) {
+                resultPanel.innerHTML = '<p class="route-placeholder" style="color: rgba(255, 255, 255, 0.8);">请输入起点和目的地</p>';
+                return;
+            }
+
+            // 显示加载状态
+            resultPanel.innerHTML = '<p class="route-placeholder"><i class="fas fa-spinner fa-spin"></i> 正在规划路线...</p>';
+
+            // 模拟API调用
+            setTimeout(() => {
+                const modeNames = {
+                    'driving': '驾车',
+                    'transit': '公交',
+                    'walking': '步行'
+                };
+
+                const distances = {
+                    'driving': '12.5公里',
+                    'transit': '15.3公里',
+                    'walking': '3.8公里'
+                };
+
+                const times = {
+                    'driving': '28分钟',
+                    'transit': '55分钟',
+                    'walking': '52分钟'
+                };
+
+                const routes = {
+                    'driving': '从起点出发，沿主干道向东行驶2.5公里，右转进入XX路，继续行驶5公里后左转，直行即可到达目的地。',
+                    'transit': '步行300米至XX公交站，乘坐XX路公交车，经过8站后在XX站下车，步行约500米到达目的地。',
+                    'walking': '沿XX路向北步行约1公里，右转进入XX街，继续步行约2公里即可到达目的地。'
+                };
+
+                resultPanel.innerHTML = `
+                    <div style="color: white;">
+                        <p style="margin-bottom: 10px;"><strong>出行方式：</strong>${modeNames[transportMode]}</p>
+                        <p style="margin-bottom: 10px;"><strong>总距离：</strong>${distances[transportMode]}</p>
+                        <p style="margin-bottom: 10px;"><strong>预计时间：</strong>${times[transportMode]}</p>
+                        <p style="margin-bottom: 10px;"><strong>详细路线：</strong></p>
+                        <p style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 5px; line-height: 1.6;">${routes[transportMode]}</p>
+                    </div>
+                `;
+            }, 1500);
+        }
+
+        // 智能天气查询功能
+        function queryWeather() {
+            const city = document.getElementById('weatherCity').value;
+            const weatherIcon = document.getElementById('weatherIcon');
+            const weatherTemp = document.getElementById('weatherTemp');
+            const weatherDesc = document.getElementById('weatherDesc');
+            const weatherHumidity = document.getElementById('weatherHumidity');
+            const weatherWind = document.getElementById('weatherWind');
+            const weatherVisibility = document.getElementById('weatherVisibility');
+            const weatherSuggestion = document.getElementById('weatherSuggestion');
+
+            // 显示加载状态
+            weatherDesc.textContent = '查询中...';
+            weatherTemp.textContent = '--';
+
+            // 模拟天气数据
+            const weatherData = {
+                '北京': { temp: 18, desc: '晴朗', humidity: 45, wind: 12, visibility: 15, icon: 'fa-sun', suggestion: '天气晴朗，适合参观故宫等室外古建筑，建议携带防晒用品。' },
+                '苏州': { temp: 22, desc: '多云', humidity: 65, wind: 8, visibility: 12, icon: 'fa-cloud-sun', suggestion: '天气舒适，非常适合游览苏州园林，建议携带遮阳伞。' },
+                '南昌': { temp: 25, desc: '晴', humidity: 55, wind: 10, visibility: 18, icon: 'fa-sun', suggestion: '天气炎热，建议早晚参观滕王阁，中午注意防暑降温。' },
+                '武汉': { temp: 26, desc: '晴转多云', humidity: 60, wind: 15, visibility: 14, icon: 'fa-cloud-sun', suggestion: '天气较好，适合登黄鹤楼远眺，建议携带充足饮水。' },
+                '平遥': { temp: 16, desc: '晴', humidity: 40, wind: 18, visibility: 20, icon: 'fa-sun', suggestion: '天气凉爽，非常适合漫步平遥古城，建议穿着舒适的鞋子。' },
+                '拉萨': { temp: 12, desc: '晴朗', humidity: 30, wind: 20, visibility: 25, icon: 'fa-sun', suggestion: '高原紫外线强，参观布达拉宫请做好防晒，注意高原反应。' },
+                '黄山': { temp: 20, desc: '多云', humidity: 70, wind: 6, visibility: 10, icon: 'fa-cloud', suggestion: '山区天气多变，建议携带雨具，穿防滑鞋游览徽派建筑。' }
+            };
+
+            // 模拟API延迟
+            setTimeout(() => {
+                const data = weatherData[city];
+                
+                // 更新天气图标
+                weatherIcon.className = `fas ${data.icon}`;
+                
+                // 更新温度
+                weatherTemp.textContent = data.temp;
+                
+                // 更新描述
+                weatherDesc.textContent = `${city} · ${data.desc}`;
+                
+                // 更新详细信息
+                weatherHumidity.textContent = data.humidity;
+                weatherWind.textContent = data.wind;
+                weatherVisibility.textContent = data.visibility;
+                
+                // 更新建议
+                weatherSuggestion.innerHTML = `<i class="fas fa-lightbulb"></i><span>${data.suggestion}</span>`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

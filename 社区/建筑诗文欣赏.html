@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑诗文欣赏 - 营造华夏</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #7A3E12;
+            --secondary-color: #D2B48C;
+            --accent-color: #D4AF37;
+            --text-dark: #2C2416;
+            --text-light: #5C4B37;
+            --paper-color: #F9F5F0;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 2px 8px rgba(122, 62, 18, 0.1);
+            --shadow-md: 0 4px 16px rgba(122, 62, 18, 0.15);
+            --shadow-lg: 0 8px 24px rgba(122, 62, 18, 0.2);
+            --transition-base: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: var(--paper-color);
+            background-image: url('图片集/图片1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(249, 245, 240, 0.85);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            z-index: -1;
+        }
+
+        /* 导航栏 */
+        .nav-bar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6B3510 100%);
+            color: white;
+            padding: 0 30px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: var(--transition-base);
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn.active {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* 主容器 */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(122, 62, 18, 0.1) 0%, rgba(107, 53, 16, 0.1) 100%);
+            border-radius: var(--radius-lg);
+            border: 2px solid rgba(122, 62, 18, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('图片集/图片1.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+            z-index: 1;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(122, 62, 18, 0.2);
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .page-description {
+            font-size: 16px;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* 分类筛选 */
+        .filter-section {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* 诗文卡片网格 */
+        .poetry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* 诗文卡片 */
+        .poetry-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+            border: 1px solid rgba(139, 69, 19, 0.1);
+            position: relative;
+        }
+
+        .poetry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .poetry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .poetry-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .poetry-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-base);
+        }
+
+        .poetry-card:hover .poetry-image img {
+            transform: scale(1.1);
+        }
+
+        .poetry-content {
+            padding: 25px;
+        }
+
+        .poetry-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(139, 69, 19, 0.1);
+            color: var(--primary-color);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .poetry-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .poetry-author {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .poetry-excerpt {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .poetry-building {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+        }
+
+        .poetry-building i {
+            color: var(--accent-color);
+            font-size: 16px;
+        }
+
+        .poetry-building span {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .poetry-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .poetry-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .action-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .action-btn.liked {
+            color: #e74c3c;
+        }
+
+        .read-more-btn {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #A0522D 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .read-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 页脚 */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6B3510 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition-base);
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* 响应式设计 */
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .modal-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 32px;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .close-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .poetry-info {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: var(--radius-md);
+        }
+
+        .poetry-author-info {
+            font-size: 18px;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .poetry-building-info {
+            font-size: 16px;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .poetry-full-text {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 24px;
+            line-height: 2.2;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: var(--radius-md);
+            text-align: center;
+            white-space: pre-wrap;
+        }
+
+        .poetry-explanation {
+            margin-top: 30px;
+        }
+
+        .poetry-explanation h3 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .poetry-explanation p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 20px;
+            border-top: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .close-modal-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #A0522D 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .close-modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 问答按钮样式 */
+        .quiz-section {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .quiz-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* 问答弹窗样式 */
+        .quiz-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .quiz-modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            width: 80%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .quiz-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(122, 62, 18, 0.2);
+        }
+
+        .quiz-modal-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .quiz-close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .quiz-close-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(122, 62, 18, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .quiz-question h3 {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px 15px;
+            border: 2px solid rgba(122, 62, 18, 0.2);
+            border-radius: var(--radius-sm);
+            background: white;
+            cursor: pointer;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(122, 62, 18, 0.05);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(122, 62, 18, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .quiz-fill {
+            margin-top: 15px;
+        }
+
+        .quiz-fill input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(122, 62, 18, 0.2);
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            transition: var(--transition-base);
+        }
+
+        .quiz-fill input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(122, 62, 18, 0.1);
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(122, 62, 18, 0.1);
+        }
+
+        .quiz-nav-btn {
+            padding: 10px 25px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .quiz-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-nav-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 30px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: var(--radius-md);
+            margin-top: 20px;
+        }
+
+        .quiz-result h3 {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .quiz-result-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 20px 0;
+        }
+
+        .quiz-result-message {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                display: none;
+            }
+
+            .poetry-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .filter-section {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20% auto;
+                padding: 20px;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+
+            .poetry-full-text {
+                font-size: 20px;
+            }
+
+            .poetry-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .quiz-modal-content {
+                width: 95%;
+                margin: 20% auto;
+                padding: 20px;
+            }
+
+            .quiz-modal-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="个人中心.html" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                返回个人中心
+            </a>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <main class="main-container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1 class="page-title">建筑诗文欣赏</h1>
+                <p class="page-subtitle">品味与中国古代建筑相关的经典诗文</p>
+                <p class="page-description">
+                    中国古代建筑不仅是技术的结晶，更是文化的载体。历代文人墨客留下了无数描绘建筑之美的诗文，
+                    这些作品既展现了建筑的艺术魅力，也蕴含着深厚的文化内涵。让我们一同欣赏这些传世佳作，
+                    感受建筑与文学的完美融合。
+                </p>
+            </div>
+        </div>
+
+        <!-- 分类筛选 -->
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterPoetry('all')">
+                <i class="fas fa-th-large"></i>
+                全部
+            </button>
+            <button class="filter-btn" onclick="filterPoetry('tower')">
+                <i class="fas fa-chess-rook"></i>
+                名楼名阁
+            </button>
+            <button class="filter-btn" onclick="filterPoetry('palace')">
+                <i class="fas fa-landmark"></i>
+                宫殿
+            </button>
+            <button class="filter-btn" onclick="filterPoetry('temple')">
+                <i class="fas fa-place-of-worship"></i>
+                寺庙
+            </button>
+            <button class="filter-btn" onclick="filterPoetry('pavilion')">
+                <i class="fas fa-archway"></i>
+                亭台
+            </button>
+            <button class="filter-btn" onclick="filterPoetry('bridge')">
+                <i class="fas fa-bridge"></i>
+                古桥
+            </button>
+            <button class="filter-btn" onclick="filterPoetry('garden')">
+                <i class="fas fa-tree"></i>
+                园林
+            </button>
+        </div>
+
+        <!-- 问答按钮 -->
+        <div class="quiz-section">
+            <button class="quiz-btn" onclick="openQuizModal()">
+                <i class="fas fa-question-circle"></i>
+                古诗建筑知识问答
+            </button>
+        </div>
+
+        <!-- 诗文卡片网格 -->
+        <div class="poetry-grid" id="poetryGrid">
+            <!-- 诗文卡片将通过JavaScript动态生成 -->
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">营造华夏</div>
+            <p class="footer-text">传承中国古代建筑文化，展现华夏文明之美</p>
+            <p class="footer-text">© 2024 营造华夏 - 中国古代建筑文化交互展示平台</p>
+            <div class="footer-links">
+                <a href="../主界面/主界面.html" class="footer-link">首页</a>
+                <a href="个人中心.html" class="footer-link">社区</a>
+                <a href="旅游攻略.html" class="footer-link">旅游攻略</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 诗词详情模态框 -->
+    <div class="modal" id="poetryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="poetry-info">
+                    <p class="poetry-author-info" id="modalAuthor"></p>
+                    <p class="poetry-building-info" id="modalBuilding"></p>
+                </div>
+                <div class="poetry-full-text" id="modalFullText"></div>
+                <div class="poetry-explanation">
+                    <h3>诗词解释</h3>
+                    <p id="modalExplanation"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="close-modal-btn" onclick="closeModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 问答模态框 -->
+    <div class="quiz-modal" id="quizModal">
+        <div class="quiz-modal-content">
+            <div class="quiz-modal-header">
+                <h2 class="quiz-modal-title">古诗建筑知识问答</h2>
+                <button class="quiz-close-btn" onclick="closeQuizModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="quiz-content" id="quizContent">
+                <!-- 问题将通过JavaScript动态生成 -->
+            </div>
+            <div class="quiz-nav" id="quizNav">
+                <button class="quiz-nav-btn" id="prevBtn" onclick="prevQuestion()" disabled>上一题</button>
+                <button class="quiz-nav-btn" id="nextBtn" onclick="nextQuestion()">下一题</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 诗文数据
+        const poetryData = [
+            {            id: 1,            category: 'tower',            categoryName: '名楼名阁',            title: '黄鹤楼',            author: '崔颢',            excerpt: '昔人已乘黄鹤去，此地空余黄鹤楼。',            building: '黄鹤楼（湖北武汉）',            image: '图片集/名阁.png',
+                fullText: '昔人已乘黄鹤去，此地空余黄鹤楼。黄鹤一去不复返，白云千载空悠悠。晴川历历汉阳树，芳草萋萋鹦鹉洲。日暮乡关何处是？烟波江上使人愁。',
+                explanation: '<p>这首诗是崔颢登黄鹤楼时所作，是黄鹤楼诗的代表作，被誉为"唐人七律第一"。</p><p><strong>词句解析：</strong></p><p><em>昔人已乘黄鹤去，此地空余黄鹤楼</em>：传说古代有仙人乘黄鹤经过此地，仙人已去，只留下黄鹤楼，表现了历史的沧桑感。</p><p><em>黄鹤一去不复返，白云千载空悠悠</em>：黄鹤一去再也没有回来，只有白云千年以来在空中飘荡，进一步烘托了孤独和怅惘的氛围。</p><p><em>晴川历历汉阳树，芳草萋萋鹦鹉洲</em>：晴朗的江面上，汉阳的树木清晰可见，鹦鹉洲上的芳草长得很茂盛，描绘了黄鹤楼周围的美丽景色。</p><p><em>日暮乡关何处是？烟波江上使人愁</em>：傍晚时分，诗人望着远方，不知故乡在哪里，江上的烟波浩渺，更增添了诗人的思乡之情。</p>',
+                likes: 256
+            },
+            {            id: 2,            category: 'tower',            categoryName: '名楼名阁',            title: '黄鹤楼送孟浩然之广陵',            author: '李白',            excerpt: '故人西辞黄鹤楼，烟花三月下扬州。',            building: '黄鹤楼（湖北武汉）',            image: '图片集/名阁.png',
+                fullText: '故人西辞黄鹤楼，烟花三月下扬州。孤帆远影碧空尽，唯见长江天际流。',
+                explanation: '<p>这首诗是李白为送别好友孟浩然所作，表达了深厚的友情和离别的不舍。</p><p><strong>词句解析：</strong></p><p><em>故人西辞黄鹤楼</em>："故人"指孟浩然，"西辞"是因为黄鹤楼在扬州的西面，孟浩然要东去扬州，所以说是西辞。</p><p><em>烟花三月下扬州</em>："烟花三月"指的是阳春三月，扬州的春天繁花似锦，景色迷人。</p><p><em>孤帆远影碧空尽</em>：友人的船帆渐渐远去，消失在碧空的尽头，表现了离别的场景。</p><p><em>唯见长江天际流</em>：只看见长江水向天边流去，暗示了诗人对友人的思念之情如同长江水一样绵绵不绝。</p>',
+                likes: 234
+            },
+            {            id: 3,            category: 'tower',            categoryName: '名楼名阁',            title: '滕王阁诗',            author: '王勃',            excerpt: '滕王高阁临江渚，佩玉鸣鸾罢歌舞。',            building: '滕王阁（江西南昌）',            image: '图片集/名阁.png',
+                fullText: '滕王高阁临江渚，佩玉鸣鸾罢歌舞。画栋朝飞南浦云，珠帘暮卷西山雨。闲云潭影日悠悠，物换星移几度秋。阁中帝子今何在？槛外长江空自流。',
+                explanation: '<p>这首诗是王勃游览滕王阁时所作，描绘了滕王阁的壮丽景象和历史沧桑。</p><p><strong>词句解析：</strong></p><p><em>滕王高阁临江渚</em>：滕王的高阁临近江边的小洲，点明了滕王阁的位置。</p><p><em>佩玉鸣鸾罢歌舞</em>：宴会上的歌舞已经结束，人们身上的佩玉和鸾铃不再发出声响，表现了宴会后的宁静。</p><p><em>画栋朝飞南浦云，珠帘暮卷西山雨</em>：早晨，画栋上飞起南浦的云；傍晚，珠帘卷入西山的雨，描绘了滕王阁的壮丽和环境的优美。</p><p><em>闲云潭影日悠悠，物换星移几度秋</em>：悠闲的云朵和潭中的倒影日复一日，事物变换，星辰移动，已经过了几度春秋，表现了时间的流逝。</p><p><em>阁中帝子今何在？槛外长江空自流</em>：当年建造滕王阁的滕王如今在哪里？只有栏杆外的长江水空自流淌，表达了对历史变迁的感慨。</p>',
+                likes: 218
+            },
+            {            id: 4,            category: 'tower',            categoryName: '名楼名阁',            title: '登鹳雀楼',            author: '王之涣',            excerpt: '白日依山尽，黄河入海流。',            building: '鹳雀楼（山西永济）',            image: '图片集/名阁.png',
+                fullText: '白日依山尽，黄河入海流。欲穷千里目，更上一层楼。',
+                explanation: '<p>这首诗描绘了登上鹳雀楼所见的壮丽景色，表达了积极向上的人生态度。</p><p><strong>词句解析：</strong></p><p><em>白日依山尽</em>：夕阳依傍着西山慢慢沉落，描绘了日落的景象。</p><p><em>黄河入海流</em>：黄河奔腾着流入大海，表现了黄河的气势和力量。</p><p><em>欲穷千里目，更上一层楼</em>：这两句是千古名句，意思是如果想要看到更远的风景，就需要登上更高的楼层，引申为想要取得更大的成就，就需要不断努力。</p>',
+                likes: 245
+            },
+            {            id: 5,            category: 'tower',            categoryName: '名楼名阁',            title: '登岳阳楼',            author: '杜甫',            excerpt: '昔闻洞庭水，今上岳阳楼。',            building: '岳阳楼（湖南岳阳）',            image: '图片集/名阁.png',
+                fullText: '昔闻洞庭水，今上岳阳楼。吴楚东南坼，乾坤日夜浮。亲朋无一字，老病有孤舟。戎马关山北，凭轩涕泗流。',
+                explanation: '<p>这首诗是杜甫晚年登上岳阳楼时所作，表达了他对国家命运的担忧和个人的不幸遭遇。</p><p><strong>词句解析：</strong></p><p><em>昔闻洞庭水，今上岳阳楼</em>：过去听说过洞庭湖的大名，今天终于登上了岳阳楼，表现了诗人的激动心情。</p><p><em>吴楚东南坼，乾坤日夜浮</em>：吴楚两地被洞庭湖分隔开来，天地仿佛在湖水中日夜浮动，描绘了洞庭湖的壮阔景象。</p><p><em>亲朋无一字，老病有孤舟</em>：没有亲朋好友的消息，自己年老多病，只有一条孤舟相伴，表现了诗人的孤独和凄凉。</p><p><em>戎马关山北，凭轩涕泗流</em>：北方边关还在打仗，诗人靠着栏杆流下了眼泪，表达了对国家命运的担忧和自己的无奈。</p>',
+                likes: 222
+            },
+            {            id: 6,            category: 'tower',            categoryName: '名楼名阁',            title: '登金陵凤凰台',            author: '李白',            excerpt: '凤凰台上凤凰游，凤去台空江自流。',            building: '金陵凤凰台（江苏南京）',            image: '图片集/名阁.png',
+                fullText: '凤凰台上凤凰游，凤去台空江自流。吴宫花草埋幽径，晋代衣冠成古丘。三山半落青天外，二水中分白鹭洲。总为浮云能蔽日，长安不见使人愁。',
+                explanation: '<p>这首诗是李白登上金陵凤凰台时所作，表达了对历史变迁的感慨和对国家前途的担忧。</p><p><strong>词句解析：</strong></p><p><em>凤凰台上凤凰游，凤去台空江自流</em>：凤凰台上曾经有凤凰栖息，现在凤凰已经离去，只剩下空台和自流的江水，表现了历史的沧桑感。</p><p><em>吴宫花草埋幽径，晋代衣冠成古丘</em>：吴国宫殿的花草已经掩埋了幽径，晋代的达官贵人也已经变成了古墓，进一步强调了历史的变迁。</p><p><em>三山半落青天外，二水中分白鹭洲</em>：三山在青天外若隐若现，长江被白鹭洲分成两条支流，描绘了金陵的壮丽景色。</p><p><em>总为浮云能蔽日，长安不见使人愁</em>：总是有浮云遮挡太阳，看不见长安，使人发愁，暗示了朝廷被奸臣当道，自己报国无门的愁绪。</p>',
+                likes: 209
+            },
+            {            id: 7,            category: 'palace',            categoryName: '宫殿',            title: '阿房宫赋（节选）',            author: '杜牧',            excerpt: '五步一楼，十步一阁；廊腰缦回，檐牙高啄。',            building: '阿房宫（陕西西安）',            image: '图片集/宫殿.png',
+                fullText: '五步一楼，十步一阁；廊腰缦回，檐牙高啄；各抱地势，钩心斗角。盘盘焉，囷囷焉，蜂房水涡，矗不知其几千万落。',
+                explanation: '<p>这段文字出自杜牧的《阿房宫赋》，描绘了阿房宫的宏伟壮丽。</p><p><strong>词句解析：</strong></p><p><em>五步一楼，十步一阁</em>：每隔五步就有一座楼，每隔十步就有一座阁，形容阿房宫建筑密集。</p><p><em>廊腰缦回，檐牙高啄</em>：走廊像腰带一样曲折回环，屋檐像鸟嘴一样向上翘起，描绘了建筑的精巧和美观。</p><p><em>各抱地势，钩心斗角</em>：每个建筑都依着地势而建，檐角相互交错，表现了建筑的布局巧妙。</p><p><em>盘盘焉，囷囷焉，蜂房水涡，矗不知其几千万落</em>：建筑群曲折回旋，像蜂房，像水涡，高高耸立，不知道有几千万座。</p>',
+                likes: 189
+            },
+            {            id: 8,            category: 'palace',            categoryName: '宫殿',            title: '和贾至舍人早朝大明宫之作',            author: '王维',            excerpt: '九天阊阖开宫殿，万国衣冠拜冕旒。',            building: '大明宫（陕西西安）',            image: '图片集/宫殿.png',
+                fullText: '绛帻鸡人报晓筹，尚衣方进翠云裘。九天阊阖开宫殿，万国衣冠拜冕旒。日色才临仙掌动，香烟欲傍衮龙浮。朝罢须裁五色诏，佩声归到凤池头。',
+                explanation: '<p>这首诗描绘了大明宫早朝的盛况，表现了唐朝的繁荣和威严。</p><p><strong>词句解析：</strong></p><p><em>绛帻鸡人报晓筹</em>：戴着红色头巾的鸡人报告天明的时刻，鸡人是古代宫中负责报时的官员。</p><p><em>尚衣方进翠云裘</em>：尚衣局的官员刚刚进呈翠云裘，尚衣局是负责皇帝服装的机构。</p><p><em>九天阊阖开宫殿，万国衣冠拜冕旒</em>：皇宫的大门打开，各国的使者和官员都来朝拜皇帝，表现了唐朝的国际地位和威严。</p><p><em>日色才临仙掌动，香烟欲傍衮龙浮</em>：阳光刚刚照到仙人掌形的承露盘，香烟缭绕在皇帝的龙袍周围，描绘了早朝的庄严氛围。</p><p><em>朝罢须裁五色诏，佩声归到凤池头</em>：朝会结束后，官员们需要起草各种诏书，然后佩着官印回到中书省，表现了官员们的忙碌。</p>',
+                likes: 176
+            },
+            {            id: 9,            category: 'palace',            categoryName: '宫殿',            title: '春宫曲',            author: '王昌龄',            excerpt: '昨夜风开露井桃，未央前殿月轮高。',            building: '未央宫（陕西西安）',            image: '图片集/宫殿.png',
+                fullText: '昨夜风开露井桃，未央前殿月轮高。平阳歌舞新承宠，帘外春寒赐锦袍。',
+                explanation: '<p>这首诗描绘了未央宫中的宫廷生活，反映了宫女的命运。</p><p><strong>词句解析：</strong></p><p><em>昨夜风开露井桃</em>：昨天夜里的风把露井边的桃花吹开了，"露井"指没有覆盖的井。</p><p><em>未央前殿月轮高</em>：未央宫前殿的月亮高高挂在天空，点明了时间和地点。</p><p><em>平阳歌舞新承宠</em>：平阳公主推荐的歌女刚刚得到皇帝的宠爱，"平阳"指平阳公主，汉武帝的姐姐。</p><p><em>帘外春寒赐锦袍</em>：因为帘外春寒，皇帝赐给新宠的歌女锦袍，表现了皇帝对新宠的恩宠。</p>',
+                likes: 165
+            },
+            {            id: 10,            category: 'palace',            categoryName: '宫殿',            title: '故宫',            author: '乾隆',            excerpt: '禁城金殿五云间，玉陛丹墀接九天。',            building: '故宫（明清皇宫，北京）',            image: '图片集/宫殿.png',
+                fullText: '禁城金殿五云间，玉陛丹墀接九天。万国衣冠朝紫极，千官剑佩列丹筵。龙楼凤阁凝祥霭，桂殿兰宫绕瑞烟。圣主垂衣临大宝，万方乐奏太平年。',
+                explanation: '<p>这首诗是乾隆皇帝所作，描绘了故宫的宏伟壮丽和清朝的繁荣。</p><p><strong>词句解析：</strong></p><p><em>禁城金殿五云间</em>：紫禁城的金殿高耸在五云之间，形容故宫的雄伟。</p><p><em>玉陛丹墀接九天</em>：玉石台阶和红色台阶仿佛连接到天上，进一步强调了故宫的高大。</p><p><em>万国衣冠朝紫极，千官剑佩列丹筵</em>：各国的使者和官员都来朝拜皇帝，表现了清朝的国际地位和威严。</p><p><em>龙楼凤阁凝祥霭，桂殿兰宫绕瑞烟</em>：宫殿楼阁上凝聚着吉祥的云气，桂殿兰宫中缭绕着祥瑞的烟雾，描绘了故宫的神秘和神圣。</p><p><em>圣主垂衣临大宝，万方乐奏太平年</em>：皇帝穿着礼服坐在皇位上，天下万方都演奏着太平盛世的乐章，表现了清朝的繁荣和皇帝的圣明。</p>',
+                likes: 192
+            },
+            {            id: 11,            category: 'palace',            categoryName: '宫殿',            title: '忆秦娥·箫声咽',            author: '李白',            excerpt: '箫声咽，秦娥梦断秦楼月。',            building: '咸阳宫（陕西咸阳）',            image: '图片集/宫殿.png',
+                fullText: '箫声咽，秦娥梦断秦楼月。秦楼月，年年柳色，灞陵伤别。乐游原上清秋节，咸阳古道音尘绝。音尘绝，西风残照，汉家陵阙。',
+                explanation: '<p>这首词描绘了咸阳宫的历史沧桑和离别的悲伤。</p><p><strong>词句解析：</strong></p><p><em>箫声咽，秦娥梦断秦楼月</em>：箫声呜咽，秦娥从梦中惊醒，看到秦楼上的月亮，表现了离别的悲伤。</p><p><em>秦楼月，年年柳色，灞陵伤别</em>：秦楼上的月亮，年年都照着灞陵的柳树，见证了无数的离别，进一步强调了离别的悲伤。</p><p><em>乐游原上清秋节，咸阳古道音尘绝</em>：在乐游原的清秋节，咸阳古道上已经没有了车马的声音，表现了咸阳的衰落。</p><p><em>音尘绝，西风残照，汉家陵阙</em>：车马的声音已经消失，只有西风吹着残阳，照着汉朝的陵墓，表达了对历史变迁的感慨。</p>',
+                likes: 178
+            },
+            {            id: 12,            category: 'palace',            categoryName: '宫殿',            title: '奉和贾至舍人早朝大明宫（节选）',            author: '杜甫',            excerpt: '五夜漏声催晓箭，九重春色醉仙桃。',            building: '长乐宫（陕西西安）',            image: '图片集/宫殿.png',
+                fullText: '五夜漏声催晓箭，九重春色醉仙桃。旌旗日暖龙蛇动，宫殿风微燕雀高。',
+                explanation: '<p>这首诗是杜甫奉和贾至的早朝诗，描绘了大明宫早朝的盛况。</p><p><strong>词句解析：</strong></p><p><em>五夜漏声催晓箭</em>：五更天的漏声催促着拂晓的到来，"漏"是古代的计时工具。</p><p><em>九重春色醉仙桃</em>：皇宫里的春色使仙桃都陶醉了，形容皇宫的美丽。</p><p><em>旌旗日暖龙蛇动</em>：阳光温暖着旌旗，上面的龙蛇图案仿佛在舞动，描绘了早朝的庄严氛围。</p><p><em>宫殿风微燕雀高</em>：宫殿里微风轻拂，燕雀在高处飞翔，表现了皇宫的宁静和祥和。</p>',
+                likes: 162
+            },
+            {            id: 13,            category: 'temple',            categoryName: '寺庙',            title: '枫桥夜泊',            author: '张继',            excerpt: '姑苏城外寒山寺，夜半钟声到客船。',            building: '寒山寺（江苏苏州）',            image: '图片集/庙宇.png',
+                fullText: '月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船。',
+                explanation: '<p>这首诗描绘了枫桥夜晚的景色，表达了诗人的羁旅之愁。</p><p><strong>词句解析：</strong></p><p><em>月落乌啼霜满天</em>：月亮落下，乌鸦啼叫，霜气满天，营造出一种凄凉的氛围。</p><p><em>江枫渔火对愁眠</em>：对着江边的枫树和渔火，诗人忧愁难眠，表现了羁旅之愁。</p><p><em>姑苏城外寒山寺</em>：姑苏城外的寒山寺，点明了地点，增加了诗歌的画面感。</p><p><em>夜半钟声到客船</em>：半夜里的钟声传到了诗人的客船，钟声的悠扬与夜晚的寂静形成对比，进一步烘托了诗人的孤独和忧愁。</p>',
+                likes: 210
+            },
+            {            id: 14,            category: 'temple',            categoryName: '寺庙',            title: '灵隐寺',            author: '宋之问',            excerpt: '楼观沧海日，门对浙江潮。',            building: '灵隐寺（浙江杭州）',            image: '图片集/庙宇.png',
+                fullText: '鹫岭郁岧峣，龙宫锁寂寥。楼观沧海日，门对浙江潮。桂子月中落，天香云外飘。扪萝登塔远，刳木取泉遥。霜薄花更发，冰轻叶未凋。夙龄尚遐异，搜对涤烦嚣。待入天台路，看余度石桥。',
+                explanation: '<p>这首诗描绘了灵隐寺的壮丽景色和宁静氛围。</p><p><strong>词句解析：</strong></p><p><em>鹫岭郁岧峣，龙宫锁寂寥</em>：灵隐寺所在的山峰郁郁葱葱，高耸入云，寺庙像龙宫一样锁着寂寥。</p><p><em>楼观沧海日，门对浙江潮</em>：从楼上可以看到沧海的日出，门口正对着浙江的潮水，描绘了灵隐寺的地理位置和壮丽景色。</p><p><em>桂子月中落，天香云外飘</em>：桂子从月中落下，天香从云外飘来，表现了灵隐寺的神秘和神圣。</p><p><em>扪萝登塔远，刳木取泉遥</em>：攀着藤萝登上远处的塔，剖开木头取来远处的泉水，表现了灵隐寺的幽远和宁静。</p>',
+                likes: 185
+            },
+            {            id: 15,            category: 'temple',            categoryName: '寺庙',            title: '同诸公登慈恩寺塔',            author: '杜甫',            excerpt: '高标跨苍天，烈风无时休。',            building: '大慈恩寺（陕西西安，大雁塔）',            image: '图片集/庙宇.png',
+                fullText: '高标跨苍天，烈风无时休。自非旷士怀，登兹翻百忧。方知象教力，足可追冥搜。仰穿龙蛇窟，始出枝撑幽。七星在北户，河汉声西流。羲和鞭白日，少昊行清秋。秦山忽破碎，泾渭不可求。俯视但一气，焉能辨皇州。回首叫虞舜，苍梧云正愁。惜哉瑶池饮，日晏昆仑丘。黄鹄去不息，哀鸣何所投。君看随阳雁，各有稻粱谋。',
+                explanation: '<p>这首诗是杜甫与众人登上慈恩寺塔时所作，表达了对国家命运的担忧和个人的感慨。</p><p><strong>词句解析：</strong></p><p><em>高标跨苍天，烈风无时休</em>：慈恩寺塔高耸入云，猛烈的风一刻也不停息，表现了塔的高大和环境的恶劣。</p><p><em>自非旷士怀，登兹翻百忧</em>：如果不是胸怀旷达的人，登上这座塔反而会增加许多忧愁，表现了诗人的忧国忧民之情。</p><p><em>方知象教力，足可追冥搜</em>：这才知道佛教的力量，足以让人探索深远的境界，表现了佛教的影响力。</p><p><em>七星在北户，河汉声西流</em>：北斗七星仿佛就在北窗外，银河的声音仿佛在西边流淌，描绘了塔顶所见的壮丽景象。</p>',
+                likes: 172
+            },
+            {            id: 16,            category: 'temple',            categoryName: '寺庙',            title: '题润州金山寺',            author: '张祜',            excerpt: '一宿金山寺，超然离世群。',            building: '金山寺（江苏镇江）',            image: '图片集/庙宇.png',
+                fullText: '一宿金山寺，超然离世群。僧归夜船月，龙出晓堂云。树色中流见，钟声两岸闻。翻思在朝市，终日醉醺醺。',
+                explanation: '<p>这首诗描绘了金山寺的宁静和超然，表达了诗人对世俗生活的厌倦。</p><p><strong>词句解析：</strong></p><p><em>一宿金山寺，超然离世群</em>：在金山寺住了一夜，感觉超脱了世俗的人群，表现了金山寺的宁静和神圣。</p><p><em>僧归夜船月，龙出晓堂云</em>：僧人乘着月夜的船归来，早晨的堂前云气缭绕，仿佛有龙出现，描绘了金山寺的神秘和宁静。</p><p><em>树色中流见，钟声两岸闻</em>：在江中心可以看到树色，两岸都能听到钟声，表现了金山寺的地理位置和钟声的悠扬。</p><p><em>翻思在朝市，终日醉醺醺</em>：回想在朝廷和市井中的生活，整天醉醺醺的，表达了诗人对世俗生活的厌倦和对金山寺宁静生活的向往。</p>',
+                likes: 168
+            },
+            {            id: 17,            category: 'temple',            categoryName: '寺庙',            title: '宿白马寺',            author: '张继',            excerpt: '白马驮经事已空，断碑残刹见遗踪。',            building: '白马寺（河南洛阳）',            image: '图片集/庙宇.png',
+                fullText: '白马驮经事已空，断碑残刹见遗踪。萧萧茅屋秋风起，一夜雨声羁思浓。',
+                explanation: '<p>这首诗描绘了白马寺的历史沧桑和诗人的羁旅之思。</p><p><strong>词句解析：</strong></p><p><em>白马驮经事已空</em>：白马驮经的故事已经成为过去，表现了白马寺的历史悠久。</p><p><em>断碑残刹见遗踪</em>：断裂的石碑和残破的寺庙，见证了历史的痕迹，进一步强调了白马寺的沧桑。</p><p><em>萧萧茅屋秋风起</em>：秋风吹起，茅屋萧萧，营造出一种凄凉的氛围。</p><p><em>一夜雨声羁思浓</em>：一夜的雨声，使诗人的羁旅之思更加浓烈，表现了诗人的孤独和思乡之情。</p>',
+                likes: 155
+            },
+            {            id: 18,            category: 'temple',            categoryName: '寺庙',            title: '少林寺',            author: '顾炎武',            excerpt: '少林开宝刹，面壁自初祖。',            building: '少林寺（河南登封）',            image: '图片集/庙宇.png',
+                fullText: '少林开宝刹，面壁自初祖。至今千佛塔，犹挂少林云。',
+                explanation: '<p>这首诗描绘了少林寺的历史和佛教文化。</p><p><strong>词句解析：</strong></p><p><em>少林开宝刹</em>：少林寺开创了这座宝贵的寺庙，点明了少林寺的地位。</p><p><em>面壁自初祖</em>：初祖达摩面壁修行，表现了少林寺的禅宗传统。</p><p><em>至今千佛塔</em>：至今还有千佛塔，描绘了少林寺的建筑。</p><p><em>犹挂少林云</em>：千佛塔上仍然挂着少林寺的云彩，表现了少林寺的神秘和神圣。</p>',
+                likes: 178
+            },
+            {            id: 19,            category: 'pavilion',            categoryName: '亭台',            title: '醉翁亭记（节选）',            author: '欧阳修',            excerpt: '环滁皆山也。其西南诸峰，林壑尤美。',            building: '醉翁亭（安徽滁州）',            image: '图片集/亭.png',
+                fullText: '环滁皆山也。其西南诸峰，林壑尤美，望之蔚然而深秀者，琅琊也。山行六七里，渐闻水声潺潺，而泻出于两峰之间者，酿泉也。峰回路转，有亭翼然临于泉上者，醉翁亭也。',
+                explanation: '<p>这段文字出自欧阳修的《醉翁亭记》，描绘了醉翁亭的地理位置和周围的景色。</p><p><strong>词句解析：</strong></p><p><em>环滁皆山也</em>：滁州周围都是山，点明了滁州的地理环境。</p><p><em>其西南诸峰，林壑尤美，望之蔚然而深秀者，琅琊也</em>：滁州西南的各个山峰，树林和山谷尤其美丽，远远望去树木茂盛、幽深秀丽的，是琅琊山。</p><p><em>山行六七里，渐闻水声潺潺，而泻出于两峰之间者，酿泉也</em>：沿着山路走六七里，渐渐听到潺潺的水声，从两座山峰之间倾泻而出的，是酿泉。</p><p><em>峰回路转，有亭翼然临于泉上者，醉翁亭也</em>：山峰回环，道路转弯，有一座亭子像鸟张开翅膀一样，高踞在酿泉之上，那就是醉翁亭。</p>',
+                likes: 195
+            },
+            {            id: 20,            category: 'pavilion',            categoryName: '亭台',            title: '山行',            author: '杜牧',            excerpt: '停车坐爱枫林晚，霜叶红于二月花。',            building: '爱晚亭（湖南长沙）',            image: '图片集/亭.png',
+                fullText: '远上寒山石径斜，白云生处有人家。停车坐爱枫林晚，霜叶红于二月花。',
+                explanation: '<p>这首诗描绘了秋天的山林景色，表达了诗人对秋天的喜爱。</p><p><strong>词句解析：</strong></p><p><em>远上寒山石径斜</em>：沿着弯弯曲曲的小路上山，山路在寒山之中，点明了地点和环境。</p><p><em>白云生处有人家</em>：在白云缭绕的地方有几户人家，表现了山林的幽深和宁静。</p><p><em>停车坐爱枫林晚</em>：停下马车是因为喜爱枫林的晚景，"坐"是因为的意思。</p><p><em>霜叶红于二月花</em>：经霜的枫叶比二月的春花还要红，表现了秋天枫叶的美丽。</p>',
+                likes: 215
+            },
+            {            id: 21,            category: 'pavilion',            categoryName: '亭台',            title: '沧浪亭',            author: '沈东',            excerpt: '只今唯有亭前水，曾识春风载酒人。',            building: '沧浪亭（江苏苏州）',            image: '图片集/亭.png',
+                fullText: '草蔓花枝与世新，登临空复想清尘。只今唯有亭前水，曾识春风载酒人。',
+                explanation: '<p>这首诗描绘了沧浪亭的景色，表达了对历史变迁的感慨。</p><p><strong>词句解析：</strong></p><p><em>草蔓花枝与世新</em>：草蔓和花枝随着时代的变迁而更新，表现了时间的流逝。</p><p><em>登临空复想清尘</em>：登上沧浪亭，只能徒然地想起过去的清尘，表现了对过去的怀念。</p><p><em>只今唯有亭前水，曾识春风载酒人</em>：现在只有亭前的水，曾经认识那些在春风中载酒游玩的人，表达了对历史变迁的感慨。</p>',
+                likes: 178
+            },
+            {            id: 22,            category: 'pavilion',            categoryName: '亭台',            title: '放鹤亭记（节选）',            author: '苏轼',            excerpt: '山人有二鹤，甚驯而善飞。',            building: '放鹤亭（江苏徐州）',            image: '图片集/亭.png',
+                fullText: '山人有二鹤，甚驯而善飞，旦则望西山之缺而放焉，纵其所如，或立于陂田，或翔于云表；暮则傃东山而归。故名之曰"放鹤亭"。',
+                explanation: '<p>这段文字出自苏轼的《放鹤亭记》，描绘了放鹤亭的命名由来。</p><p><strong>词句解析：</strong></p><p><em>山人有二鹤，甚驯而善飞</em>：山人有两只鹤，非常驯服而且善于飞翔，介绍了鹤的特点。</p><p><em>旦则望西山之缺而放焉，纵其所如，或立于陂田，或翔于云表</em>：早晨就望着西山的缺口把它们放出去，任凭它们飞到哪里，有时站在陂田上，有时飞翔在云层之上，描绘了鹤的自由和活泼。</p><p><em>暮则傃东山而归</em>：傍晚就向着东山飞回来，表现了鹤的归巢。</p><p><em>故名之曰"放鹤亭"</em>：所以把这个亭子命名为"放鹤亭"，解释了亭子的命名由来。</p>',
+                likes: 165
+            },
+            {            id: 23,            category: 'bridge',            categoryName: '古桥',            title: '寄扬州韩绰判官',            author: '杜牧',            excerpt: '二十四桥明月夜，玉人何处教吹箫。',            building: '二十四桥（江苏扬州）',            image: '图片集/桥.png',
+                fullText: '青山隐隐水迢迢，秋尽江南草未凋。二十四桥明月夜，玉人何处教吹箫。',
+                explanation: '<p>这首诗是杜牧寄给扬州韩绰判官的，表达了对扬州的怀念和对友人的思念。</p><p><strong>词句解析：</strong></p><p><em>青山隐隐水迢迢</em>：青山隐隐约约，流水迢迢不断，描绘了江南的远景。</p><p><em>秋尽江南草未凋</em>：秋天已经过去，江南的草还没有凋零，表现了江南的温暖和生机。</p><p><em>二十四桥明月夜</em>：二十四桥在明月的照耀下，点明了地点和时间。</p><p><em>玉人何处教吹箫</em>：美人在哪里教别人吹箫呢？表现了对扬州繁华生活的怀念和对友人的思念。</p>',
+                likes: 203
+            },
+            {            id: 24,            category: 'bridge',            categoryName: '古桥',            title: '乌衣巷',            author: '刘禹锡',            excerpt: '朱雀桥边野草花，乌衣巷口夕阳斜。',            building: '朱雀桥（江苏南京）',            image: '图片集/桥.png',
+                fullText: '朱雀桥边野草花，乌衣巷口夕阳斜。旧时王谢堂前燕，飞入寻常百姓家。',
+                explanation: '<p>这首诗描绘了朱雀桥和乌衣巷的变迁，表达了对历史兴衰的感慨。</p><p><strong>词句解析：</strong></p><p><em>朱雀桥边野草花</em>：朱雀桥边长满了野草和野花，表现了朱雀桥的荒凉。</p><p><em>乌衣巷口夕阳斜</em>：乌衣巷口的夕阳西下，营造出一种凄凉的氛围。</p><p><em>旧时王谢堂前燕，飞入寻常百姓家</em>：过去王导、谢安等高门望族堂前的燕子，现在飞到了普通百姓家里，表现了历史的变迁和富贵的无常。</p>',
+                likes: 217
+            },
+            {            id: 25,            category: 'bridge',            categoryName: '古桥',            title: '枫桥夜泊',            author: '张继',            excerpt: '姑苏城外寒山寺，夜半钟声到客船。',            building: '枫桥（江苏苏州）',            image: '图片集/桥.png',
+                fullText: '月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船。',
+                explanation: '<p>这首诗描绘了枫桥夜晚的景色，表达了诗人的羁旅之愁。</p><p><strong>词句解析：</strong></p><p><em>月落乌啼霜满天</em>：月亮落下，乌鸦啼叫，霜气满天，营造出一种凄凉的氛围。</p><p><em>江枫渔火对愁眠</em>：对着江边的枫树和渔火，诗人忧愁难眠，表现了羁旅之愁。</p><p><em>姑苏城外寒山寺</em>：姑苏城外的寒山寺，点明了地点，增加了诗歌的画面感。</p><p><em>夜半钟声到客船</em>：半夜里的钟声传到了诗人的客船，钟声的悠扬与夜晚的寂静形成对比，进一步烘托了诗人的孤独和忧愁。</p>',
+                likes: 198
+            },
+            {            id: 26,            category: 'bridge',            categoryName: '古桥',            title: '忆秦娥·箫声咽',            author: '李白',            excerpt: '箫声咽，秦娥梦断秦楼月。',            building: '灞桥（陕西西安）',            image: '图片集/桥.png',
+                fullText: '箫声咽，秦娥梦断秦楼月。秦楼月，年年柳色，灞陵伤别。乐游原上清秋节，咸阳古道音尘绝。音尘绝，西风残照，汉家陵阙。',
+                explanation: '<p>这首词描绘了灞桥的离情别绪和历史沧桑。</p><p><strong>词句解析：</strong></p><p><em>箫声咽，秦娥梦断秦楼月</em>：箫声呜咽，秦娥从梦中惊醒，看到秦楼上的月亮，表现了离别的悲伤。</p><p><em>秦楼月，年年柳色，灞陵伤别</em>：秦楼上的月亮，年年都照着灞陵的柳树，见证了无数的离别，进一步强调了离别的悲伤。</p><p><em>乐游原上清秋节，咸阳古道音尘绝</em>：在乐游原的清秋节，咸阳古道上已经没有了车马的声音，表现了咸阳的衰落。</p><p><em>音尘绝，西风残照，汉家陵阙</em>：车马的声音已经消失，只有西风吹着残阳，照着汉朝的陵墓，表达了对历史变迁的感慨。</p>',
+                likes: 187
+            },
+            {            id: 27,            category: 'garden',            categoryName: '园林',            title: '拙政园图咏',            author: '文徵明',            excerpt: '流水断桥春草色，槿篱茅屋午鸡声。',            building: '拙政园（江苏苏州）',            image: '图片集/园林.png',
+                fullText: '流水断桥春草色，槿篱茅屋午鸡声。绝怜人境无车马，信有山林在市城。',
+                explanation: '<p>这首诗描绘了拙政园的宁静和美丽，表达了对园林生活的向往。</p><p><strong>词句解析：</strong></p><p><em>流水断桥春草色</em>：流水和断桥边的春草，描绘了拙政园的自然景色。</p><p><em>槿篱茅屋午鸡声</em>：槿树篱笆和茅屋，中午传来鸡叫声，表现了拙政园的宁静和田园气息。</p><p><em>绝怜人境无车马</em>：最可爱的是在人间却没有车马的喧嚣，表现了拙政园的宁静。</p><p><em>信有山林在市城</em>：确实在城市中存在着山林般的景色，表达了对拙政园的赞美。</p>',
+                likes: 175
+            },
+            {            id: 28,            category: 'garden',            categoryName: '园林',            title: '狮子林即景',            author: '惟则',            excerpt: '万竿绿玉绕禅房，头角森森笋稚长。',            building: '狮子林（江苏苏州）',            image: '图片集/园林.png',
+                fullText: '万竿绿玉绕禅房，头角森森笋稚长。坐起自携藤七尺，穿林络绎似巡堂。',
+                explanation: '<p>这首诗描绘了狮子林的竹林景色和禅意。</p><p><strong>词句解析：</strong></p><p><em>万竿绿玉绕禅房</em>：万竿竹子像绿玉一样环绕着禅房，描绘了狮子林的竹林景色。</p><p><em>头角森森笋稚长</em>：竹笋刚刚长出，头角森森，表现了春天的生机。</p><p><em>坐起自携藤七尺</em>：坐着或站起来，自己带着七尺藤杖，表现了诗人的悠闲。</p><p><em>穿林络绎似巡堂</em>：在竹林中穿来穿去，仿佛在巡堂一样，表现了诗人对竹林的喜爱。</p>',
+                likes: 168
+            },
+            {            id: 29,            category: 'garden',            categoryName: '园林',            title: '颐和园',            author: '乾隆',            excerpt: '玉泉山下昆明湖，万寿山前佛香阁。',            building: '颐和园（北京）',            image: '图片集/园林.png',
+                fullText: '玉泉山下昆明湖，万寿山前佛香阁。长廊曲折通幽处，亭台楼阁映碧波。春柳依依拂绿水，夏荷亭亭立清波。秋枫似火染层林，冬雪皑皑覆琼柯。',
+                explanation: '<p>这首诗描绘了颐和园的四季景色，表达了对颐和园的赞美。</p><p><strong>词句解析：</strong></p><p><em>玉泉山下昆明湖，万寿山前佛香阁</em>：玉泉山下的昆明湖，万寿山前的佛香阁，点明了颐和园的主要景点。</p><p><em>长廊曲折通幽处，亭台楼阁映碧波</em>：长廊曲折通向幽静的地方，亭台楼阁倒映在碧波之中，描绘了颐和园的建筑和水景。</p><p><em>春柳依依拂绿水，夏荷亭亭立清波</em>：春天的柳树依依拂着绿水，夏天的荷花亭亭玉立在清波之上，描绘了颐和园的春夏季景色。</p><p><em>秋枫似火染层林，冬雪皑皑覆琼柯</em>：秋天的枫叶像火一样染红了层林，冬天的白雪皑皑覆盖着树枝，描绘了颐和园的秋冬季景色。</p>',
+                likes: 182
+            },
+            {            id: 30,            category: 'garden',            categoryName: '园林',            title: '七律·移步换景品豫园',            author: '舜子',            excerpt: '曲径通幽问豫园，偏隅化境纳坤乾。',            building: '豫园（上海）',            image: '图片集/园林.png',
+                fullText: '曲径通幽问豫园，偏隅化境纳坤乾。嶙峋漏透黄石垒，潋滟清波碧水环。凿壁雕棂连谧静，飞檐翘角向云天。玲珑玉骨凝奇秀，名冠东南益寿年。',
+                explanation: '<p>这首诗描绘了豫园的景色，表达了对豫园的赞美。</p><p><strong>词句解析：</strong></p><p><em>曲径通幽问豫园，偏隅化境纳坤乾</em>：沿着曲折的小路通向幽静的豫园，在这个偏僻的角落，仿佛容纳了天地乾坤，表现了豫园的小巧玲珑和包罗万象。</p><p><em>嶙峋漏透黄石垒，潋滟清波碧水环</em>：嶙峋漏透的黄石堆砌而成，潋滟的清波环绕着园林，描绘了豫园的假山和水景。</p><p><em>凿壁雕棂连谧静，飞檐翘角向云天</em>：凿壁雕窗连接着宁静的环境，飞檐翘角向着云天，描绘了豫园的建筑特色。</p><p><em>玲珑玉骨凝奇秀，名冠东南益寿年</em>：豫园玲珑剔透，凝聚着奇秀的景色，在东南地区享有盛名，能够延年益寿，表达了对豫园的赞美。</p>',
+                likes: 170
+            }
+        ];
+
+        // 渲染诗文卡片
+        function renderPoetry(filter = 'all') {
+            const grid = document.getElementById('poetryGrid');
+            grid.innerHTML = '';
+
+            const filteredData = filter === 'all' 
+                ? poetryData 
+                : poetryData.filter(item => item.category === filter);
+
+            filteredData.forEach(poetry => {
+                const card = document.createElement('div');
+                card.className = 'poetry-card';
+                card.innerHTML = `
+                    <div class="poetry-image">
+                        <img src="${poetry.image}" alt="${poetry.building}">
+                    </div>
+                    <div class="poetry-content">
+                        <span class="poetry-category">${poetry.categoryName}</span>
+                        <h3 class="poetry-title">${poetry.title}</h3>
+                        <p class="poetry-author">— ${poetry.author}</p>
+                        <p class="poetry-excerpt">${poetry.excerpt}</p>
+                        <div class="poetry-building">
+                            <i class="fas fa-landmark"></i>
+                            <span>${poetry.building}</span>
+                        </div>
+                        <div class="poetry-footer">
+                            <div class="poetry-actions">
+                                <button class="action-btn" onclick="toggleLike(${poetry.id}, this)">
+                                    <i class="far fa-heart"></i>
+                                    <span>${poetry.likes}</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                            <button class="read-more-btn" onclick="showFullPoetry(${poetry.id})">
+                                阅读全文
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 筛选诗文
+        function filterPoetry(category) {
+            // 更新按钮状态
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.filter-btn').classList.add('active');
+
+            // 重新渲染
+            renderPoetry(category);
+        }
+
+        // 点赞功能
+        function toggleLike(id, btn) {
+            const icon = btn.querySelector('i');
+            const count = btn.querySelector('span');
+            
+            if (btn.classList.contains('liked')) {
+                btn.classList.remove('liked');
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                count.textContent = parseInt(count.textContent) - 1;
+            } else {
+                btn.classList.add('liked');
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                count.textContent = parseInt(count.textContent) + 1;
+            }
+        }
+
+        // 显示全文
+        function showFullPoetry(id) {
+            const poetry = poetryData.find(item => item.id === id);
+            if (poetry) {
+                document.getElementById('modalTitle').textContent = poetry.title;
+                document.getElementById('modalAuthor').textContent = `作者：${poetry.author}`;
+                document.getElementById('modalBuilding').textContent = `相关建筑：${poetry.building}`;
+                
+                // 处理诗词排版，两句一行
+                const lines = poetry.fullText.split('。').filter(line => line.trim() !== '');
+                let formattedText = '';
+                for (let i = 0; i < lines.length; i += 2) {
+                    if (i + 1 < lines.length) {
+                        formattedText += lines[i] + '。' + '\n' + lines[i + 1] + '。' + '\n\n';
+                    } else {
+                        formattedText += lines[i] + '。';
+                    }
+                }
+                document.getElementById('modalFullText').textContent = formattedText;
+                
+                document.getElementById('modalExplanation').innerHTML = poetry.explanation;
+                document.getElementById('poetryModal').style.display = 'block';
+            }
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('poetryModal').style.display = 'none';
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('poetryModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPoetry();
+        });
+
+        // 问答功能
+        const quizQuestions = [
+            {
+                type: 'multiple',
+                question: '下列哪首诗与黄鹤楼有关？',
+                options: [
+                    '《登鹳雀楼》',
+                    '《黄鹤楼》',
+                    '《滕王阁序》',
+                    '《岳阳楼记》'
+                ],
+                correctAnswer: 1
+            },
+            {
+                type: 'multiple',
+                question: '"五步一楼，十步一阁"描述的是哪座建筑？',
+                options: [
+                    '阿房宫',
+                    '故宫',
+                    '大明宫',
+                    '颐和园'
+                ],
+                correctAnswer: 0
+            },
+            {
+                type: 'multiple',
+                question: '"姑苏城外寒山寺，夜半钟声到客船"中的寒山寺位于哪里？',
+                options: [
+                    '杭州',
+                    '苏州',
+                    '南京',
+                    '扬州'
+                ],
+                correctAnswer: 1
+            },
+            {
+                type: 'multiple',
+                question: '"二十四桥明月夜，玉人何处教吹箫"中的二十四桥位于哪里？',
+                options: [
+                    '苏州',
+                    '杭州',
+                    '扬州',
+                    '南京'
+                ],
+                correctAnswer: 2
+            },
+            {
+                type: 'multiple',
+                question: '"环滁皆山也"描述的是哪座亭台？',
+                options: [
+                    '醉翁亭',
+                    '爱晚亭',
+                    '沧浪亭',
+                    '放鹤亭'
+                ],
+                correctAnswer: 0
+            },
+            {
+                type: 'fill',
+                question: '"滕王高阁临江渚"中的"滕王高阁"指的是？',
+                correctAnswer: '滕王阁'
+            },
+            {
+                type: 'fill',
+                question: '"白日依山尽，黄河入海流"是在哪个楼上所作？',
+                correctAnswer: '鹳雀楼'
+            },
+            {
+                type: 'fill',
+                question: '"欲穷千里目，更上一层楼"是在哪个楼上所作？',
+                correctAnswer: '鹳雀楼'
+            },
+            {
+                type: 'fill',
+                question: '"春柳依依拂绿水，夏荷亭亭立清波"描述的是哪座园林？',
+                correctAnswer: '颐和园'
+            },
+            {
+                type: 'fill',
+                question: '"草蔓花枝与世新，登临空复想清尘"描述的是哪座亭台？',
+                correctAnswer: '沧浪亭'
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(-1);
+
+        function openQuizModal() {
+            currentQuestion = 0;
+            userAnswers = new Array(quizQuestions.length).fill(-1);
+            renderQuestion();
+            document.getElementById('quizModal').style.display = 'block';
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quizModal').style.display = 'none';
+        }
+
+        function renderQuestion() {
+            const quizContent = document.getElementById('quizContent');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (currentQuestion >= quizQuestions.length) {
+                renderResult();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestion];
+            
+            if (question.type === 'multiple') {
+                quizContent.innerHTML = `
+                    <div class="quiz-question">
+                        <h3>问题 ${currentQuestion + 1}/${quizQuestions.length}</h3>
+                        <p>${question.question}</p>
+                        <div class="quiz-options">
+                            ${question.options.map((option, index) => `
+                                <div class="quiz-option ${userAnswers[currentQuestion] === index ? 'selected' : ''}" onclick="selectOption(${index})">
+                                    <span>${String.fromCharCode(65 + index)}. ${option}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (question.type === 'fill') {
+                quizContent.innerHTML = `
+                    <div class="quiz-question">
+                        <h3>问题 ${currentQuestion + 1}/${quizQuestions.length}</h3>
+                        <p>${question.question}</p>
+                        <div class="quiz-fill">
+                            <input type="text" id="fillAnswer" value="${userAnswers[currentQuestion] !== -1 ? userAnswers[currentQuestion] : ''}" placeholder="请输入答案" oninput="updateFillAnswer(this.value)">
+                        </div>
+                    </div>
+                `;
+            }
+
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizQuestions.length - 1 ? '提交答案' : '下一题';
+        }
+
+        function updateFillAnswer(value) {
+            userAnswers[currentQuestion] = value;
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                currentQuestion++;
+                renderQuestion();
+            }
+        }
+
+        function renderResult() {
+            const quizContent = document.getElementById('quizContent');
+            const quizNav = document.getElementById('quizNav');
+
+            let score = 0;
+            let wrongQuestions = [];
+
+            userAnswers.forEach((answer, index) => {
+                const question = quizQuestions[index];
+                let isCorrect = false;
+                
+                if (question.type === 'multiple') {
+                    isCorrect = answer === question.correctAnswer;
+                } else if (question.type === 'fill') {
+                    isCorrect = answer.toLowerCase().trim() === question.correctAnswer.toLowerCase().trim();
+                }
+                
+                if (isCorrect) {
+                    score++;
+                } else {
+                    wrongQuestions.push({
+                        index: index,
+                        question: question,
+                        userAnswer: answer
+                    });
+                }
+            });
+
+            const percentage = (score / quizQuestions.length) * 100;
+            let message = '';
+
+            if (percentage >= 80) {
+                message = '太棒了！你对古诗中的建筑知识非常了解！';
+            } else if (percentage >= 60) {
+                message = '不错！你对古诗中的建筑知识有一定了解。';
+            } else {
+                message = '继续努力！多了解一些古诗中的建筑知识吧。';
+            }
+
+            let resultHTML = `
+                <div class="quiz-result">
+                    <h3>答题完成！</h3>
+                    <div class="quiz-result-score">${score}/${quizQuestions.length}</div>
+                    <p class="quiz-result-message">${message}</p>
+            `;
+
+            if (wrongQuestions.length > 0) {
+                resultHTML += `
+                    <button class="quiz-nav-btn" onclick="showWrongQuestions()" style="margin-top: 10px;">查看错题</button>
+                `;
+            }
+
+            resultHTML += `
+                    <button class="quiz-nav-btn" onclick="openQuizModal()" style="margin-top: 10px;">重新答题</button>
+                </div>
+            `;
+
+            quizContent.innerHTML = resultHTML;
+            quizNav.style.display = 'none';
+        }
+
+        function showWrongQuestions() {
+            const quizContent = document.getElementById('quizContent');
+            const quizNav = document.getElementById('quizNav');
+
+            let wrongQuestions = [];
+            userAnswers.forEach((answer, index) => {
+                const question = quizQuestions[index];
+                let isCorrect = false;
+                
+                if (question.type === 'multiple') {
+                    isCorrect = answer === question.correctAnswer;
+                } else if (question.type === 'fill') {
+                    isCorrect = answer.toLowerCase().trim() === question.correctAnswer.toLowerCase().trim();
+                }
+                
+                if (!isCorrect) {
+                    wrongQuestions.push({
+                        index: index,
+                        question: question,
+                        userAnswer: answer
+                    });
+                }
+            });
+
+            let wrongHTML = `
+                <div class="quiz-result">
+                    <h3>错题分析</h3>
+                    <p class="quiz-result-message">你共有 ${wrongQuestions.length} 道题答错了，以下是详细解析：</p>
+            `;
+
+            wrongQuestions.forEach((item, idx) => {
+                const question = item.question;
+                const userAnswer = item.userAnswer;
+                const correctAnswer = question.correctAnswer;
+                
+                wrongHTML += `
+                    <div class="quiz-question" style="margin-top: 20px;">
+                        <h3>第 ${item.index + 1} 题</h3>
+                        <p>${question.question}</p>
+                `;
+
+                if (question.type === 'multiple') {
+                    wrongHTML += `
+                        <div class="quiz-options" style="margin-top: 10px;">
+                            ${question.options.map((option, index) => `
+                                <div class="quiz-option ${userAnswer === index ? 'selected' : ''} ${index === correctAnswer ? 'correct' : ''}">
+                                    <span>${String.fromCharCode(65 + index)}. ${option}</span>
+                                    ${index === correctAnswer ? '<span style="color: green; margin-left: 10px;">(正确答案)</span>' : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (question.type === 'fill') {
+                    wrongHTML += `
+                        <div style="margin-top: 10px;">
+                            <p><strong>你的答案：</strong>${userAnswer || '未作答'}</p>
+                            <p><strong>正确答案：</strong>${correctAnswer}</p>
+                        </div>
+                    `;
+                }
+
+                wrongHTML += `
+                    </div>
+                `;
+            });
+
+            wrongHTML += `
+                    <button class="quiz-nav-btn" onclick="renderResult()" style="margin-top: 20px;">返回结果</button>
+                </div>
+            `;
+
+            quizContent.innerHTML = wrongHTML;
+            quizNav.style.display = 'none';
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('poetryModal');
+            const quizModal = document.getElementById('quizModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+            if (event.target == quizModal) {
+                quizModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

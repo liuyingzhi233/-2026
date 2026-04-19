@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营造文脉</title>
+    <!-- 引入Font Awesome图标库 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../ai-assistant.js"></script>
+    <style>
+        /* 全局变量定义 */
+        :root {
+            --primary-color: #8B4513; /* 主色调-棕木色 */
+            --secondary-color: #FFFACD; /* 辅助色-鹅黄 */
+            --accent-color: #E6D787; /* 点缀色-浅金 */
+            --text-dark: #2D2D2D; /* 正文深色 */
+            --text-light: #5A3E36; /* 次要文字色 */
+            --dark-purple: #1A0638; /* 深紫色方块底色 */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-base: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* 重置默认样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 音频控制按钮样式 */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            transition: var(--transition-base);
+        }
+
+        .audio-control:hover {
+            background-color: #6d3a0f;
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .audio-icon {
+            font-size: 24px;
+        }
+
+        /* 雪花效果 */
+        .snowfall {
+            position: fixed;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 100px);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .snowflake {
+            position: absolute;
+            background-image: url("雪花.PNG");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.8;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 跳转动画样式 */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #49138b 0%, #ae79dc 50%, #49138b 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .transition-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 装饰元素 */
+        .cloud-decoration {
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 300px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            animation: cloudMove 8s linear infinite;
+        }
+
+        .cloud-decoration-top-2 {
+            position: absolute;
+            top: 10%;
+            right: -10%;
+            width: 250px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            animation: cloudMove 10s linear infinite reverse;
+        }
+
+        .cloud-decoration-bottom {
+            position: absolute;
+            bottom: 20%;
+            left: -10%;
+            width: 280px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 45px;
+            animation: cloudMove 8s linear infinite reverse;
+        }
+
+        .cloud-decoration-bottom-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 320px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            animation: cloudMove 10s linear infinite;
+        }
+
+        .side-decoration {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 400px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: sideFade 3s ease-in-out infinite;
+        }
+
+        .side-decoration.left {
+            left: 0;
+        }
+
+        .side-decoration.right {
+            right: 0;
+            animation-delay: 1.5s;
+        }
+
+        .circle-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: circleExpand 3s ease-in-out infinite;
+        }
+
+        .circle-decoration.circle-1 {
+            top: 20%;
+            left: 20%;
+        }
+
+        .circle-decoration.circle-2 {
+            top: 30%;
+            right: 20%;
+            animation-delay: 0.5s;
+        }
+
+        .circle-decoration.circle-3 {
+            bottom: 20%;
+            left: 25%;
+            animation-delay: 1s;
+        }
+
+        .circle-decoration.circle-4 {
+            bottom: 30%;
+            right: 25%;
+            animation-delay: 1.5s;
+        }
+
+        .circle-decoration.circle-5 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: fall 4s linear infinite;
+        }
+
+        .petal:nth-child(1) { left: 5%; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 15%; animation-delay: 0.3s; }
+        .petal:nth-child(3) { left: 25%; animation-delay: 0.6s; }
+        .petal:nth-child(4) { left: 35%; animation-delay: 0.9s; }
+        .petal:nth-child(5) { left: 45%; animation-delay: 1.2s; }
+        .petal:nth-child(6) { left: 55%; animation-delay: 1.5s; }
+        .petal:nth-child(7) { left: 65%; animation-delay: 1.8s; }
+        .petal:nth-child(8) { left: 75%; animation-delay: 2.1s; }
+        .petal:nth-child(9) { left: 85%; animation-delay: 2.4s; }
+        .petal:nth-child(10) { left: 95%; animation-delay: 2.7s; }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        @keyframes cloudMoveLeft {
+            0% { transform: translateX(50%); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes sideFade {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes circleExpand {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .transition-content {
+            text-align: center;
+            color: #FFFACD;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 印章效果 */
+        .seal {
+            width: 220px;
+            height: 220px;
+            border: 4px solid #FFFACD;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: rotate 2s ease-in-out;
+            box-shadow: 0 0 30px rgba(255, 250, 205, 0.3), inset 0 0 30px rgba(255, 250, 205, 0.1);
+        }
+
+        .seal::before {
+            content: "营造华夏";
+            font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .seal::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid #FFFACD;
+            border-radius: 50%;
+        }
+
+        /* 古风文字 */
+        .transition-text {
+            font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+            font-size: 24px;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* 动画效果 */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--text-dark);
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            position: relative;
+            background-color: #f4f4f4;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 顶部固定背景层：背景4.1 (保留原有顶部背景) */
+        .fixed-bg-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: url("背景4.1.JPG") no-repeat center top;
+            background-size: 100% auto;
+            pointer-events: none;
+        }
+
+        .fixed-bg-top-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: url("背景4.1.JPG") no-repeat center top;
+            background-size: 100% auto;
+            filter: blur(30px) brightness(10);
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        /* 主体区域背景：背景4.2.jpg (低虚化) */
+        .content-bg-layer {
+            position: relative;
+            z-index: 1;
+            background: url("背景4.2.jpg") no-repeat center top;
+            background-size: cover;
+            background-attachment: scroll;
+            min-height: 100vh;
+            padding: 50px 0 0;
+            overflow: hidden;
+        }
+
+        /* 主体背景模糊遮罩（极轻微虚化） */
+        .content-bg-blur {
+            position: absolute;
+            top: 20%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url("背景4.2.jpg") no-repeat center 30%;
+            background-size: cover;
+            filter: blur(2px) brightness(0.95); /* 几乎无虚化 */
+            transform: scale(1.02);
+            pointer-events: none;
+        }
+
+        /* 导航栏样式 */
+        .nav-bar {
+            background: rgb(38, 4, 72);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-base);
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-right: auto;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: var(--transition-base);
+        }
+
+        .nav-btn:last-child {
+            border-right: none;
+        }
+
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+            transition: var(--transition-base);
+            transform: translateX(-50%);
+        }
+
+        .nav-btn:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn:hover::after {
+            width: 80%;
+        }
+
+        /* 顶部介绍区域 */
+        .intro-section {
+            padding: 80px 0;
+            position: relative;
+            text-align: center;
+            margin-top: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding-bottom: 40px;
+            overflow: hidden;
+            background: transparent;
+            border-bottom: 8px solid rgb(38, 4, 72);
+        }
+
+        /* 背景遮罩层 */
+        .intro-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.4);
+            z-index: 1;
+        }
+
+        /* 顶图底部装饰性回文分隔线 */
+        .intro-section::after {
+            content: "";
+            position: absolute;
+            bottom: 11px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='40' viewBox='0 0 100 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM20 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM40 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM60 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM80 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5z' fill='%23260448' fill-opacity='0.9'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 40px 40px;
+            z-index: 100;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .intro-title-en {
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: 18px;
+            color: #1f3985;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(247, 243, 243, 0.9);
+        }
+
+        .intro-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 64px;
+            color: #1f3985;
+            margin-bottom: 30px;
+            letter-spacing: 12px;
+            text-shadow: 0 4px 15px rgba(247, 243, 243, 0.965);
+        }
+
+        .intro-text {
+            font-size: 18px;
+            line-height: 2.2;
+            color: #072e61;
+            text-align: justify;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(11, 9, 9, 0.9);
+        }
+
+        /* 技术脉络图片布局 */
+        .tech-gallery {
+            width: 85%;
+            margin: 0 auto 20px;
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 隐藏原标题 */
+        .gallery-title {
+            display: none;
+        }
+
+        /* 砖石布局 */
+        .gallery-grid {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-auto-rows: 270px;
+            grid-auto-flow: dense;
+        }
+
+        /* 深紫色文字方块 */
+        .purple-text-block {
+            grid-column: span 1;
+            grid-row: span 1;
+            background-color: var(--dark-purple);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .purple-text-block:hover {
+            transform: scale(1.05);
+        }
+
+        .purple-text-block h2 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 60px;
+            color: #ffffff;
+            letter-spacing: 4px;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin: 0;
+        }
+
+        /* 文字说明部分 */
+        .section-text {
+            grid-column: span 2;
+            grid-row: span 1;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgb(31, 17, 87);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .section-text:hover {
+            transform: scale(1.02);
+        }
+
+        .section-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgb(38, 20, 108);
+            text-align: justify;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* 第二个文字说明部分 */
+        .section-text-second {
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgb(68, 34, 203);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .section-text-second:hover {
+            transform: scale(1.02);
+        }
+
+        .section-text-second p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgb(43, 7, 82);
+            text-align: justify;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* 图片容器 */
+        .tech-item {
+            position: relative;
+        }
+
+        /* 技术脉络部分布局 */
+        .tech-gallery:nth-child(1) .gallery-grid {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(3, 270px);
+            grid-auto-flow: dense;
+        }
+
+        /* 技术脉络部分元素位置 */
+        .tech-gallery:nth-child(1) .tech-item-1 {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(1) .tech-item-2 {
+            grid-column: 4 / 6;
+            grid-row: 3 / 4;
+        }
+
+        .tech-gallery:nth-child(1) .tech-item-3 {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(1) .tech-item-4 {
+            grid-column: 1 / 2;
+            grid-row: 2 / 4;
+        }
+
+        .tech-gallery:nth-child(1) .tech-item-5 {
+            grid-column: 4 / 6;
+            grid-row: 1 / 3;
+        }
+
+        .tech-gallery:nth-child(1) .tech-item-6 {
+            grid-column: 4 / 5;
+            grid-row: 3 / 4;
+        }
+
+        .tech-gallery:nth-child(1) .tech-item-7 {
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+        }
+
+        /* 技术脉络部分的小标题位置 */
+        .tech-gallery:nth-child(1) .purple-text-block {
+            grid-column: 2 / 3;
+            grid-row: 3 / 4;
+        }
+
+        /* 技术脉络部分的文字位置 */
+        .tech-gallery:nth-child(1) .section-text {
+            grid-column: 3 / 4;
+            grid-row: 2 / 3;
+        }
+
+        /* 技术脉络部分的第二个文字块 */
+        .tech-gallery:nth-child(1) .section-text-second {
+            grid-column: 4 / 5;
+            grid-row: 3 / 4;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+        }
+
+        .tech-gallery:nth-child(1) .section-text-second p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            text-align: justify;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* 文化观念部分布局 */
+        .tech-gallery:nth-child(2) .gallery-grid {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(3, 270px);
+            grid-auto-flow: dense;
+        }
+
+        /* 文化观念部分元素位置 */
+        .tech-gallery:nth-child(2) .tech-item-1 {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(2) .tech-item-2 {
+            grid-column: 5 / 6;
+            grid-row: 1 / 3;
+        }
+
+        .tech-gallery:nth-child(2) .tech-item-3 {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(2) .tech-item-4 {
+            grid-column: 1 / 2;
+            grid-row: 2 / 4;
+        }
+
+        .tech-gallery:nth-child(2) .tech-item-5 {
+            grid-column: 4 / 5;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(2) .tech-item-6 {
+            grid-column: 3 / 5;
+            grid-row: 3 / 4;
+        }
+
+        .tech-gallery:nth-child(2) .tech-item-7 {
+            grid-column: 4 / 5;
+            grid-row: 2 / 3;
+        }
+
+        /* 文化观念部分的小标题位置 */
+        .tech-gallery:nth-child(2) .purple-text-block {
+            grid-column: 2 / 3;
+            grid-row: 3 / 4;
+        }
+
+        /* 文化观念部分的文字位置 */
+        .tech-gallery:nth-child(2) .section-text {
+            grid-column: 2 / 4;
+            grid-row: 2 / 3;
+        }
+
+        /* 地域文脉部分布局 */
+        .tech-gallery:nth-child(3) .gallery-grid {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(3, 270px);
+            grid-auto-flow: dense;
+        }
+
+        /* 地域文脉部分元素位置 */
+        .tech-gallery:nth-child(3) .tech-item-1 {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(3) .tech-item-2 {
+            grid-column: 4 / 6;
+            grid-row: 1 / 3;
+        }
+
+        .tech-gallery:nth-child(3) .tech-item-3 {
+            grid-column: 3 / 4;
+            grid-row: 3 / 4;
+        }
+
+        .tech-gallery:nth-child(3) .tech-item-4 {
+            grid-column: 1 / 2;
+            grid-row: 2 / 4;
+        }
+
+        .tech-gallery:nth-child(3) .tech-item-5 {
+            grid-column: 2 / 3;
+            grid-row: 3 / 4;
+        }
+
+        .tech-gallery:nth-child(3) .tech-item-6 {
+            grid-column: 4 / 6;
+            grid-row: 3 / 4;
+        }
+
+        .tech-gallery:nth-child(3) .tech-item-7 {
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+        }
+
+        /* 地域文脉部分的小标题位置 */
+        .tech-gallery:nth-child(3) .purple-text-block {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+        }
+
+        /* 地域部分的文字位置 */
+        .tech-gallery:nth-child(3) .section-text {
+            grid-column: 2 / 4;
+            grid-row: 2 / 3;
+        }
+
+        /* 地域部分布局 */
+        .tech-gallery:nth-child(4) .gallery-grid {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(3, 270px);
+            grid-auto-flow: dense;
+        }
+
+        /* 地域部分元素位置 */
+        .tech-gallery:nth-child(4) .tech-item-1 {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(4) .tech-item-2 {
+            grid-column: 5 / 6;
+            grid-row: 2 / 4;
+        }
+
+        .tech-gallery:nth-child(4) .tech-item-3 {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(4) .tech-item-4 {
+            grid-column: 1 / 2;
+            grid-row: 2 / 4;
+        }
+
+        .tech-gallery:nth-child(4) .tech-item-5 {
+            grid-column: 4 / 6;
+            grid-row: 1 / 2;
+        }
+
+        .tech-gallery:nth-child(4) .tech-item-6 {
+            grid-column: 3 / 5;
+            grid-row: 3 / 4;
+        }
+
+        .tech-gallery:nth-child(4) .tech-item-7 {
+            grid-column: 4 / 5;
+            grid-row: 2 / 3;
+        }
+
+        /* 地域部分的小标题位置 */
+        .tech-gallery:nth-child(4) .purple-text-block {
+            grid-column: 2 / 3;
+            grid-row: 3 / 4;
+        }
+
+        /* 地域部分的文字位置 */
+        .tech-gallery:nth-child(4) .section-text {
+            grid-column: 2 / 4;
+            grid-row: 2 / 3;
+        }
+
+        /* 图片容器 */
+        .tech-img-wrapper {
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 3px solid rgba(42, 1, 53, 0.8);
+            overflow: hidden;
+            transition: var(--transition-base);
+            display: block;
+            height: 100%;
+        }
+
+        /* 图片样式 - 保持原始长宽比例 */
+        .tech-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition-base);
+        }
+
+        .tech-img-wrapper:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+            z-index: 10;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 992px) {
+            .purple-text-block {
+                grid-column: span 1;
+                grid-row: span 1;
+                padding: 20px;
+            }
+            .purple-text-block h2 {
+                font-size: 20px;
+            }
+            .section-text {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .tech-item-1, .tech-item-2, .tech-item-3, 
+            .tech-item-4, .tech-item-5, .tech-item-6 {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                grid-auto-rows: 200px;
+                gap: 10px;
+            }
+        }
+
+        /* 图片放大模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        #caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: #ccc;
+            padding: 10px 0;
+            height: 150px;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* 图片悬停效果 */
+        .tech-img {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tech-img:hover {
+            opacity: 0.8;
+        }
+
+        /* 音频控制按钮 */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1A0638;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .audio-control:hover {
+            background-color: #2A1648;
+            transform: scale(1.1);
+        }
+
+        .audio-icon {
+            font-size: 24px;
+        }
+    </style>
+    <!-- 引入马善政字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+    <!-- 引入Font Awesome图标库 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部固定背景层（模糊） -->
+    <div class="fixed-bg-top-blur"></div>
+    <!-- 顶部固定背景层（主背景） -->
+    <div class="fixed-bg-top"></div>
+    
+    <!-- 背景音乐标签 -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="坐隐松烟.wav" type="audio/wav">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <!-- 音频控制按钮 -->
+    <div class="audio-control" id="audioControl">
+        <i class="fas fa-volume-up audio-icon" id="audioIcon"></i>
+    </div>
+    
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="../主界面/主界面.html" class="nav-btn">首页</a>
+            <a href="../华夏筑影/华夏筑影.html" class="nav-btn">华夏筑影</a>
+            <a href="../匠心传世/分页2.html" class="nav-btn">匠心传世</a>
+            <a href="../名筑千秋/名筑千秋.html" class="nav-btn">名筑千秋</a>
+            <a href="页面4.html" class="nav-btn">营造文脉</a>
+            <a href="../社区/个人中心.html" class="nav-btn">社区</a>
+        </div>
+    </nav>
+
+    <!-- 顶部介绍区域 -->
+    <div class="intro-section">
+        <div class="intro-content">
+            <div class="intro-title-en">Yingzao Wenmai · Soul of Huaxia</div>
+            <h1 class="intro-title">营造文脉 · 华夏之魂</h1>
+            <p class="intro-text"> 文脉传承，薪火不息。中国传统建筑文脉是华夏文明的重要载体，从营造法式到天工开物，从榫卯结构到园林意境，每一处细节都凝结着先人的智慧与审美。</p>
+            <p class="intro-text"> 我们致力于挖掘、整理、传播中国传统建筑的文脉精髓，让千年营造智慧在当代焕发生机，让更多人读懂中国建筑里的文化密码。</p>
+            <div style="margin-top: 40px;">
+                <a href="../unity游戏/文化连连看/文化连连看.html" class="start-game-btn" style="display: inline-block; padding: 18px 50px; background: linear-gradient(135deg, #49138b, #2A0648); color: #FFFACD; text-decoration: none; font-size: 22px; font-weight: bold; letter-spacing: 3px; border-radius: 50px; box-shadow: 0 8px 25px rgba(73, 19, 139, 0.4); transition: all 0.3s ease; font-family: 'Ma Shan Zheng', 'FangSong', serif;">开始游戏</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主体区域（紧凑布局） -->
+    <div class="content-bg-layer">
+        <!-- 主体背景模糊遮罩 -->
+        <div class="content-bg-blur"></div>
+        
+        <!-- 技术脉络部分 -->
+        <div class="tech-gallery">
+            <div class="gallery-grid">
+                <!-- 7张技术脉络图片 -->
+                <div class="tech-item-1">
+                    <div class="tech-img-wrapper">
+                        <img src="技术脉络1.jpg" alt="技术脉络1" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-3">
+                    <div class="tech-img-wrapper">
+                        <img src="技术脉络3.jpg" alt="技术脉络3" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-5">
+                    <div class="tech-img-wrapper">
+                        <img src="技术脉络5.jpg" alt="技术脉络5" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-4">
+                    <div class="tech-img-wrapper">
+                        <img src="技术脉络4.jpg" alt="技术脉络4" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-7">
+                    <div class="tech-img-wrapper">
+                        <img src="技术脉络7.jpg" alt="技术脉络7" class="tech-img">
+                    </div>
+                </div>
+                <div class="section-text">
+                    <p>榫卯结构的成熟，让木构建筑在地震中 "墙倒屋不塌"；斗拱体系的精妙，不仅实现了大跨度的屋顶悬挑，更成为等级与美学的象征。从《营造法式》的标准化营造，到明清官式建筑的精密计算，中国古代建筑始终在技术理性与艺术表达之间，走出了一条独属于东方的道路。
+                    </p>
+                </div>
+                <div class="tech-item-6">
+                    <div class="tech-img-wrapper">
+                        <img src="技术脉络6.jpg" alt="技术脉络6" class="tech-img">
+                    </div>
+                </div>
+                <div class="purple-text-block">
+                    <h2>技术脉络</h2>
+                </div>
+                <div class="tech-item-2">
+                    <div class="tech-img-wrapper">
+                        <img src="技术脉络2.jpg" alt="技术脉络2" class="tech-img">
+                    </div>
+                </div>
+                <div class="section-text-second">
+                    <p>中国古代建筑的技术脉络，是一部材料与工艺的演进史诗。从新石器时代的穴居巢处，到商周的版筑夯土，再到秦汉的高台楼阁，技术的突破始终是建筑发展的基石。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 文化观念部分 -->
+        <div class="tech-gallery">
+            <div class="gallery-grid">
+                <!-- 7张文化观念图片 -->
+                <div class="tech-item-1">
+                    <div class="tech-img-wrapper">
+                        <img src="文化观念1.jpg" alt="文化观念1" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-3">
+                    <div class="tech-img-wrapper">
+                        <img src="文化观念3.jpg" alt="文化观念3" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-5">
+                    <div class="tech-img-wrapper">
+                        <img src="文化观念5.jpg" alt="文化观念5" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-2">
+                    <div class="tech-img-wrapper">
+                        <img src="文化观念2.jpg" alt="文化观念2" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-4">
+                    <div class="tech-img-wrapper">
+                        <img src="文化观念4.jpg" alt="文化观念4" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-7">
+                    <div class="tech-img-wrapper">
+                        <img src="文化观念7.jpg" alt="文化观念7" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-6">
+                    <div class="tech-img-wrapper">
+                        <img src="文化观念6.jpg" alt="文化观念6" class="tech-img">
+                    </div>
+                </div>
+                <div class="purple-text-block">
+                    <h2>文化观念</h2>
+                </div>
+                <div class="section-text">
+                    <p>中国古代建筑深深植根于 "天人合一" 的宇宙观与 "礼乐秩序" 的社会观。 坐北朝南、中轴对称 的布局，不仅是对日照与风向的科学利用，更是对 "天子中而处" 等级秩序的空间转译。从紫禁城的宏伟庄严，到江南园林的曲径通幽，每一处空间都在无声地诉说着中国人对宇宙、社会与人生的独特理解。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 地域文脉部分 -->
+        <div class="tech-gallery">
+            <div class="gallery-grid">
+                <!-- 7张地域文脉图片 -->
+                <div class="tech-item-1">
+                    <div class="tech-img-wrapper">
+                        <img src="地域文脉1.jpg" alt="地域文脉1" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-3">
+                    <div class="tech-img-wrapper">
+                        <img src="地域文脉3.jpg" alt="地域文脉3" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-5">
+                    <div class="tech-img-wrapper">
+                        <img src="地域文脉5.jpg" alt="地域文脉5" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-2">
+                    <div class="tech-img-wrapper">
+                        <img src="地域文脉2.jpg" alt="地域文脉2" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-4">
+                    <div class="tech-img-wrapper">
+                        <img src="地域文脉4.jpg" alt="地域文脉4" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-7">
+                    <div class="tech-img-wrapper">
+                        <img src="地域文脉7.jpg" alt="地域文脉7" class="tech-img">
+                    </div>
+                </div>
+                <div class="tech-item-6">
+                    <div class="tech-img-wrapper">
+                        <img src="地域文脉6.jpg" alt="地域文脉6" class="tech-img">
+                    </div>
+                </div>
+                <div class="purple-text-block">
+                    <h2>地域文脉</h2>
+                </div>
+                <div class="section-text">
+                    <p>广袤的国土孕育了异彩纷呈的地域建筑文脉。北方的四合院，以厚重的砖墙和封闭的院落，抵御着凛冽的寒风，也守护着家族的伦理；南方的吊脚楼，依山就势，轻盈通透，是对湿热气候与山地地形的巧妙适应；西北的窑洞，凿土而居，冬暖夏凉，是黄土高原上的生存智慧；西南的鼓楼与风雨桥，则是侗族等少数民族集体记忆与社群纽带的物质载体。这些建筑，是地域气候、材料与人文精神共同塑造的文化基因。</p>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <!-- 跳转动画元素 -->
+    <div class="transition-overlay" id="transitionOverlay">
+        <!-- 装饰元素 -->
+        <div class="cloud-decoration"></div>
+        <div class="cloud-decoration-top-2"></div>
+        <div class="cloud-decoration-bottom"></div>
+        <div class="cloud-decoration-bottom-2"></div>
+        <div class="side-decoration left"></div>
+        <div class="side-decoration right"></div>
+        <div class="circle-decoration circle-1"></div>
+        <div class="circle-decoration circle-2"></div>
+        <div class="circle-decoration circle-3"></div>
+        <div class="circle-decoration circle-4"></div>
+        <div class="circle-decoration circle-5"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        
+        <div class="transition-content">
+            <div class="seal"></div>
+            <div class="transition-text">营造华夏</div>
+        </div>
+    </div>
+
+    <!-- 图片放大模态框 -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="caption"></div>
+    </div>
+
+    <script>
+        // 图片放大功能
+        var modal = document.getElementById("imageModal");
+        var modalImg = document.getElementById("modalImage");
+        var captionText = document.getElementById("caption");
+        var techImgs = document.getElementsByClassName("tech-img");
+        var span = document.getElementsByClassName("close")[0];
+
+        // 为每个图片添加点击事件
+        for (var i = 0; i < techImgs.length; i++) {
+            techImgs[i].onclick = function() {
+                modal.style.display = "block";
+                modalImg.src = this.src;
+                captionText.innerHTML = this.alt;
+            }
+        }
+
+        // 关闭模态框
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // 雪花效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const snowfall = document.createElement('div');
+            snowfall.className = 'snowfall';
+            document.body.appendChild(snowfall);
+
+            function createSnowflake() {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                
+                // 随机大小（调大）
+                const size = Math.random() * 20 + 10;
+                snowflake.style.width = size + 'px';
+                snowflake.style.height = size + 'px';
+                
+                // 随机位置
+                snowflake.style.left = Math.random() * 100 + '%';
+                
+                // 随机初始高度（从顶部上方不同位置开始）
+                const initialY = Math.random() * -100;
+                snowflake.style.top = initialY + 'px';
+                
+                // 随机延迟
+                const delay = Math.random() * 10;
+                snowflake.style.animationDelay = delay + 's';
+                
+                // 随机持续时间
+                const duration = Math.random() * 10 + 10;
+                snowflake.style.animationDuration = duration + 's';
+                
+                // 随机摇摆幅度
+                const sway = Math.random() * 100 - 50;
+                snowflake.style.transform = `translateX(${sway}px)`;
+                
+                snowfall.appendChild(snowflake);
+
+                // 一段时间后移除雪花
+                setTimeout(() => {
+                    if (snowflake.parentNode) {
+                        snowflake.parentNode.removeChild(snowflake);
+                    }
+                }, (duration + delay) * 1000);
+            }
+
+            // 持续创建雪花
+            setInterval(createSnowflake, 300);
+        });
+
+        // 背景音乐控制逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('backgroundMusic');
+            const audioControl = document.getElementById('audioControl');
+            const audioIcon = document.getElementById('audioIcon');
+            let isPlaying = false;
+
+            // 进场自动播放
+            function autoPlayAudio() {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    audioIcon.classList.remove('fa-volume-mute');
+                    audioIcon.classList.add('fa-volume-up');
+                }).catch(err => {
+                    console.log('音频自动播放失败，等待用户交互:', err);
+                    // 如果自动播放失败，回退到用户点击后播放
+                    document.addEventListener('click', function initAudio() {
+                        if (!isPlaying && audio.paused) {
+                            audio.play().then(() => {
+                                isPlaying = true;
+                                audioIcon.classList.remove('fa-volume-mute');
+                                audioIcon.classList.add('fa-volume-up');
+                            }).catch(err => {
+                                console.log('音频播放失败:', err);
+                            });
+                        }
+                        document.removeEventListener('click', initAudio);
+                    }, { once: true });
+                });
+            }
+
+            // 页面加载完成后尝试自动播放
+            autoPlayAudio();
+
+            // 音频控制按钮点击事件
+            audioControl.addEventListener('click', function(e) {
+                e.stopPropagation(); // 阻止事件冒泡，避免触发页面点击事件
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        audioIcon.classList.remove('fa-volume-mute');
+                        audioIcon.classList.add('fa-volume-up');
+                    }).catch(err => {
+                        console.log('音频播放失败:', err);
+                    });
+                } else {
+                    audio.pause();
+                    isPlaying = false;
+                    audioIcon.classList.remove('fa-volume-up');
+                    audioIcon.classList.add('fa-volume-mute');
+                }
+            });
+        });
+
+        // 跳转动画逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            const transitionOverlay = document.getElementById('transitionOverlay');
+            const links = document.querySelectorAll('.nav-btn');
+
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    if (href && href !== '#') {
+                        // 显示跳转动画
+                        transitionOverlay.classList.add('active');
+                        // 2秒后跳转到目标页面
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 2000);
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- 背景音乐 -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="坐隐松烟.wav" type="audio/wav">
+        您的浏览器不支持音频播放
+    </audio>
+
+</body>
+</html>

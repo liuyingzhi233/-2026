@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字古籍 - 营造华夏</title>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #2d5016;
+            --accent-color: #4a7c29;
+            --text-color: #333333;
+            --light-text: #ffffff;
+            --bg-color: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+            --transition-base: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "FangSong", serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            background: url('图片集/正文背景2.jpg') center/cover no-repeat fixed;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        .nav-bar {
+            background: rgba(61, 91, 41, 0.95);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(230, 215, 135, 0.5);
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--light-text);
+            margin-right: auto;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--light-text);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(230, 215, 135, 0.3);
+            position: relative;
+            transition: var(--transition-base);
+        }
+
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-btn:last-child {
+            border-right: none;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        /* 主要内容区域 */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* 古籍阅读区域 */
+        .book-reader {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .book-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .book-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .book-meta {
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* 翻页阅读区域 */
+        .page-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .page {
+            background-color: #f9f3e6;
+            width: 400px;
+            min-height: 550px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border-radius: 5px;
+        }
+
+        .page-left {
+            transform: rotate(-1deg);
+        }
+
+        .page-right {
+            transform: rotate(1deg);
+        }
+
+        .page-content {
+            font-size: 18px;
+            line-height: 2.0;
+            text-align: justify;
+            color: #333;
+            font-family: "SimSun", serif;
+        }
+
+        /* 控制按钮 */
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .control-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+        }
+
+        .control-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 工具栏 */
+        .toolbar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tool-btn {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-size: 14px;
+        }
+
+        .tool-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 标注相关样式 */
+        .annotation {
+            background-color: rgba(255, 223, 186, 0.5);
+            border-bottom: 2px solid #ff9800;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .annotation:hover {
+            background-color: rgba(255, 223, 186, 0.8);
+        }
+
+        .annotation-popup {
+            position: absolute;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        .annotation-content {
+            margin-bottom: 10px;
+        }
+
+        .annotation-actions {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .annotation-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .annotation-btn.edit {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .annotation-btn.delete {
+            background-color: #f44336;
+            color: white;
+        }
+
+        /* 标注列表样式 */
+        .annotation-container {
+            position: fixed;
+            top: 100px;
+            width: 250px;
+            max-height: 70vh;
+            overflow-y: auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 5px;
+            box-shadow: var(--shadow-md);
+            padding: 15px;
+            z-index: 99;
+        }
+
+        .annotation-container.left {
+            left: 20px;
+        }
+
+        .annotation-container.right {
+            right: 20px;
+        }
+
+        .annotation-list-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .annotation-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+
+        .annotation-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .annotation-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .annotation-note {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .annotation-meta {
+            font-size: 11px;
+            color: #999;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 标注输入框样式 */
+        .annotation-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .annotation-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .annotation-submit:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* 书籍信息 */
+        .book-info {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .info-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .info-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .page {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .nav-bar {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .nav-btn {
+                padding: 0 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+    <!-- 引入书法字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav-bar">
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="名筑千秋.html" class="nav-btn back-btn">
+                <i class="fas fa-arrow-left"></i> 返回名筑千秋
+            </a>
+            <a href="../主界面/主界面.html" class="nav-btn">首页</a>
+            <a href="../华夏筑影/华夏筑影.html" class="nav-btn">华夏筑影</a>
+            <a href="../匠心传世/分页2.html" class="nav-btn">匠心传世</a>
+            <a href="名筑千秋.html" class="nav-btn">名筑千秋</a>
+            <a href="../营造文脉/页面4.html" class="nav-btn">营造文脉</a>
+            <a href="../个人中心.html" class="nav-btn">社区</a>
+        </div>
+    </div>
+
+    <!-- 标注列表容器 -->
+    <div class="annotation-container left" id="leftAnnotationContainer">
+        <div class="annotation-list-title">我的标注</div>
+        <div id="annotationList"></div>
+    </div>
+    <div class="annotation-container right" id="rightAnnotationContainer">
+        <div class="annotation-list-title">标注统计</div>
+        <div id="annotationStats"></div>
+    </div>
+
+    <!-- 主要内容 -->
+    <div class="main-container">
+        <!-- 古籍阅读区域 -->
+        <div class="book-reader">
+            <div class="book-header">
+                <h1 class="book-title" id="bookTitle">加载中...</h1>
+                <div class="book-meta" id="bookMeta">正在获取书籍信息...</div>
+            </div>
+
+            <!-- 工具栏 -->
+            <div class="toolbar">
+                <button class="tool-btn" onclick="zoomIn()"><i class="fas fa-search-plus"></i> 放大</button>
+                <button class="tool-btn" onclick="zoomOut()"><i class="fas fa-search-minus"></i> 缩小</button>
+                <button class="tool-btn" onclick="toggleFullscreen()"><i class="fas fa-expand"></i> 全屏</button>
+                <button class="tool-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i> 夜间模式</button>
+                <button class="tool-btn" onclick="toggleAnnotations()"><i class="fas fa-sticky-note"></i> 标注</button>
+            </div>
+
+            <!-- 翻页阅读区域 -->
+            <div class="page-container" id="pageContainer">
+                <div class="page page-left">
+                    <div class="page-content" id="leftPage">
+                        <!-- 左侧页面内容 -->
+                    </div>
+                </div>
+                <div class="page page-right">
+                    <div class="page-content" id="rightPage">
+                        <!-- 右侧页面内容 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="control-buttons">
+                <button class="control-btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> 上一页</button>
+                <button class="control-btn" onclick="nextPage()">下一页 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 书籍信息 -->
+        <div class="book-info">
+            <h2 class="info-title">书籍信息</h2>
+            <div class="info-content" id="bookInfo">
+                <!-- 书籍信息内容 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 书籍数据 - 包含数字古籍内容
+        const booksDigitalData = {
+            '管子': {
+                title: '管子',
+                author: '管仲',
+                dynasty: '先秦',
+                year: '战国时期',
+                pages: [
+                    '管子·乘马篇\n\n凡立国都，非于大山之下，必于广川之上。高毋近旱而水用足，下毋近水而沟防省。因天材，就地利，故城郭不必中规矩，道路不必中准绳。\n\n左祖右社，面朝后市，市朝一夫。',
+                    '管子·度地篇\n\n夫水之性，以高走下，则疾至于漂石；而下向高，即留而不行。故高其上，领瓴之，尺有十分之三，里满四十九者，水可走也。乃迂其道而远之，以势行之。\n\n水之性，行至曲必留退，满则后推前，地下则平行，地高即控，杜曲则捣毁，杜曲激则跃，跃则倚，倚则环，环则中，中则涵，涵则塞，塞则移，移则控，控则水妄行。',
+                    '管子·大匡篇\n\n凡仕者近宫，不仕与耕者近门，工贾近市。三十里置遽，委焉，有司职之。从诸侯欲通，吏从行者，令一人为负以车；若宿者，令人养其马，食其委。客与有司别契，至国入契费。义数而不当，有罪。',
+                    '管子·小匡篇\n\n昔者，圣王之治其民也，参其国而伍其鄙，定民之居，成民之事，以为民纪。\n\n士农工商四民者，国之石民也，不可使杂处，杂处则其言哤，其事乱。是故圣王之处士必于闲燕，处农必就田壄，处工必就官府，处商必就市井。'
+                ],
+                info: '《管子》为先秦时期重要的诸子典籍，并非专门论述建筑的著作，却蕴含中国古代最早、最系统的城市规划与营建思想，是研究先秦都城营造理念的核心文献。书中多篇文章围绕都城选址、水利布局、街巷规划、防御体系展开，提出"因天材，就地利"的营造原则。'
+            },
+            '宫宅地形': {
+                title: '宫宅地形',
+                author: '佚名',
+                dynasty: '汉代',
+                year: '汉代',
+                pages: [
+                    '宫宅地形·卷上\n\n凡择宫宅之地，必先察其形势。地势高燥，水泉周流，草木茂盛者，吉。地势低洼，水泉停滞，草木凋零者，凶。\n\n宫室之制，必依五行。东方属木，宜建青龙之位；西方属金，宜建白虎之位；南方属火，宜建朱雀之位；北方属水，宜建玄武之位。',
+                    '宫宅地形·卷上\n\n凡宅以门为冠带。门不宜对巷路，不宜对桥梁，不宜对庙寺。门宜向东，次向南，次向西，最忌向北。\n\n门宽宜与宅相称，门高宜与户相称。门楣宜高，门槛宜低，门扇宜厚，门环宜坚。',
+                    '宫宅地形·卷下\n\n凡室以中为尊，前为阳，后为阴。中室宜明，前室宜敞，后室宜静。\n\n室之大小，宜与人口相称。人口多则室宜大，人口少则室宜小。室过大则气散，室过小则气塞。',
+                    '宫宅地形·卷下\n\n凡灶宜在东南，厕宜在西南，井宜在东北，仓宜在西北。此四者，宅之四吉位也。\n\n灶不宜对门，厕不宜对床，井不宜对灶，仓不宜对厕。此四者，宅之四忌也。'
+                ],
+                info: '《宫宅地形》是汉代重要的建筑与地形类文献，见于《汉书·艺文志》著录，今已散佚不存，是中国早期与建筑选址、空间营造、风水观念相关的重要典籍。从书名与汉代学术背景推断，该书主要围绕宫室、宅舍的选址原则、地形判断、空间吉凶展开。'
+            },
+            '宅经': {
+                title: '宅经',
+                author: '黄帝（托名）',
+                dynasty: '唐代',
+                year: '唐代',
+                pages: [
+                    '宅经·序\n\n夫宅者，人之本也。人以宅为家，居若安即家代昌吉，若不安即门族衰微。坟墓川冈，并同兹说。上之军国，次及州郡县邑，下之村坊署栅，乃至山居，但人所处，皆其例焉。故宅者，人之本，人以宅为家。居若安，即家代昌吉；若不安，即门族衰微。',
+                    '宅经·卷上\n\n凡宅有五虚，令人贫耗：宅大人少，一虚；宅门大内小，二虚；墙院不完，三虚；井灶不处，四虚；宅地多屋少庭院广，五虚。\n\n凡宅有五实，令人富贵：宅小人多，一实；宅大门小，二实；墙院完全，三实；宅小六畜多，四实；宅水沟东南流，五实。',
+                    '宅经·卷下\n\n凡宅，东有流水达江海，吉；东有大路，贫；北有大路，凶；南有大路，富贵。\n\n凡宅，西有大道，吉祥；北有大树，吉祥；东南高西北低，吉祥；前高后低，不吉；后高前低，吉祥。',
+                    '宅经·卷下\n\n凡宅，宜种白杨、槐树、柳树、桃树，吉；不宜种桑树、枣树、梨树、石榴树，凶。\n\n凡宅，门前不宜有坟墓、寺庙、屠宰场、监狱，凶；宜有清水、花园、竹林、果园，吉。'
+                ],
+                info: '《宅经》托名黄帝所作，实为唐代成书的早期阳宅经典，是中国古代住宅营造与风水理论的奠基之作。全书以居住建筑为核心，系统阐述住宅选址、朝向、布局、尺度、院落结构、门户方位等关键内容。'
+            },
+            '木经': {
+                title: '木经',
+                author: '喻皓',
+                dynasty: '五代末北宋初',
+                year: '10世纪',
+                pages: [
+                    '木经·卷上\n\n凡构屋之制，皆以材为祖。材有八等，度屋之大小，因而用之。\n\n凡屋有三分：自梁以上为上分，地以上为中分，阶为下分。\n\n凡梁长几何，则配极几何，以为榱等。如梁长八尺，配极三尺五寸，榱等得四尺五寸之类。',
+                    '木经·卷上\n\n凡屋宇之高深，名物之短长，曲直举折之势，规矩绳墨之宜，皆以所用材之分，以为制度焉。\n\n凡梁之大小，随屋之大小而定。屋大则梁大，屋小则梁小。梁之高厚，以梁长为准，长一丈则高厚各一尺。',
+                    '木经·卷下\n\n凡造塔，先定塔心，然后立木为柱，柱外立木为榱，榱外立木为檐，檐外立木为角。\n\n凡塔之高，以层级为准，层级多则塔高，层级少则塔低。塔之层级，以奇数为吉，偶数为凶。',
+                    '木经·卷下\n\n凡造楼阁，先立台基，然后立柱，柱上架梁，梁上建屋。\n\n凡楼阁之高，以层数为准，层数多则楼高，层数少则楼低。楼阁之层数，以偶数为吉，奇数为凶。'
+                ],
+                info: '《木经》为五代末北宋初著名匠师喻皓所撰，是中国古代木结构建筑史上里程碑式专著，原书在宋代以后逐渐散佚，今仅存辑录佚文，是研究五代及北宋早期木构技术的关键资料。'
+            },
+            '营造法式': {
+                title: '营造法式',
+                author: '李诫',
+                dynasty: '北宋',
+                year: '1103年',
+                pages: [
+                    '营造法式卷第一\n总释上\n\n夫营造法式，先王之制也。凡邦国之有营造，必审其地之广狭、形之曲直、材之多少、力之厚薄，而后可以议其制度。\n\n凡构屋之制，皆以材为祖。材有八等，度屋之大小，因而用之。',
+                    '营造法式卷第一\n总释下\n\n凡屋宇之高深、名物之短长、曲直举折之势、规矩绳墨之宜，皆以所用材之分，以为制度焉。\n\n凡屋宇之制，自下而上，由近及远，以度材为法，以材分为则，以栔为间，以分定其位，以位定其数，以数定其形。',
+                    '营造法式卷第二\n总释上\n\n凡构屋之制，皆以材为祖。材有八等，度屋之大小，因而用之。\n\n一等材：广九寸，厚六寸。\n二等材：广八寸二分五厘，厚五寸五分。\n三等材：广七寸五分，厚五寸。',
+                    '营造法式卷第二\n总释下\n\n四等材：广六寸七分五厘，厚四寸五分。\n五等材：广六寸，厚四寸。\n六等材：广五寸二分五厘，厚三寸五分。\n七等材：广四寸五分，厚三寸。\n八等材：广三寸七分五厘，厚二寸五分。'
+                ],
+                info: '《营造法式》由北宋李诫奉敕编修，于元符三年成书、崇宁二年颁行，是中国古代最完整、最系统、最具权威性的官式建筑典籍，代表中国古代建筑技术的最高成就。全书共三十四卷，分为总释、制度、功限、料例、图样五大部分。'
+            },
+            '梦溪笔谈': {
+                title: '梦溪笔谈',
+                author: '沈括',
+                dynasty: '北宋',
+                year: '11世纪',
+                pages: [
+                    '梦溪笔谈·卷十八·技艺\n\n开宝寺塔在京师诸塔中最高，而制度甚精，都料匠喻皓所造也。塔初成，望之不正而势倾西北。人怪而问之，皓曰：「京师地平无山，而多西北风，吹之不百年，当正也。」其用心之精盖如此。\n\n国朝以来木工，一人而已。至今木工皆以喻都料为法。有《木经》三卷，今行于世者是也。',
+                    '梦溪笔谈·卷十八·技艺\n\n营舍之法，谓之《木经》，或云喻皓所撰。凡屋有三分：自梁以上为上分，地以上为中分，阶为下分。\n\n凡梁长几何，则配极几何，以为榱等。如梁长八尺，配极三尺五寸，则厅法也，此谓之「分」。',
+                    '梦溪笔谈·卷二十·神奇\n\n钱氏据两浙时，于杭州梵天寺建一木塔，方两三级，钱帅登之，患其塔动。匠师云：「未布瓦，上轻，故如此。」乃以瓦布之，而动如初。\n\n无可奈何，密使其妻见喻皓之妻，赂以金钗，问塔动之因。皓笑曰：「此易耳，但逐层布板讫，便实钉之，则不动矣。」匠师如其言，塔遂定。',
+                    '梦溪笔谈·卷二十·神奇\n\n皓盖以其钉板上下弥束，六幕相联如胠箧，人履其板，六幕相持，自不能动。人皆伏其精练。'
+                ],
+                info: '《梦溪笔谈》为北宋科学家沈括所撰的综合性笔记体著作，内容遍及天文、数学、物理、工程、技艺等领域，其中建筑相关篇章是研究宋代营造技术的珍贵史料。'
+            },
+            '梓人遗制': {
+                title: '梓人遗制',
+                author: '薛景石',
+                dynasty: '元代',
+                year: '13世纪',
+                pages: [
+                    '梓人遗制·卷上·车制\n\n凡造车，必先定轮辐之数。轮辐多则车固，轮辐少则车轻。轮辐之数，以车之大小为准，大车多辐，小车少辐。\n\n凡轮径，以车高为准，车高六尺，则轮径四尺五寸。轮宽以轮径为准，轮径四尺五寸，则轮宽一尺五寸。',
+                    '梓人遗制·卷上·织机\n\n凡织机，必先定机架之式。机架有立式、卧式两种，立式用于丝织，卧式用于棉织。\n\n凡机架之高，以织工之身为准，织工身高六尺，则机架高五尺五寸。机架之宽，以织物之幅为准，织物幅二尺，则机架宽二尺五寸。',
+                    '梓人遗制·卷下·建筑构件\n\n凡柱，高按面阔十分之七，径按高十分之一。\n\n凡梁，长按跨空加桁径二份，高按厚十分之十二，厚按柱径十分之八。\n\n凡枋，长按面阔，高按柱径十分之六，厚按高十分之八。',
+                    '梓人遗制·卷下·门窗\n\n凡门，高按檐柱高十分之九，宽按门高十分之七。\n\n凡窗，高按门高十分之六，宽按窗高十分之八。\n\n凡门扉，厚按门宽十分之一，窗扇厚按窗宽十分之一。'
+                ],
+                info: '《梓人遗制》为元代木工名家薛景石所撰，是元代最重要的木作与建筑构件专著，原书部分内容保存在《永乐大典》中，是连接宋《营造法式》与明清匠作技艺的关键文献。'
+            },
+            '鲁班经': {
+                title: '鲁班经',
+                author: '鲁班（托名）',
+                dynasty: '明代',
+                year: '明代中期',
+                pages: [
+                    '鲁班经卷一\n鲁班仙师源流\n\n鲁班，姓公输，名般，鲁国人也。生于鲁定公三年，殁于哀公二十七年，寿七十有二。其巧过于人，能作云梯、钩强之属，以佐楚攻宋。墨子止之，遂归鲁，隐于泰山之阳，以木为鸢，三日不下。\n\n后人为之立庙，岁时致祭。其术传于后世，为木工之祖。凡造作房屋、桥梁、舟车，皆遵其法。',
+                    '鲁班经卷一\n建屋伐木吉日\n\n凡建屋伐木，宜选择吉日。正、七、四、十月，宜用巳、亥日；二、八、五、十一月，宜用寅、午日；三、九、六、十二月，宜用卯、未日。\n\n忌月建、月破、平日、收日、闭日、劫煞、灾煞、月煞、月刑、月害、四废、五墓、土府、大时、天吏、四忌、子日。',
+                    '鲁班经卷二\n阳宅起造歌\n\n阳宅须教择地形，背山面水称人心。\n山有来龙昂秀发，水须围抱作环形。\n明堂宽大斯为福，水口收藏积万金。\n关煞二方无障碍，光明正大旺门庭。',
+                    '鲁班经卷二\n相宅秘诀\n\n凡宅左有流水，谓之青龙；右有长道，谓之白虎；前有污池，谓之朱雀；后有丘陵，谓之玄武，为最贵地。\n\n凡宅东高西低，富贵英豪；前高后低，绝无门户；后高前低，多足牛马。'
+                ],
+                info: '《鲁班经》为明代刊行、流传极广的民间工匠经典，托名春秋鲁班所作，是明清民间建筑营造、家具制作、风水择吉、建房仪式的综合性实用手册。'
+            },
+            '园冶': {
+                title: '园冶',
+                author: '计成',
+                dynasty: '明代',
+                year: '1634年',
+                pages: [
+                    '园冶卷一\n兴造论\n\n世之兴造，专主鸠匠，独不闻三分匠、七分主人之谚乎？非主人也，能主之人也。古公输巧，陆云精艺，其人岂执斧斤者哉？若匠惟雕镂是巧，排架是精，一架一柱，定不可移，俗以「无窍之人」呼之，甚确也。\n\n故凡造作，必先相地立基，然后定其间进，量其广狭，随曲合方，是在主者，能妙于得体合宜，未可拘率。',
+                    '园冶卷一\n园说\n\n凡结林园，无分村郭，地偏为胜，开林择剪蓬蒿；景到随机，在涧共修兰芷。径缘三益，业拟千秋，围墙隐约于萝间，架屋蜿蜒于木末。山楼凭远，纵目皆然；竹坞寻幽，醉心即是。轩楹高爽，窗户虚邻；纳千顷之汪洋，收四时之烂漫。',
+                    '园冶卷二\n屋宇\n\n凡屋宇，因基势高下，体形之端正，碍木删桠，泉流石注，互相借资；宜亭斯亭，宜榭斯榭，不妨偏径，顿置婉转，斯谓「精而合宜」者也。\n\n假如基地偏缺，邻嵌何必欲求其齐，其屋架何必拘三、五间，为进多少？半间一广，自然雅称，斯所谓「主人之七分」也。',
+                    '园冶卷三\n掇山\n\n掇山之始，桩木为先，较其短长，察乎虚实。随势挖其麻柱，谅高挂以称竿。绳索坚牢，扛抬稳重。立根铺以粗石，大块满盖桩头；堑里扫以查灰，着潮尽钻山骨。方堆顽夯而起，渐以皴文而加；瘦漏生奇，玲珑安巧。'
+                ],
+                info: '《园冶》由明代造园家计成所撰，成书于崇祯四年，是中国历史上第一部、也是成就最高的造园学专著，在世界园林史上占据重要地位。全书分三卷，系统论述相地、立基、屋宇、装折、门窗、墙垣、铺地、掇山、选石、借景等造园全流程。'
+            },
+            '长物志': {
+                title: '长物志',
+                author: '文震亨',
+                dynasty: '明代',
+                year: '1621年',
+                pages: [
+                    '长物志·卷一·室庐\n\n室庐之制，贵精不贵丽，贵新奇大雅，不贵纤巧烂漫。凡人止好富丽者，非好富丽，因其不能创异标新，舍富丽无所见长，只得以此塞责。故置此者，必参古今，穷巧极工，以新奇大雅为主，不贵纤巧烂漫。\n\n入门必小厅，厅后必大厅，或楼或堂。中堂必宏敞，长广倍于厅。复室必在厅旁，室必爽垲，堂必宏敞。',
+                    '长物志·卷一·室庐\n\n亭榭不蔽风雨，故不可用。台高而平，宜望远，宜秋月，宜冬日，宜雨雪，宜夕阳。\n\n楼阁宜数楹相向，楼阁宜对山，宜临流，宜杂植松竹梅杏，宜近水。',
+                    '长物志·卷二·花木\n\n花木重姿态，不贵多。牡丹、芍药之姿，花之至艳者也。梅花、梨花之姿，花之至清者也。桃花、杏花之姿，花之至媚者也。榴花、荷花之姿，花之至丽者也。桂花、菊花之姿，花之至幽者也。\n\n庭院栽植，宜疏密得宜，不可太密，不可太疏。太密则阴气盛，太疏则阳气散。',
+                    '长物志·卷三·水石\n\n水令人远，石令人古，园林水石，最不可无。要须回环峭拔，安插得宜。一峰则太华千寻，一勺则江湖万里。又须修竹老木，怪藤丑树，交覆角立，苍崖碧涧，奔泉汛流，如入深岩绝壑之中，乃为名区胜地。'
+                ],
+                info: '《长物志》为明代文人文震亨所撰，是中国古代最具代表性的生活美学与空间营造典籍，全书围绕建筑、园林、室内、陈设、器玩、花木展开，以"雅、简、静、自然"为核心审美标准。'
+            },
+            '三才图会': {
+                title: '三才图会',
+                author: '王圻、王思义',
+                dynasty: '明代',
+                year: '1609年',
+                pages: [
+                    '三才图会·宫室卷·宫殿\n\n宫殿之制，始于黄帝。黄帝作合宫，以祀上帝。尧作五府，以居四时。舜作总章，以听政教。夏作世室，以布王命。殷作重屋，以承天体。周作明堂，以明诸侯之尊卑。\n\n秦作阿房宫，汉作未央宫，唐作大明宫，宋作大庆殿，元作大明殿，明作奉天殿，皆宫殿之极致也。',
+                    '三才图会·宫室卷·楼阁\n\n楼阁之制，始于殷周。殷有鹿台，周有灵台，秦有咸阳宫，汉有井干楼，唐有滕王阁，宋有岳阳楼，元有万岁山，明有奉天阁，皆楼阁之壮观也。\n\n楼阁之高，以层数为准，层数多则楼高，层数少则楼低。楼阁之层数，以奇数为吉，偶数为凶。',
+                    '三才图会·宫室卷·民居\n\n民居之制，始于上古。上古之民，穴居野处，后世圣人易之以宫室。民居之制，有堂、有室、有房、有厢、有厨、有厕，各有攸司。\n\n民居之大小，以人口为准，人口多则屋大，人口少则屋小。民居之方位，以向阳为吉，背阴为凶。',
+                    '三才图会·宫室卷·桥梁\n\n桥梁之制，始于夏禹。禹疏九河，作桥梁以通往来。桥梁之制，有梁桥、拱桥、浮桥、索桥，各有其用。\n\n桥梁之宽，以车马为准，车马多则桥宽，车马少则桥窄。桥梁之长，以河宽为准，河宽则桥长，河窄则桥短。'
+                ],
+                info: '《三才图会》为明代王圻、王思义父子编撰的大型类书，共一百零六卷，内容包罗天地人万物，其中《宫室》卷是中国古代罕见的系统性建筑图谱，具有极高图像史料价值。'
+            },
+            '鲁班营造正式': {
+                title: '鲁班营造正式',
+                author: '鲁班（托名）',
+                dynasty: '明代',
+                year: '明代',
+                pages: [
+                    '鲁班营造正式·卷一·营造总诀\n\n营造之法，以尺为法，以寸为度，以分为准。凡造作房屋，必先定基址，次定间架，次定柱高，次定梁架，次定门窗，次定台阶，次定屋面，次定装饰。\n\n基址宜高燥，不宜低洼；宜方正，不宜斜曲；宜宽敞，不宜狭窄。',
+                    '鲁班营造正式·卷一·间架制度\n\n凡间架，以丈杆为度。正间面阔一丈六尺，进深一丈二尺；次间面阔一丈四尺，进深一丈一尺；梢间面阔一丈二尺，进深一丈。\n\n柱高按面阔十分之七，柱径按柱高十分之一。梁长按进深加柱径二份，梁高按梁长十分之三，梁厚按梁高十分之八。',
+                    '鲁班营造正式·卷二·门窗制度\n\n凡门，高按柱高十分之九，宽按门高十分之七。门扉厚按门宽十分之一，门环高按门高十分之五。\n\n凡窗，高按门高十分之六，宽按窗高十分之八。窗扇厚按窗宽十分之一，窗棂间距按窗宽十分之一。',
+                    '鲁班营造正式·卷二·屋面制度\n\n凡屋面，坡度按进深十分之一，如进深一丈，坡度一尺。屋面材料有瓦、草、竹、木，各有其用。\n\n凡屋脊，高按柱高十分之一，厚按屋脊高十分之八。屋脊两端起翘，谓之燕尾，象征吉祥。'
+                ],
+                info: '《鲁班营造正式》为明代民间重要的建筑匠作典籍，与《鲁班经》同源而异流，更偏重纯粹的营造技术与尺度口诀，是明清南方民间工匠建房的核心实操指南。'
+            },
+            '工程做法则例': {
+                title: '工程做法则例',
+                author: '清工部',
+                dynasty: '清代',
+                year: '1734年',
+                pages: [
+                    '工程做法则例卷一\n宫殿做法\n\n凡宫殿建筑，以斗口为单位。斗口有十一等，一等斗口宽六寸，二等斗口宽五寸五分，三等斗口宽五寸，四等斗口宽四寸五分，五等斗口宽四寸，六等斗口宽三寸五分，七等斗口宽三寸，八等斗口宽二寸五分，九等斗口宽二寸二分，十等斗口宽二寸，十一等斗口宽一寸八分。\n\n凡宫殿大木作，檐柱高按斗口六十份，柱径按斗口六份。',
+                    '工程做法则例卷一\n厅堂做法\n\n凡厅堂建筑，以斗口为单位。斗口有十一等，用法与宫殿同。\n\n凡厅堂大木作，檐柱高按斗口五十份，柱径按斗口五份。\n\n凡金柱高按檐柱高加举架，柱径与檐柱同。',
+                    '工程做法则例卷二\n硬山建筑做法\n\n凡硬山建筑，面阔以斗口十一份为一间，进深以斗口十份为一架。\n\n凡硬山建筑，檐柱高按斗口四十份，柱径按斗口四份。\n\n凡硬山建筑，山墙厚按斗口六份。',
+                    '工程做法则例卷二\n悬山建筑做法\n\n凡悬山建筑，面阔以斗口十一份为一间，进深以斗口十份为一架。\n\n凡悬山建筑，檐柱高按斗口四十份，柱径按斗口四份。\n\n凡悬山建筑，出山按檐柱高十分之三。'
+                ],
+                info: '《清工部工程做法则例》为清雍正十二年颁布的官式建筑法典，由工部会同工匠编撰，共七十四卷，是清代官方建筑最权威的规范与定额依据。全书系统规定宫殿、坛庙、陵寝、王府、官署、城楼等各类官式建筑的形制、结构、尺寸、用料、工艺、工价、钱粮标准。'
+            },
+            '工段营造录': {
+                title: '工段营造录',
+                author: '佚名',
+                dynasty: '清代',
+                year: '清代中期',
+                pages: [
+                    '工段营造录·卷上·大木作\n\n大木作之制，以丈杆为度，以鲁班尺为准。凡造作房屋，必先立架，次上梁，次铺椽，次盖瓦。\n\n立架之法：先定柱位，次立檐柱，次立金柱，次立山柱，次架梁，次架枋，次架桁，次架椽。',
+                    '工段营造录·卷上·大木作\n\n上梁之法：先选吉日，次祭梁，次上梁，次钉梁，次盖梁。\n\n祭梁之仪：设香案，供祭品，拜梁，读祭文，放鞭炮，撒五谷。',
+                    '工段营造录·卷下·小木作\n\n小木作之制，包括门窗、隔断、天花、藻井、栏杆、挂落等。\n\n门窗之制：门有板门、隔扇门、屏门，窗有直棂窗、支摘窗、漏窗。\n\n隔断之制：有板壁、木栅、纱隔、博古架，各有其用。',
+                    '工段营造录·卷下·石作\n\n石作之制，包括台基、台阶、柱础、栏杆、石狮等。\n\n台基之制：有普通台基、须弥座台基，各有其等级。\n\n柱础之制：有鼓形、方形、莲花形、覆盆形，各有其样式。'
+                ],
+                info: '《工段营造录》为清代中期重要的建筑实务典籍，作者不详，属工匠经验实录类著作，与官修《工程做法则例》形成重要互补。全书以施工现场为中心，详细记录官式建筑各工种操作流程、构件加工细节、施工技巧、拼接方法、工料计算、现场管理等内容。'
+            },
+            '营造法原': {
+                title: '营造法原',
+                author: '姚承祖',
+                dynasty: '民国',
+                year: '1937年',
+                pages: [
+                    '营造法原卷一\n地面总论\n\n凡造屋必先看地面，量其广狭，察其形势，度其高低，而后定其方向。\n\n地面宜平正，不宜倾斜；宜干燥，不宜潮湿；宜向阳，不宜背阴。\n\n凡屋基，宜选高亢之地，忌低洼潮湿之处。若低洼之地，必须填筑坚实，高出周围地面数尺，以防积水。',
+                    '营造法原卷一\n木作制度\n\n凡木作，以丈杆为度，以鲁班尺为准。丈杆有两种：一为营造丈杆，长一丈，分为十尺；一为水作丈杆，长一丈二尺，分为十二尺。\n\n凡柱，高按面阔十分之七，径按高十分之一。\n\n凡梁，长按跨空加桁径二份，高按厚十分之十二，厚按柱径十分之八。',
+                    '营造法原卷二\n瓦作制度\n\n凡瓦作，以筒瓦、板瓦为主。筒瓦用于正脊、垂脊、戗脊，板瓦用于屋面。\n\n凡屋面，坡度按进深十分之一，如进深一丈，坡度一尺。\n\n凡正脊，高按柱高十分之一，厚按高十分之八。',
+                    '营造法原卷二\n石作制度\n\n凡石作，以青白石、花岗石为主。青白石用于柱础、阶沿、栏杆，花岗石用于台基、踏步。\n\n凡柱础，方径按柱径加二寸，厚按方径十分之四。\n\n凡阶沿石，长按面阔，宽按柱径，厚按宽十分之三。'
+                ],
+                info: '《营造法原》由民国姚承祖编撰，但其内容系统总结清代江南民间建筑数百年营造经验，是苏州香山帮匠作的集大成之作，被誉为"江南民间建筑的法典"。全书以江南民居、园林、祠堂、寺庙、会馆为核心，详细记载平面布局、木构做法、构件形制、尺寸比例、装饰工艺、施工工序。'
+            },
+            '园冶注释': {
+                title: '园冶注释',
+                author: '清代学者',
+                dynasty: '清代',
+                year: '清代',
+                pages: [
+                    '园冶注释·兴造论\n\n「三分匠、七分主人」，主人者，非指屋主，乃指能主其事之人也。能主其事者，必通文墨，懂画意，知园林之妙趣，晓自然之理趣。\n\n匠者，执斧斤之人也，虽精于技艺，然不通文墨，不知画意，故只能听命于主人。若主人不通文墨，不知画意，则园林之妙趣难现。',
+                    '园冶注释·园说\n\n「地偏为胜」，园者，隐逸之所也，宜远离尘嚣，近于自然。「开林择剪蓬蒿」，园林之美，在于自然，故宜保留自然之野趣，不宜过度修剪。\n\n「径缘三益」，三益者，松、竹、梅也。松有节，竹有虚，梅有骨，故宜于径旁种植，以增园林之雅趣。',
+                    '园冶注释·屋宇\n\n「宜亭斯亭，宜榭斯榭」，园林之建筑，宜因势而建，不宜强求。「不妨偏径，顿置婉转」，园林之路径，宜曲折有致，不宜直截了当。\n\n「半间一广，自然雅称」，园林之建筑，宜小巧玲珑，不宜宏大壮丽。半间之屋，一广之地，更显园林之雅致。',
+                    '园冶注释·掇山\n\n「掇山之始，桩木为先」，掇山者，叠石为山也，必先打桩，以固基础。「瘦漏生奇，玲珑安巧」，假山之美，在于瘦、漏、透、皱，故宜选奇石，精心堆叠。'
+                ],
+                info: '清代《园冶》注释与重刊版本，是对明代计成《园冶》造园理论的继承、校勘、补充与实践发展，使经典造园思想在清代继续传播。'
+            },
+            '阳宅十书': {
+                title: '阳宅十书',
+                author: '佚名',
+                dynasty: '清代',
+                year: '清代',
+                pages: [
+                    '阳宅十书·卷一·阳宅总论\n\n阳宅者，人居住之所也。阳宅之吉凶，关系人之一生。故阳宅之选址、布局、建造，不可不慎。\n\n阳宅之吉，在于形局端正，气场流通，阴阳调和，五行相生。阳宅之凶，在于形局歪斜，气场阻塞，阴阳失衡，五行相克。',
+                    '阳宅十书·卷一·阳宅选址\n\n阳宅之选址，宜选地势高燥，土质肥沃，水源充足，交通便利之处。\n\n不宜选地势低洼，土质贫瘠，水源匮乏，交通不便之处。不宜选靠近坟墓、寺庙、屠宰场、监狱之处。',
+                    '阳宅十书·卷二·阳宅布局\n\n阳宅之布局，宜前低后高，左低右高，中轴对称，方正整齐。\n\n不宜前高后低，左高右低，中轴偏移，形状歪斜。不宜大门对巷路，窗户对烟囱，厕所对厨房。',
+                    '阳宅十书·卷二·阳宅建造\n\n阳宅之建造，宜选吉日，择良辰，祭土地，拜鲁班。\n\n宜用优质材料，精工细作，坚固耐用。不宜偷工减料，粗制滥造，敷衍了事。'
+                ],
+                info: '《阳宅十书》为清代流传极广的民间住宅风水专书，集明清阳宅理论之大成，内容通俗、实用性强，深刻影响民间建房选址与空间布局。'
+            }
+        };
+
+        // 默认书籍数据
+        const defaultBook = {
+            title: '管子',
+            author: '管仲',
+            dynasty: '先秦',
+            year: '战国时期',
+            pages: [
+                '管子·乘马篇\n\n凡立国都，非于大山之下，必于广川之上。高毋近旱而水用足，下毋近水而沟防省。因天材，就地利，故城郭不必中规矩，道路不必中准绳。\n\n左祖右社，面朝后市，市朝一夫。',
+                '管子·度地篇\n\n夫水之性，以高走下，则疾至于漂石；而下向高，即留而不行。故高其上，领瓴之，尺有十分之三，里满四十九者，水可走也。乃迂其道而远之，以势行之。\n\n水之性，行至曲必留退，满则后推前，地下则平行，地高即控，杜曲则捣毁，杜曲激则跃，跃则倚，倚则环，环则中，中则涵，涵则塞，塞则移，移则控，控则水妄行。',
+                '管子·大匡篇\n\n凡仕者近宫，不仕与耕者近门，工贾近市。三十里置遽，委焉，有司职之。从诸侯欲通，吏从行者，令一人为负以车；若宿者，令人养其马，食其委。客与有司别契，至国入契费。义数而不当，有罪。',
+                '管子·小匡篇\n\n昔者，圣王之治其民也，参其国而伍其鄙，定民之居，成民之事，以为民纪。\n\n士农工商四民者，国之石民也，不可使杂处，杂处则其言哤，其事乱。是故圣王之处士必于闲燕，处农必就田壄，处工必就官府，处商必就市井。'
+            ],
+            info: '《管子》为先秦时期重要的诸子典籍，并非专门论述建筑的著作，却蕴含中国古代最早、最系统的城市规划与营建思想，是研究先秦都城营造理念的核心文献。书中多篇文章围绕都城选址、水利布局、街巷规划、防御体系展开，提出"因天材，就地利"的营造原则。'
+        };
+
+        // 全局变量
+        let currentBook = null;
+        let currentPage = 0;
+        let zoomLevel = 1;
+        let isDarkMode = false;
+        let annotations = [];
+        let currentUser = null; // 从token获取用户标识
+        let annotationsVisible = true;
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 快速获取书籍数据，先显示页面框架
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookTitle = urlParams.get('book');
+            
+            // 加载书籍数据
+            if (bookTitle && booksDigitalData[bookTitle]) {
+                currentBook = booksDigitalData[bookTitle];
+            } else {
+                currentBook = defaultBook;
+            }
+            
+            // 显示书籍信息
+            displayBookInfo();
+            
+            // 显示初始页面（不含标注）
+            const leftPage = document.getElementById('leftPage');
+            const rightPage = document.getElementById('rightPage');
+            
+            if (currentPage < currentBook.pages.length) {
+                leftPage.textContent = currentBook.pages[currentPage];
+            } else {
+                leftPage.textContent = '';
+            }
+            
+            if (currentPage + 1 < currentBook.pages.length) {
+                rightPage.textContent = currentBook.pages[currentPage + 1];
+            } else {
+                rightPage.textContent = '';
+            }
+            
+            // 应用缩放
+            applyZoom();
+            
+            // 设置文本选择事件监听器
+            setupTextSelectionListeners();
+            
+            // 异步处理登录状态和标注数据，不阻塞页面加载
+            setTimeout(function() {
+                // 检查登录状态
+                checkLoginStatus();
+                
+                // 加载标注数据
+                loadAnnotations();
+                
+                // 显示标注列表
+                updateAnnotationList();
+                
+                // 应用标注高亮
+                highlightAnnotations();
+            }, 100);
+        });
+
+        // 检查登录状态
+        function checkLoginStatus() {
+            const token = localStorage.getItem('token');
+            let newUser = null;
+            
+            if (token) {
+                // 有token说明已登录，使用token作为用户标识
+                newUser = 'user_' + btoa(token).substring(0, 8); // 生成一个基于token的唯一标识
+            }
+            
+            // 如果用户标识发生变化，重新加载标注数据
+            if (newUser !== currentUser) {
+                currentUser = newUser;
+                loadAnnotations();
+                updateAnnotationList();
+                // 避免循环调用，只更新标注显示，不重新加载整个页面
+                highlightAnnotations();
+            }
+        }
+
+        // 显示书籍信息
+        function displayBookInfo() {
+            document.getElementById('bookTitle').textContent = currentBook.title;
+            document.getElementById('bookMeta').textContent = `${currentBook.author} · ${currentBook.dynasty} · ${currentBook.year}`;
+            document.getElementById('bookInfo').textContent = currentBook.info;
+        }
+
+        // 更新页面内容
+        function updatePages() {
+            const leftPage = document.getElementById('leftPage');
+            const rightPage = document.getElementById('rightPage');
+            
+            if (currentPage < currentBook.pages.length) {
+                leftPage.textContent = currentBook.pages[currentPage];
+            } else {
+                leftPage.textContent = '';
+            }
+            
+            if (currentPage + 1 < currentBook.pages.length) {
+                rightPage.textContent = currentBook.pages[currentPage + 1];
+            } else {
+                rightPage.textContent = '';
+            }
+            
+            // 应用缩放
+            applyZoom();
+            
+            // 重新应用标注高亮
+            highlightAnnotations();
+            
+            // 重新设置文本选择事件监听器
+            setupTextSelectionListeners();
+        }
+
+        // 上一页
+        function prevPage() {
+            if (currentPage > 0) {
+                currentPage -= 2;
+                if (currentPage < 0) currentPage = 0;
+                updatePages();
+            }
+        }
+
+        // 下一页
+        function nextPage() {
+            if (currentPage + 2 < currentBook.pages.length) {
+                currentPage += 2;
+                updatePages();
+            }
+        }
+
+        // 放大
+        function zoomIn() {
+            if (zoomLevel < 2) {
+                zoomLevel += 0.1;
+                applyZoom();
+            }
+        }
+
+        // 缩小
+        function zoomOut() {
+            if (zoomLevel > 0.5) {
+                zoomLevel -= 0.1;
+                applyZoom();
+            }
+        }
+
+        // 应用缩放
+        function applyZoom() {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.style.transform = `scale(${zoomLevel})`;
+                page.style.transformOrigin = 'top center';
+            });
+        }
+
+        // 切换全屏
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // 切换主题
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const bookReader = document.querySelector('.book-reader');
+            const bookInfo = document.querySelector('.book-info');
+            
+            if (isDarkMode) {
+                body.style.backgroundColor = '#2c3e50';
+                body.style.color = '#ecf0f1';
+                bookReader.style.backgroundColor = 'rgba(44, 62, 80, 0.95)';
+                bookReader.style.color = '#ecf0f1';
+                bookInfo.style.backgroundColor = 'rgba(44, 62, 80, 0.9)';
+                bookInfo.style.color = '#ecf0f1';
+            } else {
+                body.style.backgroundColor = '';
+                body.style.color = '';
+                bookReader.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                bookReader.style.color = '';
+                bookInfo.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+                bookInfo.style.color = '';
+            }
+        }
+
+        // 加载标注数据
+        function loadAnnotations() {
+            // 每次加载前先清空annotations数组，确保只加载当前用户的标注
+            annotations = [];
+            
+            if (!currentUser) {
+                return;
+            }
+            
+            // 生成基于token的唯一存储键
+            const key = `annotations_${currentUser}_${currentBook.title}`;
+            const savedAnnotations = localStorage.getItem(key);
+            if (savedAnnotations) {
+                try {
+                    const loadedAnnotations = JSON.parse(savedAnnotations);
+                    // 过滤只保留当前用户的标注
+                    annotations = loadedAnnotations.filter(anno => anno.userId === currentUser);
+                } catch (e) {
+                    console.error('解析标注数据失败:', e);
+                    annotations = [];
+                }
+            }
+        }
+
+        // 保存标注数据
+        function saveAnnotations() {
+            if (!currentUser) {
+                return;
+            }
+            
+            // 只保存当前用户的标注
+            const userAnnotations = annotations.filter(anno => anno.userId === currentUser);
+            
+            // 生成基于token的唯一存储键
+            const key = `annotations_${currentUser}_${currentBook.title}`;
+            localStorage.setItem(key, JSON.stringify(userAnnotations));
+        }
+
+        // 设置文本选择事件监听器
+        function setupTextSelectionListeners() {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.addEventListener('mouseup', handleTextSelection);
+            });
+        }
+
+        // 处理文本选择
+        function handleTextSelection() {
+            // 检查登录状态
+            if (!currentUser) {
+                alert('请先登录后再进行标注操作');
+                // 可以跳转到登录页面
+                // window.location.href = '../登入页面/登入页面.html';
+                return;
+            }
+            
+            const selection = window.getSelection();
+            if (selection.toString().trim() !== '') {
+                createAnnotation(selection);
+            }
+        }
+
+        // 创建标注
+        function createAnnotation(selection) {
+            const selectedText = selection.toString().trim();
+            if (!selectedText) return;
+
+            // 获取选中文本的容器
+            const container = selection.anchorNode.parentElement;
+            const pageIndex = container.id === 'leftPage' ? currentPage : currentPage + 1;
+
+            // 显示标注输入框
+            const popup = document.createElement('div');
+            popup.className = 'annotation-popup';
+            popup.innerHTML = `
+                <div>选择的文本: ${selectedText.substring(0, 50)}${selectedText.length > 50 ? '...' : ''}</div>
+                <textarea class="annotation-input" placeholder="请输入您的标注..."></textarea>
+                <button class="annotation-submit" onclick="saveAnnotation('${selectedText}', ${pageIndex}, this)">保存标注</button>
+            `;
+
+            // 设置弹窗位置
+            const range = selection.getRangeAt(0);
+            const rect = range.getBoundingClientRect();
+            popup.style.top = `${rect.bottom + window.scrollY + 10}px`;
+            popup.style.left = `${rect.left + window.scrollX}px`;
+
+            document.body.appendChild(popup);
+
+            // 点击其他地方关闭弹窗
+            setTimeout(() => {
+                document.addEventListener('click', function closePopup(e) {
+                    if (!popup.contains(e.target)) {
+                        popup.remove();
+                        document.removeEventListener('click', closePopup);
+                    }
+                });
+            }, 100);
+        }
+
+        // 保存标注
+        function saveAnnotation(text, pageIndex, button) {
+            const popup = button.parentElement;
+            const note = popup.querySelector('.annotation-input').value;
+            
+            if (!note.trim()) {
+                alert('请输入标注内容');
+                return;
+            }
+
+            const annotation = {
+                id: Date.now(),
+                text: text,
+                note: note,
+                pageIndex: pageIndex,
+                bookTitle: currentBook.title,
+                userId: currentUser,
+                createdAt: new Date().toISOString()
+            };
+
+            annotations.push(annotation);
+            saveAnnotations();
+            updateAnnotationList();
+            highlightAnnotations();
+            
+            popup.remove();
+        }
+
+        // 高亮标注
+        function highlightAnnotations() {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach((page, index) => {
+                let content = page.textContent;
+                const pageIndex = index === 0 ? currentPage : currentPage + 1;
+                
+                // 过滤当前页面且属于当前用户的标注
+                const pageAnnotations = annotations.filter(anno => anno.pageIndex === pageIndex && anno.userId === currentUser);
+                
+                if (pageAnnotations.length === 0) {
+                    // 如果没有标注，直接设置文本内容，避免不必要的操作
+                    page.textContent = content;
+                    return;
+                }
+                
+                // 按文本长度降序排序，避免短文本被长文本包含
+                pageAnnotations.sort((a, b) => b.text.length - a.text.length);
+                
+                // 替换文本为带标注的HTML
+                pageAnnotations.forEach(anno => {
+                    const regex = new RegExp(escapeRegExp(anno.text), 'g');
+                    content = content.replace(regex, `<span class="annotation" data-id="${anno.id}">${anno.text}</span>`);
+                });
+                
+                page.innerHTML = content;
+            });
+
+            // 添加标注点击事件
+            document.querySelectorAll('.annotation').forEach(span => {
+                // 先移除可能存在的旧事件监听器，避免重复添加
+                const newSpan = span.cloneNode(true);
+                span.parentNode.replaceChild(newSpan, span);
+                newSpan.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    showAnnotationPopup(id, this);
+                });
+            });
+        }
+
+        // 显示标注弹窗
+        function showAnnotationPopup(id, element) {
+            const annotation = annotations.find(anno => anno.id === id);
+            if (!annotation) return;
+
+            const popup = document.createElement('div');
+            popup.className = 'annotation-popup';
+            popup.innerHTML = `
+                <div class="annotation-content">${annotation.note}</div>
+                <div class="annotation-meta">
+                    <span>${new Date(annotation.createdAt).toLocaleString()}</span>
+                </div>
+                <div class="annotation-actions">
+                    <button class="annotation-btn edit" onclick="editAnnotation(${id}, this)">编辑</button>
+                    <button class="annotation-btn delete" onclick="deleteAnnotation(${id}, this)">删除</button>
+                </div>
+            `;
+
+            const rect = element.getBoundingClientRect();
+            popup.style.top = `${rect.bottom + window.scrollY + 10}px`;
+            popup.style.left = `${rect.left + window.scrollX}px`;
+
+            document.body.appendChild(popup);
+
+            setTimeout(() => {
+                document.addEventListener('click', function closePopup(e) {
+                    if (!popup.contains(e.target) && e.target !== element) {
+                        popup.remove();
+                        document.removeEventListener('click', closePopup);
+                    }
+                });
+            }, 100);
+        }
+
+        // 编辑标注
+        function editAnnotation(id, button) {
+            const popup = button.closest('.annotation-popup');
+            const annotation = annotations.find(anno => anno.id === id);
+            if (!annotation) return;
+
+            popup.innerHTML = `
+                <textarea class="annotation-input">${annotation.note}</textarea>
+                <button class="annotation-submit" onclick="updateAnnotation(${id}, this)">保存修改</button>
+            `;
+        }
+
+        // 更新标注
+        function updateAnnotation(id, button) {
+            const popup = button.parentElement;
+            const note = popup.querySelector('.annotation-input').value;
+            
+            const annotation = annotations.find(anno => anno.id === id);
+            if (annotation) {
+                annotation.note = note;
+                annotation.updatedAt = new Date().toISOString();
+                saveAnnotations();
+                updateAnnotationList();
+            }
+            
+            popup.remove();
+        }
+
+        // 删除标注
+        function deleteAnnotation(id, button) {
+            if (confirm('确定要删除这个标注吗？')) {
+                annotations = annotations.filter(anno => anno.id !== id);
+                saveAnnotations();
+                updateAnnotationList();
+                updatePages(); // 重新加载页面内容以移除高亮
+                button.closest('.annotation-popup').remove();
+            }
+        }
+
+        // 切换标注显示
+        function toggleAnnotations() {
+            annotationsVisible = !annotationsVisible;
+            const containers = document.querySelectorAll('.annotation-container');
+            containers.forEach(container => {
+                container.style.display = annotationsVisible ? 'block' : 'none';
+            });
+        }
+
+        // 更新标注列表
+        function updateAnnotationList() {
+            const listContainer = document.getElementById('annotationList');
+            const statsContainer = document.getElementById('annotationStats');
+            
+            // 清空列表
+            listContainer.innerHTML = '';
+            
+            if (!currentUser) {
+                // 未登录状态显示登录提示
+                listContainer.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-user-circle" style="font-size: 40px; margin-bottom: 15px; display: block; color: #999;"></i>
+                        <p style="color: #666; margin-bottom: 15px;">登录后即可添加标注</p>
+                        <a href="../登入页面/登入页面.html" style="display: inline-block; padding: 8px 16px; background-color: var(--primary-color); color: white; text-decoration: none; border-radius: 4px;">立即登录</a>
+                    </div>
+                `;
+                
+                statsContainer.innerHTML = `
+                    <div style="padding: 10px; text-align: center;">
+                        <p>请先登录</p>
+                    </div>
+                `;
+            } else {
+                // 已登录状态显示标注列表
+                // 过滤只显示当前用户的标注
+                const userAnnotations = annotations.filter(anno => anno.userId === currentUser);
+                
+                if (userAnnotations.length === 0) {
+                    listContainer.innerHTML = '<div style="text-align: center; color: #999; padding: 20px;">暂无标注</div>';
+                } else {
+                    // 按创建时间倒序排序
+                    const sortedAnnotations = [...userAnnotations].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                    
+                    sortedAnnotations.forEach(annotation => {
+                        const item = document.createElement('div');
+                        item.className = 'annotation-item';
+                        item.innerHTML = `
+                            <div class="annotation-text">${annotation.text.substring(0, 100)}${annotation.text.length > 100 ? '...' : ''}</div>
+                            <div class="annotation-note">${annotation.note.substring(0, 150)}${annotation.note.length > 150 ? '...' : ''}</div>
+                            <div class="annotation-meta">
+                                <span>第${annotation.pageIndex + 1}页</span>
+                                <span>${new Date(annotation.createdAt).toLocaleString()}</span>
+                            </div>
+                        `;
+                        listContainer.appendChild(item);
+                    });
+                }
+                
+                // 更新统计信息
+                statsContainer.innerHTML = `
+                    <div style="padding: 10px;">
+                        <p>总标注数: ${userAnnotations.length}</p>
+                        <p>当前书籍: ${currentBook.title}</p>
+                        <p>用户: ${currentUser}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 转义正则表达式特殊字符
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+    </script>
+</body>
+</html>

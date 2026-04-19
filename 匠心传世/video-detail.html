@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>大师风采 · 营造实录</title>
+<!-- 引入Font Awesome图标库 -->
+<link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="../ai-assistant.js"></script>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+
+body{
+margin:0;
+padding:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:url("背景2.2.jpg") no-repeat center center fixed;
+background-size:cover;
+font-family:"Microsoft YaHei",sans-serif;
+}
+
+/* 主容器 */
+
+.video-container{
+
+width:90%;
+max-width:1300px;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+
+border-radius:20px;
+padding:40px;
+
+box-shadow:0 20px 50px rgba(0,0,0,0.35);
+border:1px solid rgba(255,255,255,0.25);
+
+display:grid;
+grid-template-columns:1fr 2.6fr;
+gap:40px;
+
+position:relative;
+
+animation:fadeIn 1s ease-out;
+
+}
+
+/* 左侧 */
+
+.left-panel{
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.master-name{
+font-family:'Ma Shan Zheng';
+font-size:42px;
+color:#1a365d;
+margin-bottom:20px;
+}
+
+.master-desc{
+font-size:17px;
+line-height:1.9;
+color:#2d1a12;
+text-align:justify;
+margin-bottom:30px;
+}
+
+/* 游戏按钮 */
+
+.game-btn{
+
+display:inline-block;
+padding:14px 32px;
+
+background:#7a9499;
+color:#fff;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-size:18px;
+letter-spacing:2px;
+
+box-shadow:0 8px 20px rgba(0,0,0,0.25);
+
+transition:all .3s;
+
+}
+
+.game-btn:hover{
+
+transform:translateY(-4px);
+
+background:#5D2906;
+
+}
+
+/* 视频区域 */
+
+.video-wrapper{
+
+width:100%;
+
+aspect-ratio:16/9;
+
+max-height:650px;
+
+background:#000;
+
+border-radius:12px;
+
+overflow:hidden;
+
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+
+border:4px solid #7a9499;
+
+}
+
+video{
+
+width:100%;
+
+height:100%;
+
+object-fit:contain;
+
+}
+
+/* 返回按钮 */
+
+.back-btn{
+
+position:absolute;
+
+top:-60px;
+
+left:0;
+
+color:#1a365d;
+
+text-decoration:none;
+
+font-size:20px;
+
+font-weight:bold;
+
+}
+
+.back-btn::before{
+
+content:"❮";
+
+margin-right:8px;
+
+}
+
+/* 动画 */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="video-container">
+
+<a href="分页2.html" class="back-btn">返回大师名录</a>
+
+<!-- 左侧 -->
+
+<div class="left-panel">
+
+<div>
+
+<h1 class="master-name" id="masterName">加载中...</h1>
+
+<p class="master-desc" id="masterDesc">
+
+加载人物介绍中...
+
+</p>
+
+</div>
+
+<a href="#" class="game-btn" id="gameBtn">
+
+进入互动小游戏
+
+</a>
+
+</div>
+
+<!-- 右侧视频 -->
+
+<div class="video-wrapper">
+
+<video id="masterVideo" controls playsinline>
+
+您的浏览器不支持视频播放。
+
+</video>
+
+</div>
+
+</div>
+
+<script>
+
+const masterData={
+
+'LuBan':{
+
+name:'鲁班 · 匠人之祖',
+
+video:'鲁班视频.mp4',
+
+poster:'LuBan.PNG',
+
+desc:'鲁班被誉为中国古代工匠之祖，是春秋时期著名的建筑与木工大师。相传他发明了锯子、刨子、墨斗等多种工具，对中国传统建筑和木作技艺产生了深远影响。后世工匠尊其为祖师，其技艺与精神成为中国营造文化的重要象征。'
+
+},
+
+'LiChun':{
+
+name:'李春 · 桥梁先驱',
+
+video:'李春视频.mp4',
+
+poster:'LiChun.PNG',
+
+desc:'李春是隋代著名的桥梁工程师，主持修建了举世闻名的赵州桥。赵州桥采用敞肩拱结构，是世界上现存最早的大型石拱桥之一，其结构设计极具科学性与艺术性。'
+
+},
+
+'LiJie':{
+
+name:'李诫 · 营造法式',
+
+video:'李诫视频.mp4',
+
+poster:'LiJie.PNG',
+
+desc:'北宋建筑学家李诫主持编纂《营造法式》，系统总结了中国古代建筑的制度、结构与施工规范，是中国古代建筑学的重要典籍。'
+
+},
+
+'YuWenKai':{
+
+name:'宇文恺 · 隋唐都会',
+
+video:'宇文恺视频.mp4',
+
+poster:'YuWenKai.PNG',
+
+desc:'宇文恺是隋代杰出的建筑与城市规划大师，参与规划了隋唐长安城，其规划理念对中国古代都城布局产生了深远影响。'
+
+},
+
+'KuaiXiang':{
+
+name:'蒯祥 · 紫禁工巧',
+
+video:'蒯祥视频.mp4',
+
+poster:'KuaiXiang.PNG',
+
+desc:'蒯祥是明代著名建筑匠师，参与主持紫禁城宫殿群的建造，其精湛的营造技艺奠定了明清宫殿建筑的典范。'
+
+},
+
+'YuHao':{
+
+name:'喻皓 · 塔影凌云',
+
+video:'喻皓视频.mp4',
+
+poster:'YuHao.PNG',
+
+desc:'喻皓是北宋时期的建筑匠师，以精通木塔结构著称，其建造技艺对中国古代木结构建筑发展具有重要意义。'
+
+},
+
+'LiuBingZhong':{
+
+name:'刘秉忠 · 元大都规划',
+
+video:'刘秉忠视频.mp4',
+
+poster:'LiuBingZhong.PNG',
+
+desc:'刘秉忠是元代重要的政治家与规划者，主持规划元大都，其城市格局对后世北京城发展影响深远。'
+
+},
+
+'LeiFaDa':{
+
+name:'雷发达 · 样式雷传奇',
+
+video:'雷发达视频.mp4',
+
+poster:'LeiFaDa.PNG',
+
+desc:'雷发达是清代“样式雷”建筑世家的代表人物之一，样式雷家族长期主持皇家建筑设计，对清代宫廷建筑产生巨大影响。'
+
+}
+
+};
+
+const urlParams=new URLSearchParams(window.location.search);
+
+const masterKey=urlParams.get('master');
+
+const nameEl=document.getElementById('masterName');
+
+const videoEl=document.getElementById('masterVideo');
+
+const descEl=document.getElementById('masterDesc');
+
+const gameBtn=document.getElementById('gameBtn');
+
+if(masterKey && masterData[masterKey]){
+
+const data=masterData[masterKey];
+
+nameEl.innerText=data.name;
+
+videoEl.src=data.video;
+
+videoEl.poster=data.poster;
+
+descEl.innerText=data.desc;
+
+document.title=data.name+" - 营造实录";
+
+gameBtn.href="../unity游戏/WebBuild（科学家）/index.html";
+
+}else{
+
+nameEl.innerText="未找到大师信息";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>匠心传世</title>
+<!-- 引入Font Awesome图标库 -->
+<link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="../ai-assistant.js"></script>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+
+:root {
+    --primary-color: #8B4513; /* 主色调-棕木色 */
+    --secondary-color: #FFFACD; /* 辅助色-鹅黄 */
+    --accent-color: #E6D787; /* 点缀色-浅金 */
+    --text-dark: #2D2D2D; /* 正文深色 */
+    --text-light: #5A3E36; /* 次要文字色 */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition-base: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 音频控制按钮样式 */
+.audio-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #1a365d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    z-index: 999;
+    transition: var(--transition-base);
+}
+
+.audio-control:hover {
+    background-color: #2c5282;
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.audio-icon {
+    font-size: 24px;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text-dark);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    position: relative;
+    background-color: #f4f4f4;
+    overflow-x: hidden;
+}
+
+/* 固定背景层：背景2.1 (顶部不动) */
+.fixed-bg-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    /* 比例调大，从 cover 增加到 120% 宽度 */
+    background: url("背景2.1.JPG") no-repeat center center;
+    background-size: 120% auto;
+    pointer-events: none;
+}
+
+.fixed-bg-top-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    background: url("背景2.1.JPG") no-repeat center center;
+    background-size: cover;
+    filter: blur(30px) brightness(0.9);
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+/* 随动背景层：背景2.2 (随页面滑动) */
+.scrolling-content-wrapper {
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+}
+
+.scrolling-bg-container {
+    position: relative;
+    width: 100%;
+    /* 改为 cover 以确保铺满，不留白 */
+    background: url("背景2.5.jpg") no-repeat center center;
+    background-size: cover;
+    background-attachment: scroll;
+    margin-top: -40px;
+    padding-top: 0;
+}
+
+.scrolling-bg-blur-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: url("背景2.5.jpg") no-repeat center top;
+    background-size: cover;
+    filter: none;
+    transform: none;
+}
+
+/* 导航栏样式 (来自 华夏筑影) */
+.nav-bar {
+    background: linear-gradient(90deg, #062055, #09286b); /* 深蓝色渐变 */
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition-base);
+}
+
+.logo {
+    font-family: "Ma Shan Zheng", "FangSong", serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-right: auto;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.nav-buttons {
+    display: flex;
+    height: 100%;
+    align-items: center;
+}
+
+.nav-btn {
+    height: 100%;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    transition: var(--transition-base);
+}
+
+.nav-btn:last-child {
+    border-right: none;
+}
+
+.nav-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    transition: var(--transition-base);
+    transform: translateX(-50%);
+}
+
+.nav-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn:hover::after {
+    width: 80%;
+}
+
+/* 顶部背景区域样式 */
+.intro-section {
+    padding: 80px 0;
+    position: relative;
+    text-align: center;
+    margin-top: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding-bottom: 90px;
+    overflow: hidden;
+    background: transparent; /* 透明，显示固定底色 */
+    border-bottom: 8px solid #10256b;
+}
+
+/* 背景遮罩层 */
+.intro-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    z-index: 1;
+}
+
+/* 顶图底部装饰性回文分隔线 */
+.intro-section::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='40' viewBox='0 0 100 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM20 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM40 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM60 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM80 20h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5z' fill='%2310256b' fill-opacity='0.9'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 40px 40px;
+    z-index: 3;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.intro-title-en {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 18px;
+    color: #10256b;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.intro-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 64px;
+    color: #10256b;
+    margin-bottom: 30px;
+    letter-spacing: 12px;
+    text-shadow: 0 4px 15px rgba(0,0,0,.2);
+}
+
+.intro-text {
+    font-size: 18px;
+    line-height: 2.2;
+    color: #10256b;
+    text-align: justify;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.9);
+    font-weight: bold;
+}
+
+/* 轮播容器 */
+.carousel-section {
+    padding: 20px 0 80px;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(3px);
+    position: relative;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+    margin-top: -40px;
+}
+
+.carousel-bg-deco {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    border: 2px solid rgba(230, 215, 135, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cloud-deco {
+    position: absolute;
+    width: 200px;
+    height: auto;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 1;
+    filter: brightness(1.2);
+}
+
+.cloud-1 { top: 10%; left: 5%; animation: float 20s ease-in-out infinite; }
+.cloud-2 { top: 20%; right: 5%; animation: float 25s ease-in-out infinite reverse; }
+.cloud-3 { bottom: 15%; left: 10%; animation: float 18s ease-in-out infinite 2s; }
+.cloud-4 { bottom: 10%; right: 12%; animation: float 22s ease-in-out infinite 1s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-20px) translateX(15px); }
+}
+
+.bamboo-deco {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.bamboo-top-right {
+    top: -250px;
+    right: -50px;
+    width: 450px;
+    height: 700px;
+}
+
+.bamboo-img {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    filter: sepia(1) saturate(2) hue-rotate(80deg) brightness(0.3);
+    animation: bamboo-float 8s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.bamboo-img-1 { height: 100%; opacity: 0.4; }
+.bamboo-img-2 { height: 90%; right: 120px; opacity: 0.25; animation-delay: -2s; filter: sepia(1) saturate(1) hue-rotate(90deg) brightness(0.5); }
+.bamboo-img-3 { height: 95%; right: 80px; opacity: 0.2; animation-delay: -5s; filter: sepia(1) saturate(1) hue-rotate(85deg) brightness(0.2); }
+
+@keyframes bamboo-float {
+    0%, 100% { transform: translateY(0) rotate(1deg); }
+    50% { transform: translateY(-25px) rotate(-1deg); }
+}
+
+.crane {
+    position: absolute;
+    width: 250px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.8;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+}
+
+.crane-left-top { top: 0.0%; left: 20%; transform: rotate(-5deg); animation: crane-glide 15s ease-in-out infinite; }
+
+@keyframes crane-glide {
+    0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+    50% { transform: translate(20px, -30px) rotate(2deg); }
+}
+
+.carousel-container{
+    width:100%;
+    height:550px;
+    position: relative;
+    z-index: 2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    perspective:1200px;
+}
+
+.carousel{
+    position:relative;
+    width:250px;
+    height:250px;
+    transform-style:preserve-3d;
+    transition:transform 1s;
+}
+
+.card{
+    position:absolute;
+    width:280px;
+    height:350px;
+    left:15px;
+    top:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    transition:all .6s;
+    cursor:pointer;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    left: -29px;
+    width: 120%;
+    height: 120%;
+    background-image: url("背景2.6.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.avatar{
+    width:260px;
+    height:260px;
+    border-radius:100%;
+    overflow:hidden;
+    position: relative;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    z-index: 2;
+    background-color: white;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.name{
+    margin-top:20px;
+    background:#284181;
+    color:#ffffff;
+    padding:8px 35px;
+    border-radius:30px;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.arrow{
+    position:absolute;
+    top:50%;
+    font-size:60px;
+    cursor:pointer;
+    user-select:none;
+    color: #ffffff;
+}
+
+.left{left:100px}
+.right{right:100px}
+
+.section-title {
+    text-align: center;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 48px;
+    color: #fffdfc;
+    margin: 40px 0 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    padding-top: 50px;
+}
+
+/* 视频平铺样式 */
+.video-grid-section {
+    padding: 240px 40px 150px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+}
+
+.video-card-v3 {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid #08205d;
+    transition: var(--transition-base);
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card-v3:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.video-wrapper-v3 {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+}
+
+.video-wrapper-v3 video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-info-v3 {
+    padding: 20px;
+    text-align: center;
+}
+
+.video-name-v3 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 28px;
+    color: #5D2906;
+    margin-bottom: 5px;
+}
+
+/* 跳转动画样式 */
+.transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #95a7ff 0%, #355bd8 50%, #82c7ff 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+.transition-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 装饰元素 */
+.cloud-decoration {
+    position: absolute;
+    top: 20%;
+    left: -10%;
+    width: 300px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    animation: cloudMove 8s linear infinite;
+}
+
+.cloud-decoration-top-2 {
+    position: absolute;
+    top: 10%;
+    right: -10%;
+    width: 250px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    animation: cloudMove 10s linear infinite reverse;
+}
+
+.cloud-decoration-bottom {
+    position: absolute;
+    bottom: 20%;
+    left: -10%;
+    width: 280px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 45px;
+    animation: cloudMove 8s linear infinite reverse;
+}
+
+.cloud-decoration-bottom-2 {
+    position: absolute;
+    bottom: 10%;
+    right: -10%;
+    width: 320px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    animation: cloudMove 10s linear infinite;
+}
+
+.side-decoration {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 200px;
+    height: 400px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: sideFade 3s ease-in-out infinite;
+}
+
+.side-decoration.left {
+    left: 0;
+}
+
+.side-decoration.right {
+    right: 0;
+    animation-delay: 1.5s;
+}
+
+.circle-decoration {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: circleExpand 3s ease-in-out infinite;
+}
+
+.circle-decoration.circle-1 {
+    top: 20%;
+    left: 20%;
+}
+
+.circle-decoration.circle-2 {
+    top: 30%;
+    right: 20%;
+    animation-delay: 0.5s;
+}
+
+.circle-decoration.circle-3 {
+    bottom: 20%;
+    left: 25%;
+    animation-delay: 1s;
+}
+
+.circle-decoration.circle-4 {
+    bottom: 30%;
+    right: 25%;
+    animation-delay: 1.5s;
+}
+
+.circle-decoration.circle-5 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 2s;
+}
+
+.petal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: fall 4s linear infinite;
+}
+
+.petal:nth-child(1) { left: 5%; animation-delay: 0s; }
+.petal:nth-child(2) { left: 15%; animation-delay: 0.3s; }
+.petal:nth-child(3) { left: 25%; animation-delay: 0.6s; }
+.petal:nth-child(4) { left: 35%; animation-delay: 0.9s; }
+.petal:nth-child(5) { left: 45%; animation-delay: 1.2s; }
+.petal:nth-child(6) { left: 55%; animation-delay: 1.5s; }
+.petal:nth-child(7) { left: 65%; animation-delay: 1.8s; }
+.petal:nth-child(8) { left: 75%; animation-delay: 2.1s; }
+.petal:nth-child(9) { left: 85%; animation-delay: 2.4s; }
+.petal:nth-child(10) { left: 95%; animation-delay: 2.7s; }
+
+@keyframes cloudMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50%); }
+}
+
+@keyframes cloudMoveLeft {
+    0% { transform: translateX(50%); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes sideFade {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes circleExpand {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+    50% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+}
+
+@keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.transition-content {
+    text-align: center;
+    color: #FFFACD;
+    position: relative;
+    z-index: 10;
+}
+
+/* 印章效果 */
+.seal {
+    width: 220px;
+    height: 220px;
+    border: 4px solid #FFFACD;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    position: relative;
+    animation: rotate 2s ease-in-out;
+    box-shadow: 0 0 30px rgba(255, 250, 205, 0.3), inset 0 0 30px rgba(255, 250, 205, 0.1);
+}
+
+.seal::before {
+    content: "营造华夏";
+    font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.seal::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    border: 2px solid #FFFACD;
+    border-radius: 50%;
+}
+
+/* 古风文字 */
+.transition-text {
+    font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* 动画效果 */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg) scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="fixed-bg-top-blur"></div>
+<div class="fixed-bg-top"></div>
+
+<div class="nav-bar">
+    <div class="logo">营造华夏</div>
+    <div class="nav-buttons">
+        <a href="../主界面/主界面.html" class="nav-btn">首页</a>
+        <a href="../华夏筑影/华夏筑影.html" class="nav-btn">华夏筑影</a>
+        <a href="分页2.html" class="nav-btn">匠心传世</a>
+        <a href="../名筑千秋/名筑千秋.html" class="nav-btn">名筑千秋</a>
+        <a href="../营造文脉/页面4.html" class="nav-btn">营造文脉</a>
+        <a href="../社区/个人中心.html" class="nav-btn">社区</a>
+    </div>
+</div>
+
+<div class="scrolling-content-wrapper">
+    <div class="intro-section">
+        <div class="intro-content">
+            <div class="intro-title-en">Jiangxin Chuanshi · Master Architects</div>
+            <h1 class="intro-title">匠心传世·建筑大师</h1>
+            <p class="intro-text">大匠运斤，巧夺天工。中国古代建筑的辉煌，凝聚了历代营造大师的智慧与汗水。从秦砖汉瓦到明清宫苑，每一座雄伟建筑的背后，都有一位位隐于历史尘埃却功勋卓著的灵魂人物。</p>
+            <p class="intro-text">本板块旨在追溯那些在中国建筑史上留下浓墨重彩的大师足迹。他们或制定营造标准，或主导都城规划，或以精妙结构惊艳世人。让我们一同走近这些匠心独运的大师，品读他们如何以榫卯构筑华夏脊梁。</p>
+        </div>
+    </div>
+
+    <div class="scrolling-bg-container">
+        <div class="scrolling-bg-blur-layer"></div>
+        
+        <h2 class="section-title">大师风采 · 营造实录</h2>
+
+        <div class="carousel-section">
+            <div class="carousel-bg-deco"></div>
+            <svg class="cloud-deco cloud-1" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 40 Q25 10 45 35 T85 30" fill="none" stroke="rgba(230, 215, 135, 0.3)" stroke-width="2"/>
+            </svg>
+
+            <div class="carousel-container">
+                <div class="arrow left" id="left">&#10094;</div>
+                <div class="carousel" id="carousel">
+                    <div class="card" data-master="LuBan"><div class="avatar"><img src="LuBan.PNG"></div><div class="name">鲁班</div></div>
+                    <div class="card" data-master="LiChun"><div class="avatar"><img src="LiChun.PNG"></div><div class="name">李春</div></div>
+                    <div class="card" data-master="LiJie"><div class="avatar"><img src="LiJie.PNG"></div><div class="name">李诫</div></div>
+                    <div class="card" data-master="YuWenKai"><div class="avatar"><img src="YuWenKai.PNG"></div><div class="name">宇文恺</div></div>
+                    <div class="card" data-master="KuaiXiang"><div class="avatar"><img src="KuaiXiang.PNG"></div><div class="name">蒯祥</div></div>
+                    <div class="card" data-master="YuHao"><div class="avatar"><img src="YuHao.PNG"></div><div class="name">喻皓</div></div>
+                    <div class="card" data-master="LiuBingZhong"><div class="avatar"><img src="LiuBingZhong.PNG"></div><div class="name">刘秉忠</div></div>
+                    <div class="card" data-master="LeiFaDa"><div class="avatar"><img src="LeiFaDa.PNG"></div><div class="name">雷发达</div></div>
+                </div>
+                <div class="arrow right" id="right">&#10095;</div>
+            </div>
+        </div>
+
+
+    </div>
+<!-- 背景音乐 -->
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="枕泉听月录.wav" type="audio/wav">
+    您的浏览器不支持音频播放
+ </audio>
+
+<!-- 音频控制按钮 -->
+<div class="audio-control" id="audioControl">
+    <i class="fas fa-volume-mute audio-icon" id="audioIcon"></i>
+</div>
+
+<!-- 跳转动画元素 -->
+<div class="transition-overlay" id="transitionOverlay">
+    <!-- 装饰元素 -->
+    <div class="cloud-decoration"></div>
+    <div class="cloud-decoration-top-2"></div>
+    <div class="cloud-decoration-bottom"></div>
+    <div class="cloud-decoration-bottom-2"></div>
+    <div class="side-decoration left"></div>
+    <div class="side-decoration right"></div>
+    <div class="circle-decoration circle-1"></div>
+    <div class="circle-decoration circle-2"></div>
+    <div class="circle-decoration circle-3"></div>
+    <div class="circle-decoration circle-4"></div>
+    <div class="circle-decoration circle-5"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    
+    <div class="transition-content">
+        <div class="seal"></div>
+        <div class="transition-text">营造华夏</div>
+    </div>
+</div>
+
+</div>
+
+<script>
+const cards=document.querySelectorAll(".card")
+const total=cards.length
+let current=0
+const angle=360/total
+const radius=350
+
+function update(){
+    cards.forEach((card,i)=>{
+        let a=(i-current)*angle
+        if(a>180) a-=360
+        if(a<-180) a+=360
+        card.style.transform=`rotateY(${a * 0.7}deg) translateZ(${radius}px)`
+        let scale = 1 - Math.abs(a) / 90
+        if(scale < 0.4) scale = 0.4
+        card.style.transform += ` scale(${scale})`
+        card.style.filter = `blur(${Math.abs(a) / 15}px)`
+        card.style.opacity = 1 - Math.abs(a) / 120
+        card.style.zIndex = Math.round(scale * 100)
+    })
+}
+
+document.getElementById("right").onclick=()=>{ current=(current+1)%total; update() }
+document.getElementById("left").onclick=()=>{ current=(current-1+total)%total; update() }
+// 为所有card元素及其子元素添加点击事件
+cards.forEach((card,index)=>{ 
+    // 为card元素添加点击事件
+    card.onclick=()=>{ 
+        if (current === index) {
+            // 如果点击的是正中间的人物，则跳转到视频详情页
+            const master = card.getAttribute('data-master');
+            if (master) {
+                console.log('跳转到:', `video-detail.html?master=${master}`);
+                window.location.href = `video-detail.html?master=${master}`;
+            }
+        } else {
+            // 否则旋转到中间
+            current=index; 
+            update();
+        }
+    } 
+    
+    // 为card内的所有子元素（包括头像）添加点击事件
+    const avatar = card.querySelector('.avatar');
+    if (avatar) {
+        avatar.onclick = function(e) {
+            e.stopPropagation(); // 阻止事件冒泡
+            if (current === index) {
+                const master = card.getAttribute('data-master');
+                if (master) {
+                    console.log('通过头像跳转到:', `video-detail.html?master=${master}`);
+                window.location.href = `video-detail.html?master=${master}`;
+                }
+            } else {
+                current = index;
+                update();
+            }
+        };
+        
+        // 为头像内的图片添加点击事件
+        const img = avatar.querySelector('img');
+        if (img) {
+            img.onclick = function(e) {
+                e.stopPropagation(); // 阻止事件冒泡
+                if (current === index) {
+                    const master = card.getAttribute('data-master');
+                    if (master) {
+                        console.log('通过图片跳转到:', `video-detail.html?master=${master}`);
+                    window.location.href = `video-detail.html?master=${master}`;
+                    }
+                } else {
+                    current = index;
+                    update();
+                }
+            };
+        }
+    }
+})
+update()
+
+// 雨滴飘落效果
+function createRaindrops() {
+    const raindropContainer = document.createElement('div');
+    raindropContainer.id = 'raindrop-container';
+    document.body.appendChild(raindropContainer);
+    
+    function createRaindrop() {
+        const raindrop = document.createElement('div');
+        raindrop.className = 'raindrop';
+        
+        // 随机大小
+        const size = Math.random() * 3 + 1; // 1-4px
+        raindrop.style.width = `${size}px`;
+        raindrop.style.height = `${size * 10}px`; // 雨滴长度
+        
+        // 随机位置
+        const randomPos = Math.random();
+        raindrop.style.left = `${randomPos * 100}%`;
+        raindrop.style.top = `-50px`;
+        
+        // 随机动画持续时间（雨滴下落速度）
+        const duration = Math.random() * 1 + 0.5; // 0.5-1.5秒
+        raindrop.style.animationDuration = `${duration}s`;
+        
+        // 随机延迟
+        const delay = Math.random() * 2;
+        raindrop.style.animationDelay = `${delay}s`;
+        
+        // 随机透明度
+        raindrop.style.opacity = Math.random() * 0.6 + 0.4; // 0.4-1.0
+        
+        raindropContainer.appendChild(raindrop);
+        
+        // 动画结束后移除雨滴
+        setTimeout(() => {
+            raindrop.remove();
+        }, (duration + delay) * 1000);
+    }
+    
+    // 初始创建一些雨滴
+    for (let i = 0; i < 50; i++) {
+        createRaindrop();
+    }
+    
+    // 定期创建新雨滴
+setInterval(createRaindrop, 100);
+}
+
+// 跳转动画逻辑
+document.addEventListener('DOMContentLoaded', function() {
+    const transitionOverlay = document.getElementById('transitionOverlay');
+    const links = document.querySelectorAll('.nav-btn');
+
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const href = this.getAttribute('href');
+            if (href && href !== '#') {
+                // 显示跳转动画
+                transitionOverlay.classList.add('active');
+                // 2秒后跳转到目标页面
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 2000);
+            }
+        });
+    });
+});
+
+// 添加雨滴样式
+const style = document.createElement('style');
+style.textContent = `
+    #raindrop-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1000;
+    }
+    
+    .raindrop {
+        position: absolute;
+        background: linear-gradient(to bottom, rgba(174, 194, 224, 0.8), rgba(174, 194, 224, 0.4));
+        border-radius: 0 0 50% 50%;
+        animation: raindropFall linear infinite;
+        box-shadow: 0 0 5px rgba(174, 194, 224, 0.8);
+    }
+    
+    @keyframes raindropFall {
+        0% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(100vh) translateX(10px);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// 启动雨滴飘落效果
+createRaindrops();
+
+// 背景音乐控制逻辑
+const audio = document.getElementById('backgroundMusic');
+const audioControl = document.getElementById('audioControl');
+const audioIcon = document.getElementById('audioIcon');
+let isPlaying = false;
+
+// 进场自动播放
+function autoPlayAudio() {
+    audio.play().then(() => {
+        isPlaying = true;
+        audioIcon.classList.remove('fa-volume-mute');
+        audioIcon.classList.add('fa-volume-up');
+    }).catch(err => {
+        console.log('音频自动播放失败，等待用户交互:', err);
+        // 如果自动播放失败，回退到用户点击后播放
+        document.addEventListener('click', function initAudio() {
+            if (!isPlaying && audio.paused) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    audioIcon.classList.remove('fa-volume-mute');
+                    audioIcon.classList.add('fa-volume-up');
+                }).catch(err => {
+                    console.log('音频播放失败:', err);
+                });
+            }
+            document.removeEventListener('click', initAudio);
+        }, { once: true });
+    });
+}
+
+// 页面加载完成后尝试自动播放
+window.addEventListener('DOMContentLoaded', autoPlayAudio);
+
+// 音频控制按钮点击事件
+audioControl.addEventListener('click', function() {
+    if (audio.paused) {
+        audio.play();
+        isPlaying = true;
+        audioIcon.classList.remove('fa-volume-mute');
+        audioIcon.classList.add('fa-volume-up');
+    } else {
+        audio.pause();
+        isPlaying = false;
+        audioIcon.classList.remove('fa-volume-up');
+        audioIcon.classList.add('fa-volume-mute');
+    }
+});
+</script>
+
+</body>
+</html>

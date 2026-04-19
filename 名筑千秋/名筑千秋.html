@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名筑千秋 - 营造华夏</title>
+    <!-- 引入Font Awesome图标库 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../ai-assistant.js"></script>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #2d5016; /* 墨绿色主色调 */
+            --accent-color: #4a7c29; /* 墨绿色强调色 */
+            --text-color: #333333;
+            --light-text: #ffffff;
+            --bg-color: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+            --transition-base: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "FangSong", serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow: hidden;
+        }
+
+        /* 导航栏装饰边框 */
+        .nav-decoration {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-image: url('小界面图片集/边框.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+        }
+
+        .nav-decoration.top-left {
+            top: 0;
+            left: 0;
+            filter: hue-rotate(120deg) saturate(1.2) brightness(0.9); /* 墨绿色主题调整 */
+        }
+
+        .nav-decoration.bottom-right {
+            bottom: 0;
+            right: 0;
+            transform: scaleX(-1) scaleY(-1); /* 左右上下翻转 */
+            filter: hue-rotate(120deg) saturate(1.2) brightness(0.9); /* 墨绿色主题调整 */
+        }
+
+        /* 导航栏升级：渐变背景 + 精细阴影 + 悬停动效 */
+        .nav-bar {
+            background: rgba(61, 91, 41, 0.95); /* 墨绿色背景 */
+            height: 70px; /* 加高增加大气感 */
+            display: flex;
+            align-items: center;
+            padding: 0 40px; /* 增加左右内边距 */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm); /* 更细腻的阴影 */
+            border-bottom: 1px solid rgba(230, 215, 135, 0.5); /* 半透明边框 */
+            transition: var(--transition-base);
+            position: relative; /* 用于定位装饰元素 */
+        }
+
+        .nav-bar:hover {
+            box-shadow: var(--shadow-md); /* 悬停增强阴影 */
+        }
+
+        .logo {
+            font-family: "Ma Shan Zheng", "FangSong", serif; /* 更有韵味的书法字体 */
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--light-text);
+            margin-right: auto;
+            letter-spacing: 2px; /* 字间距增加精致感 */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--light-text);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(230, 215, 135, 0.3); /* 半透明分隔线 */
+            position: relative;
+            transition: var(--transition-base);
+        }
+
+        .nav-btn:last-child {
+            border-right: none;
+        }
+
+        /* 导航按钮底部渐变下划线动效 */
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f8f5d1, #e6d787);
+            border-radius: 3px 3px 0 0;
+            transition: var(--transition-base);
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            transform: translateY(-1px); /* 轻微上移 */
+        }
+
+        .nav-btn:hover::after {
+            width: 100%;
+        }
+
+        /* 跳转动画样式 */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c29 50%, #2d5016 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .transition-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 装饰元素 */
+        .cloud-decoration {
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 300px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            animation: cloudMove 8s linear infinite;
+        }
+
+        .cloud-decoration-top-2 {
+            position: absolute;
+            top: 10%;
+            right: -10%;
+            width: 250px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            animation: cloudMove 10s linear infinite reverse;
+        }
+
+        .cloud-decoration-bottom {
+            position: absolute;
+            bottom: 20%;
+            left: -10%;
+            width: 280px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 45px;
+            animation: cloudMove 8s linear infinite reverse;
+        }
+
+        .cloud-decoration-bottom-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 320px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            animation: cloudMove 10s linear infinite;
+        }
+
+        .side-decoration {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 400px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: sideFade 3s ease-in-out infinite;
+        }
+
+        .side-decoration.left {
+            left: 0;
+        }
+
+        .side-decoration.right {
+            right: 0;
+            animation-delay: 1.5s;
+        }
+
+        .circle-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: circleExpand 3s ease-in-out infinite;
+        }
+
+        .circle-decoration.circle-1 {
+            top: 20%;
+            left: 20%;
+        }
+
+        .circle-decoration.circle-2 {
+            top: 30%;
+            right: 20%;
+            animation-delay: 0.5s;
+        }
+
+        .circle-decoration.circle-3 {
+            bottom: 20%;
+            left: 25%;
+            animation-delay: 1s;
+        }
+
+        .circle-decoration.circle-4 {
+            bottom: 30%;
+            right: 25%;
+            animation-delay: 1.5s;
+        }
+
+        .circle-decoration.circle-5 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: fall 4s linear infinite;
+        }
+
+        .petal:nth-child(1) { left: 5%; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 15%; animation-delay: 0.3s; }
+        .petal:nth-child(3) { left: 25%; animation-delay: 0.6s; }
+        .petal:nth-child(4) { left: 35%; animation-delay: 0.9s; }
+        .petal:nth-child(5) { left: 45%; animation-delay: 1.2s; }
+        .petal:nth-child(6) { left: 55%; animation-delay: 1.5s; }
+        .petal:nth-child(7) { left: 65%; animation-delay: 1.8s; }
+        .petal:nth-child(8) { left: 75%; animation-delay: 2.1s; }
+        .petal:nth-child(9) { left: 85%; animation-delay: 2.4s; }
+        .petal:nth-child(10) { left: 95%; animation-delay: 2.7s; }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        @keyframes cloudMoveLeft {
+            0% { transform: translateX(50%); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes sideFade {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes circleExpand {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .transition-content {
+            text-align: center;
+            color: #FFFACD;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 印章效果 */
+        .seal {
+            width: 220px;
+            height: 220px;
+            border: 4px solid #FFFACD;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: rotate 2s ease-in-out;
+            box-shadow: 0 0 30px rgba(255, 250, 205, 0.3), inset 0 0 30px rgba(255, 250, 205, 0.1);
+        }
+
+        .seal::before {
+            content: "营造华夏";
+            font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .seal::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid #FFFACD;
+            border-radius: 50%;
+        }
+
+        /* 古风文字 */
+        .transition-text {
+            font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "FangSong", serif;
+            font-size: 24px;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* 动画效果 */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 音频控制按钮 */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            transition: var(--transition-base);
+        }
+
+        .audio-control:hover {
+            background-color: #4a7c29;
+            transform: scale(1.1);
+        }
+
+        .audio-icon {
+            font-size: 24px;
+        }
+
+        /* 简介区域 */
+        .intro-section {
+            position: relative;
+            height: 480px; /* 缩小20% */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light-text);
+            margin-top: 0px;
+            overflow: hidden;
+            /* 添加底部边框，强化区域边界 */
+            border-bottom: 8px solid var(--primary-color);
+            /* 添加底部阴影，拉开层次感 */
+            box-shadow: 0 8px 24px rgba(23, 58, 0, 0.2);
+        }
+
+        .intro-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(223, 255, 235, 0.2), rgba(200, 200, 200, 0.2)), url('图片集/背景3.1.jpg') center/cover no-repeat;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        /* 添加底部装饰性分隔元素（中式回纹） */
+        .intro-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='30' viewBox='0 0 100 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM20 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM40 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM60 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5zM80 15h5v-5h5v5h5v5h-5v5h-5v-5h-5v-5z' fill='%232d5016' fill-opacity='0.8'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 30px 30px;
+            z-index: 2;
+        }
+
+        .intro-content {
+            max-width: 1000px; /* 缩小20% */
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-title {
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #ffffff; /* 金黄色，更显眼 */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .intro-title-en {
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: 16px;
+            color: #4a7c29;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .intro-text {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #000000;
+            text-shadow: 1px 1px 2px rgb(255, 255, 255);
+        }
+
+        /* 时间轴容器 */
+        .timeline-container {
+            width: 100%;
+            margin: 0;
+            padding: 30px 0 0 0;
+            position: relative;
+            background: url('图片集/正文背景2.jpg') center/cover no-repeat;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            z-index: 5;
+        }
+
+        /* 时间轴 */
+        .timeline {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            max-width: 1200px;
+            overflow: visible;
+            margin-top: -20px;
+            padding: 0 20px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background-color: white;
+            z-index: 10;
+            transform: translateY(-50%);
+            transition: width 2s ease-out;
+        }
+
+        .timeline-line.animate {
+            width: 100%;
+        }
+
+        /* 朝代节点 */
+        .timeline-node {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: rgb(12, 99, 44);
+            z-index: 10;
+            border: 3px solid white;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .timeline-node.animate {
+            opacity: 1;
+        }
+
+        /* 朝代标签 */
+        .dynasty-label {
+            position: absolute;
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 30px;
+            color: white;
+            white-space: nowrap;
+            text-shadow: 2px 2px 4px rgba(237, 255, 213, 0.8);
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .dynasty-label::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 60px;
+            background: url('图片集/燕子.png') center/contain no-repeat;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .dynasty-label.animate::before {
+            opacity: 1;
+        }
+
+        .dynasty-label.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dynasty-label.top {
+            top: -60px;
+        }
+
+        .dynasty-label.bottom {
+            top: 40px;
+        }
+
+        /* 莲花图片容器 */
+        .lotus-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0;
+            z-index: 1;
+        }
+
+        .lotus-image {
+            object-fit: contain;
+            opacity: 0.6;
+        }
+
+        .lotus-image.left {
+            position: absolute;
+            left: 0;
+            bottom: 120px;
+            max-height: 300px;
+            max-width: 300px;
+            transform: scale(2.5);
+        }
+
+        .lotus-image.right {
+            position: absolute;
+            right: 0;
+            bottom: 120px;
+            max-height: 300px;
+            max-width: 300px;
+            transform: scale(2.5);
+        }
+
+        .lotus-image.center {
+            position: absolute;
+            left: 50%;
+            bottom: 50px;
+            transform: translateX(-50%) scale(1);
+            max-height: 120px;
+            max-width: 120px;
+        }
+
+        /* 底部边界线 */
+        .bottom-border {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: rgb(14, 131, 57);
+            z-index: 10;
+        }
+
+        /* 书架界面 */
+        .bookshelf-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bookshelf-content {
+            background: url('图片集/书架.png') center/contain no-repeat;
+            width: 2500px;
+            height: 700px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 80px 100px 80px;
+        }
+
+        .bookshelf-title {
+            text-align: center;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 40px;
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            background-color: rgba(112, 47, 0, 0.8);
+            padding: 15px 40px;
+            border-radius: 5px;
+            position: relative;
+            border: 2px solid #d4a574;
+        }
+
+        .bookshelf-title::before,
+        .bookshelf-title::after {
+            content: "❖";
+            position: absolute;
+            color: #d4a574;
+            font-size: 20px;
+        }
+
+        .bookshelf-title::before {
+            top: 5px;
+            left: 10px;
+        }
+
+        .bookshelf-title::after {
+            bottom: 5px;
+            right: 10px;
+        }
+
+        .bookshelf-title .corner-top-right,
+        .bookshelf-title .corner-bottom-left {
+            position: absolute;
+            color: #d4a574;
+            font-size: 20px;
+        }
+
+        .bookshelf-title .corner-top-right {
+            top: 5px;
+            right: 10px;
+        }
+
+        .bookshelf-title .corner-bottom-left {
+            bottom: 5px;
+            left: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 10;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .close-btn:hover {
+            color: #ff6b6b;
+        }
+
+        .books-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+            margin-top: 75px;
+        }
+
+        .book {
+            background: url('图片集/古籍.png') center/contain no-repeat;
+            width: 150px;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* 书籍介绍弹窗 */
+        .paper-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(186, 185, 185, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .paper-content {
+            background: url('图片集/纸.jpg') center/cover no-repeat;
+            width: 1000px;
+            height: 900px;
+            position: relative;
+            padding: 80px 100px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 数字古籍按钮样式 */
+        .digital-book-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            background-color: rgba(139, 69, 19, 0.8);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .digital-book-btn:hover {
+            background-color: rgba(139, 69, 19, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .paper-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 50px;
+            color: #333;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 10;
+        }
+
+        .paper-close-btn:hover {
+            color: #8b4513;
+        }
+
+        .paper-text {
+            font-size: 24px;
+            color: #1a1a1a;
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            line-height: 2;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 20px;
+            padding-left: 150px;
+            letter-spacing: 2px;
+        }
+
+        .paper-text::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .paper-text::-webkit-scrollbar-track {
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 4px;
+        }
+
+        .paper-text::-webkit-scrollbar-thumb {
+            background: rgba(139, 69, 19, 0.5);
+            border-radius: 4px;
+        }
+
+        .paper-text::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 69, 19, 0.8);
+        }
+
+        .book-title {
+            font-size: 18px;
+            color: #1a1a1a;
+            font-weight: bold;
+            font-family: "Ma Shan Zheng", "FangSong", serif;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 8px;
+            position: absolute;
+            top: 50%;
+            left: 27%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 15;
+            line-height: 1;
+            max-height: 160px;
+            overflow: hidden;
+            width: 20px;
+            white-space: nowrap;
+        }
+
+        /* 竹叶飘落动画 */
+        .bamboo-leaf {
+            position: fixed;
+            top: -80px;
+            width: 40px;
+            height: 80px;
+            background: url('图片集/竹子.png') center/contain no-repeat;
+            opacity: 0.8;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0.8;
+            }
+            25% {
+                transform: translateY(25vh) rotate(90deg) translateX(20px);
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(-20px);
+            }
+            75% {
+                transform: translateY(75vh) rotate(270deg) translateX(20px);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) translateX(0);
+                opacity: 0;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .intro-section {
+                height: 500px;
+            }
+
+            .intro-title {
+                font-size: 36px;
+            }
+
+            .intro-text {
+                font-size: 16px;
+            }
+
+            .book-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+    <!-- 引入书法字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- ========== 新增：背景音乐标签 ========== -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <!-- 相对路径：音频文件和html文件在同一目录下，直接写文件名即可 -->
+        <source src="竹涧忘忧.wav" type="audio/wav">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <!-- ========== 新增：音频控制按钮 ========== -->
+    <div class="audio-control" id="audioControl">
+        <i class="fas fa-volume-up audio-icon" id="audioIcon"></i>
+    </div>
+
+    <!-- 导航栏（移到简介区域上方） -->
+    <div class="nav-bar">
+        <!-- 导航栏装饰元素 -->
+        <div class="nav-decoration top-left"></div>
+        <div class="nav-decoration bottom-right"></div>
+        
+        <div class="logo">营造华夏</div>
+        <div class="nav-buttons">
+            <a href="../主界面/主界面.html" class="nav-btn">首页</a>
+            <a href="../华夏筑影/华夏筑影.html" class="nav-btn">华夏筑影</a>
+            <a href="../匠心传世/分页2.html" class="nav-btn">匠心传世</a>
+            <a href="名筑千秋.html" class="nav-btn">名筑千秋</a>
+            <a href="../营造文脉/页面4.html" class="nav-btn">营造文脉</a>
+            <a href="../社区/个人中心.html" class="nav-btn">社区</a>
+        </div>
+    </div>
+
+    <!-- 简介区域 -->
+    <div class="intro-section">
+        <div class="intro-content">
+            <div class="intro-title-en">ARCHITECTURAL TREATISES</div>
+            <h1 class="intro-title">名筑千秋 · 中国古代建筑学著作</h1>
+            <p class="intro-text">中国古代建筑文化博大精深，历代匠师留下了众多珍贵的建筑学著作。这些著作不仅记录了中国古代建筑的营造技艺，更蕴含了深厚的文化内涵和哲学思想。</p>
+            <p class="intro-text">本界面将带您领略中国古代建筑学著作的魅力，从《营造法式》到《工程做法则例》，感受千年营造智慧的传承与发展。</p>
+            <div style="margin-top: 40px;">
+                <a href="../unity游戏/WebBuild（著作）/index.html" class="start-game-btn" style="display: inline-block; padding: 12px 35px; background: linear-gradient(135deg, #2d5016, #4a7c29); color: #FFFACD; text-decoration: none; font-size: 18px; font-weight: bold; letter-spacing: 2px; border-radius: 40px; box-shadow: 0 6px 18px rgba(45, 80, 22, 0.4); transition: all 0.3s ease; font-family: 'Ma Shan Zheng', 'FangSong', serif;">开始游戏</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 时间轴区域 -->
+    <div class="timeline-container">
+        <div class="timeline">
+            <!-- 时间轴线 -->
+            <div class="timeline-line" id="timelineLine"></div>
+            
+            <!-- 朝代节点和标签 -->
+            <div class="timeline-node" style="left: 10%;" id="node1"></div>
+            <div class="dynasty-label top" style="left: 8%;" id="label1" onclick="openBookshelf('先秦—汉')">先秦—汉</div>
+            
+            <div class="timeline-node" style="left: 30%;" id="node2"></div>
+            <div class="dynasty-label bottom" style="left: 28%;" id="label2" onclick="openBookshelf('魏晋—唐')">魏晋—唐</div>
+            
+            <div class="timeline-node" style="left: 45%;" id="node3"></div>
+            <div class="dynasty-label top" style="left: 43%;" id="label3" onclick="openBookshelf('宋')">宋</div>
+            
+            <div class="timeline-node" style="left: 60%;" id="node4"></div>
+            <div class="dynasty-label bottom" style="left: 58%;" id="label4" onclick="openBookshelf('元')">元</div>
+            
+            <div class="timeline-node" style="left: 75%;" id="node5"></div>
+            <div class="dynasty-label top" style="left: 73%;" id="label5" onclick="openBookshelf('明')">明</div>
+            
+            <div class="timeline-node" style="left: 90%;" id="node6"></div>
+            <div class="dynasty-label bottom" style="left: 88%;" id="label6" onclick="openBookshelf('清')">清</div>
+        </div>
+        
+        <!-- 莲花图片 -->
+        <div class="lotus-container">
+            <img src="图片集/莲花2.png" alt="莲花2" class="lotus-image left">
+            <img src="图片集/莲花3.png" alt="莲花3" class="lotus-image center">
+            <img src="图片集/莲花1.png" alt="莲花1" class="lotus-image right">
+        </div>
+        
+        <!-- 底部边界线 -->
+        <div class="bottom-border"></div>
+    </div>
+
+    <script>
+        // 时间轴动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const timelineLine = document.getElementById('timelineLine');
+            const nodes = document.querySelectorAll('.timeline-node');
+            const labels = document.querySelectorAll('.dynasty-label');
+            
+            // 时间轴延伸动画
+            setTimeout(() => {
+                timelineLine.classList.add('animate');
+                
+                // 节点和标签动画
+                setTimeout(() => {
+                    nodes.forEach((node, index) => {
+                        setTimeout(() => {
+                            node.classList.add('animate');
+                            labels[index].classList.add('animate');
+                        }, index * 300);
+                    });
+                }, 2000);
+            }, 500);
+
+            // 竹叶飘落动画
+            function createBambooLeaf() {
+                const leaf = document.createElement('div');
+                leaf.className = 'bamboo-leaf';
+                
+                // 随机水平位置
+                const startLeft = Math.random() * window.innerWidth;
+                leaf.style.left = startLeft + 'px';
+                
+                // 随机大小（1-2倍）
+                const scale = 1 + Math.random() * 2;
+                leaf.style.transform = `scale(${scale})`;
+                
+                // 随机动画持续时间（7-12秒）
+                const duration = 7 + Math.random() * 5;
+                leaf.style.animation = `fall ${duration}s linear forwards`;
+                
+                // 随机延迟
+                const delay = Math.random() * 2;
+                leaf.style.animationDelay = delay + 's';
+                
+                document.body.appendChild(leaf);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    leaf.remove();
+                }, (duration + delay) * 1000);
+            }
+
+            // 持续创建竹叶
+            setInterval(createBambooLeaf, 800);
+            
+            // 初始创建一些竹叶
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createBambooLeaf, i * 200);
+            }
+        });
+
+        // ========== 新增：背景音乐控制逻辑 ==========
+        const audio = document.getElementById('backgroundMusic');
+        const audioControl = document.getElementById('audioControl');
+        const audioIcon = document.getElementById('audioIcon');
+        let isPlaying = false;
+
+        // 进场自动播放
+        function autoPlayAudio() {
+            audio.play().then(() => {
+                isPlaying = true;
+                audioIcon.classList.remove('fa-volume-mute');
+                audioIcon.classList.add('fa-volume-up');
+            }).catch(err => {
+                console.log('音频自动播放失败，等待用户交互:', err);
+                // 如果自动播放失败，回退到用户点击后播放
+                document.addEventListener('click', function initAudio() {
+                    if (!isPlaying && audio.paused) {
+                        audio.play().then(() => {
+                            isPlaying = true;
+                            audioIcon.classList.remove('fa-volume-mute');
+                            audioIcon.classList.add('fa-volume-up');
+                        }).catch(err => {
+                            console.log('音频播放失败:', err);
+                        });
+                    }
+                    document.removeEventListener('click', initAudio);
+                }, { once: true });
+            });
+        }
+
+        // 页面加载完成后尝试自动播放
+        window.addEventListener('DOMContentLoaded', autoPlayAudio);
+
+        // 音频控制按钮点击事件
+        audioControl.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                isPlaying = true;
+                audioIcon.classList.remove('fa-volume-mute');
+                audioIcon.classList.add('fa-volume-up');
+            } else {
+                audio.pause();
+                isPlaying = false;
+                audioIcon.classList.remove('fa-volume-up');
+                audioIcon.classList.add('fa-volume-mute');
+            }
+        });
+
+        // 书籍数据
+        const booksData = {
+            '先秦—汉': [
+                { 
+                    title: '管子',
+                    intro: '《管子》为先秦时期重要的诸子典籍，并非专门论述建筑的著作，却蕴含中国古代最早、最系统的城市规划与营建思想，是研究先秦都城营造理念的核心文献。书中多篇文章围绕都城选址、水利布局、街巷规划、防御体系展开，提出"因天材，就地利"的营造原则，强调城市建设必须顺应自然地形、水源分布与地理环境，反对盲目追求形式。书中对城市规模、功能分区、供水排水系统、城郭形制均有具体论述，将政治、军事、经济与空间布局紧密结合，形成了一套务实而科学的营城理论。它不依赖阴阳五行与风水观念，而是以实用、便民、利于治理为核心，对后世汉唐都城规划、里坊制度、城市水利建设产生深远影响。《管子》的营城思想代表了中国早期城市规划的理性精神，是中国古代营造体系中极为珍贵的理论源头，也为后世官式营造与城市建设奠定了重要思想基础。'
+                },
+                { 
+                    title: '宫宅地形',
+                    intro: '《宫宅地形》是汉代重要的建筑与地形类文献，见于《汉书·艺文志》著录，今已散佚不存，是中国早期与建筑选址、空间营造、风水观念相关的重要典籍。从书名与汉代学术背景推断，该书主要围绕宫室、宅舍的选址原则、地形判断、空间吉凶展开，是汉代营造观念从礼制向实用与环境选择过渡的重要体现。汉代建筑注重方位、地势、水土与居住的关系，《宫宅地形》应系统总结了当时宫廷与民间建筑选址的经验，将地理环境、空间形态与居住安全、生活便利相结合。虽然原书失传，但它的出现标志着中国古代"宅法""地形学"正式进入文献记录，成为后世风水术、阳宅理论、营造选址学说的重要开端。它上承先秦数理与地理观念，下启魏晋隋唐宅经、堪舆著作，在古代建筑文化发展中具有承前启后的意义，是研究汉代建筑思想不可或缺的佚籍。'
+                }
+            ],
+            '魏晋—唐': [
+                { 
+                    title: '宅经',
+                    intro: '《宅经》托名黄帝所作，实为唐代成书的早期阳宅经典，是中国古代住宅营造与风水理论的奠基之作。全书以居住建筑为核心，系统阐述住宅选址、朝向、布局、尺度、院落结构、门户方位等关键内容，将自然环境、居住功能与吉凶观念融为一体，形成唐代最具代表性的宅居理论体系。书中强调"宅者，人之本"，认为住宅空间直接影响生活安定与家庭运势，因此对地形高下、水流走向、道路关系、建筑形制均提出明确规范。与后世迷信色彩浓厚的风水书不同，唐代《宅经》更注重环境合理性、居住实用性与空间秩序，兼具地理知识、营造经验与生活智慧。它不仅是民间建房的重要参考，也影响士大夫阶层的宅居观念，为宋元明清民间住宅设计提供了理论依据。《宅经》的出现，标志着中国古代阳宅理论走向成熟与系统化，在居住建筑史上具有里程碑意义。'
+                },
+                { 
+                    title: '木经',
+                    intro: '《木经》为五代末北宋初著名匠师喻皓所撰，是中国古代木结构建筑史上里程碑式专著，原书在宋代以后逐渐散佚，今仅存辑录佚文，是研究五代及北宋早期木构技术的关键资料。喻皓被誉为"宋朝木工第一人"，擅长塔、殿、楼阁等大木作营造，《木经》便是其毕生经验的总结。书中重点论述木结构的比例法则、构件尺度、举折制度、屋架形制、施工方法，首次将木结构营造从口传心授上升为文字规范，提出明确的模数与比例关系。内容涵盖殿堂、亭榭、塔幢等多种建筑类型，尤其对高层建筑的结构稳定、抗风性能、沉降处理有精辟见解。《木经》的技术体系直接影响北宋官修《营造法式》的编撰，是李诫编书的重要参考来源。尽管全书残缺，但其留存的文字仍展现出五代木工高度的技术理性与结构智慧，填补了唐宋之间建筑技术传承的空白。'
+                }
+            ],
+            '宋': [
+                { 
+                    title: '营造法式',
+                    intro: '《营造法式》由北宋李诫奉敕编修，于元符三年成书、崇宁二年颁行，是中国古代最完整、最系统、最具权威性的官式建筑典籍，代表中国古代建筑技术的最高成就。全书共三十四卷，分为总释、制度、功限、料例、图样五大部分，内容覆盖大木作、小木作、石作、瓦作、彩画作、雕作等几乎所有建筑工种，对构件名称、形制、尺度、工艺、工料定额均做了严格规范。书中确立以"材、栔、分"为核心的模数制度，使建筑营造标准化、系统化、可复制化，既保证工程质量，又便于管理核算。《营造法式》不仅是技术手册，更是国家工程规范，集中反映宋代高度发达的手工业水平、严谨的工程管理与精湛的营造技艺。它图文并茂、逻辑清晰，留存大量珍贵图样，为后世研究宋代宫殿、坛庙、官署、楼阁提供了直接依据。此书影响跨越千年，至今仍是古建筑研究、修缮、复原的核心经典。'
+                },
+                { 
+                    title: '梦溪笔谈',
+                    intro: '《梦溪笔谈》为北宋科学家沈括所撰的综合性笔记体著作，内容遍及天文、数学、物理、工程、技艺等领域，其中建筑相关篇章是研究宋代营造技术的珍贵史料。沈括以科学视角记录当时顶尖匠师的技艺与重要工程实例，尤其对五代至宋木工第一人喻皓的事迹、技术方法做了详细记载，包括开宝寺塔的设计思路、结构处理、防风技术、施工经验等，弥补《木经》散佚后的信息空白。书中还涉及木结构原理、建筑测量、工程计算、材料特性、构造技巧等内容，以理性思维分析建筑结构稳定与力学平衡，展现宋代士大夫对工匠技艺的重视与科学认知。这些记录不局限于技术流程，更注重原理阐释，具有极高的实证价值。《梦溪笔谈》中的建筑篇章，与《营造法式》形成互补，一为官修规范，一为科学纪实，共同构成宋代建筑技术最完整的面貌。'
+                }
+            ],
+            '元': [
+                { 
+                    title: '梓人遗制',
+                    intro: '《梓人遗制》为元代木工名家薛景石所撰，是元代最重要的木作与建筑构件专著，原书部分内容保存在《永乐大典》中，是连接宋《营造法式》与明清匠作技艺的关键文献。全书以木工器具、机械构件、建筑部件为核心，详细记载各类构件的形制、尺寸、制作方法、装配逻辑与功限标准，内容精准、条理清晰，兼具理论性与实用性。薛景石出身工匠世家，精通大木作、小木作、机械结构，书中内容既继承宋代木构模数传统，又结合元代民间营造实践，语言朴实、注重实操，与官书风格截然不同。书中对车轮、织机、器具、建筑构件的记录极为细致，附有尺寸比例与制作要点，体现元代木工高度的标准化与精细化水平。《梓人遗制》不仅是木工技术专著，更是研究元代手工业、建筑工艺、机械技术的重要依据，填补了元代建筑文献稀少的空白。'
+                }
+            ],
+            '明': [
+                { 
+                    title: '鲁班经',
+                    intro: '《鲁班经》为明代刊行、流传极广的民间工匠经典，托名春秋鲁班所作，是明清民间建筑营造、家具制作、风水择吉、建房仪式的综合性实用手册。全书分为营造技术与民俗仪式两大部分，前半部分记载民居、店铺、祠堂、家具的尺度、形制、做法、结构技巧，语言通俗、口诀化，便于工匠记忆与使用；后半部分包含上梁仪式、安门吉凶、镇宅符咒、风水宜忌等民俗内容，将技术与民间信仰紧密结合。《鲁班经》不追求官式规范，而以民间实用为核心，适应南方民居小巧灵活的营造特点，是底层工匠代代相传的核心依据。它的流传极大推动民间建筑技艺的普及与统一，也反映普通百姓对居住安全、家庭吉祥的追求。尽管包含民俗成分，但其营造尺度、结构经验、空间布局仍具有重要建筑史价值，是研究明清民间建筑最接地气的文献。'
+                },
+                { 
+                    title: '园冶',
+                    intro: '《园冶》由明代造园家计成所撰，成书于崇祯四年，是中国历史上第一部、也是成就最高的造园学专著，在世界园林史上占据重要地位。全书分三卷，系统论述相地、立基、屋宇、装折、门窗、墙垣、铺地、掇山、选石、借景等造园全流程，理论与技法兼备。计成提出"虽由人作，宛自天开"的核心思想，强调园林应顺应自然、融于自然，追求意境与雅致，反对刻意雕琢。书中对空间组织、视线设计、虚实对比、动静结合有精辟阐述，尤其"借景"理论成为中国园林的灵魂。《园冶》不仅是技术指南，更是文人园林美学的集中体现，反映明代文人追求清雅、淡泊、自然的生活理想。它影响后世数百年园林营造，苏州园林、扬州园林均深受其理念浸润，至今仍是研究古典园林设计、意境营造、空间美学的必读经典。'
+                },
+                { 
+                    title: '长物志',
+                    intro: '《长物志》为明代文人文震亨所撰，是中国古代最具代表性的生活美学与空间营造典籍，全书围绕建筑、园林、室内、陈设、器玩、花木展开，以"雅、简、静、自然"为核心审美标准。文震亨出身风雅世家，精通书画与园林，书中对居室布局、院落结构、门窗样式、家具形制、陈设摆放提出严格要求，主张去繁就简、崇尚天然，反对奢华堆砌与庸俗匠气。内容涵盖室庐、花木、水石、禽鱼、书画、几榻、器具、衣饰、香茗等生活方方面面，将居住空间与文人精神追求融为一体，构建出完整的文人生活体系。《长物志》不重技术规范，而重格调品位，是明代中晚期文人审美思潮的集中体现，深刻影响明清室内设计、园林营造与家居陈设。它将建筑空间上升为人格修养的载体，使"雅居"成为中国文人居住的最高理想。'
+                },
+                { 
+                    title: '三才图会',
+                    intro: '《三才图会》为明代王圻、王思义父子编撰的大型类书，共一百零六卷，内容包罗天地人万物，其中《宫室》卷是中国古代罕见的系统性建筑图谱，具有极高图像史料价值。《宫室》卷以图文对照形式，详细绘制并介绍历代宫殿、楼阁、坛庙、官署、民居、城门、桥梁、礼制建筑的形制、结构、样式与演变，上至先秦，下至明代，体系完整、图像清晰，是直观了解中国古代建筑形态的重要窗口。书中图像依据文献记载与传世实物绘制，虽有艺术加工，但整体忠实反映各时代建筑特征，为后世研究建筑形制演变、样式传承提供了珍贵视觉资料。与偏重文字的营造典籍不同，《三才图会·宫室》以图为主、以文为辅，便于普通人理解与传播，极大推动古代建筑知识的普及。它既是类书，也是图像史，在建筑史学与文化传播史上意义重大。'
+                },
+                { 
+                    title: '鲁班营造正式',
+                    intro: '《鲁班营造正式》为明代民间重要的建筑匠作典籍，与《鲁班经》同源而异流，更偏重纯粹的营造技术与尺度口诀，是明清南方民间工匠建房的核心实操指南。全书以口诀、短句、尺度表为主，内容包括民居、祠堂、庙宇、门楼的开间、进深、柱高、梁架、门窗、台阶等关键尺寸与制作规范，语言简练、便于记诵，完全服务于施工现场。书中强调"以尺为法、以寸为度"，形成一套稳定的民间建筑模数体系，保证建筑结构合理、比例协调、经久耐用。与官式典籍不同，《鲁班营造正式》不涉及复杂礼制，只关注民间建筑实用性、经济性与安全性，适应乡村与城镇普通住宅建造需求。它由工匠世代口传整理成书，保留大量底层营造经验与地方做法，是研究明清民间木构技术、地方建筑特色、工匠传统的珍贵文献，体现民间营造体系的独立与成熟。'
+                }
+            ],
+            '清': [
+                { 
+                    title: '工程做法则例',
+                    intro: '《清工部工程做法则例》为清雍正十二年颁布的官式建筑法典，由工部会同工匠编撰，共七十四卷，是清代官方建筑最权威的规范与定额依据。全书系统规定宫殿、坛庙、陵寝、王府、官署、城楼等各类官式建筑的形制、结构、尺寸、用料、工艺、工价、钱粮标准，确立以"斗口"为核心的模数制度，使清代官式建筑高度标准化、定型化。内容涵盖大木作、小木作、石作、瓦作、土作、油作、彩画作等全部工种，对构件名称、数量、安装顺序、验收标准均有明确要求，极为严谨细致。《工程做法则例》的颁布，标志清代官式建筑体系完全成熟，风格庄重、规整、等级森严，体现皇权礼制与工程管理的高度统一。它是研究清代皇家建筑、官式做法、建筑等级、工料制度的核心文献，也是今日修缮故宫、颐和园、天坛等古建筑的直接依据。'
+                },
+                { 
+                    title: '工段营造录',
+                    intro: '《工段营造录》为清代中期重要的建筑实务典籍，作者不详，属工匠经验实录类著作，与官修《工程做法则例》形成重要互补。全书以施工现场为中心，详细记录官式建筑各工种操作流程、构件加工细节、施工技巧、拼接方法、工料计算、现场管理等内容，语言朴实、注重实操，充满一线匠作经验。书中补充大量《工程做法则例》未记载的施工细节，如木构件拼接、榫卯制作、石料加工、墙体砌筑、屋面铺法等，更贴近真实营造过程。它不强调等级与礼制，而专注技术落地与效率提升，反映清代官工系统成熟的施工体系。《工段营造录》虽非官方颁布，却在工匠群体中广泛流传，成为现场施工的重要参考。它以实践视角还原清代建筑营造现场，填补官书偏重制度、忽略实操的空白，是研究清代建筑工程技术与施工管理的珍贵资料。'
+                },
+                { 
+                    title: '营造法原',
+                    intro: '《营造法原》由民国姚承祖编撰，但其内容系统总结清代江南民间建筑数百年营造经验，是苏州香山帮匠作的集大成之作，被誉为"江南民间建筑的法典"。全书以江南民居、园林、祠堂、寺庙、会馆为核心，详细记载平面布局、木构做法、构件形制、尺寸比例、装饰工艺、施工工序，内容完整、图文并茂、体系严谨，既保留清代传统做法，又条理化、理论化。香山帮为中国最著名木工流派，技艺精湛、风格清雅，《营造法原》便是其技艺精华。书中对歇山、硬山、轩、廊、亭、榭等江南常见建筑形式有精准描述，对榫卯、斗拱、门窗、栏杆、地坪、屋脊等做法极为细致，具有极高实操性与学术性。它是南方民间建筑最完整、最系统的典籍，与北方官式形成鲜明对比，为研究江南古建筑、园林构造、地方工艺提供了最可靠依据。'
+                },
+                { 
+                    title: '园冶注释',
+                    intro: '清代《园冶》注释与重刊版本，是对明代计成《园冶》造园理论的继承、校勘、补充与实践发展，使经典造园思想在清代继续传播。明清易代后，《园冶》一度流传不广，清代学者与匠师通过校订文字、注释术语、补充图样、结合清代园林实例重新诠释，使其理论更贴合当时营造实践。清代注释本在保留"虽由人作，宛自天开"核心思想的基础上，增加对清代材料、工艺、样式的说明，使理论更具操作性。这些版本推动造园知识在文人、匠师、富商阶层中普及，深刻影响清代皇家园林与江南私家园林的营造，如圆明园、避暑山庄、苏州各园均可见《园冶》理念的延续。清代《园冶》版本不仅是文献整理，更是理论与实践的再融合，保存明代造园精髓的同时，注入清代时代特征，使中国古典造园体系得以完整传承。'
+                },
+                { 
+                    title: '阳宅十书',
+                    intro: '《阳宅十书》为清代流传极广的民间住宅风水专书，集明清阳宅理论之大成，内容通俗、实用性强，深刻影响民间建房选址与空间布局。全书围绕“阳宅”即居住建筑展开，分十大部分系统论述宅形、院落、大门、厅堂、卧室、厨房、水井、厕所、围墙、路径等布局宜忌，将地形、方位、水流、道路、树木与居住吉凶相结合，形成一套完整的民间宅居规范。书中以图文并举形式，讲解吉宅形状、凶宅形态、化解方法，语言直白、易于理解，广泛流传于乡村与城镇。尽管包含风水信仰成分，但其核心仍隐含环境科学、居住卫生、空间秩序、心理安全等合理因素，反映普通人对舒适、安全、规整居住空间的追求。《阳宅十书》是研究清代民间居住观念、建筑习俗、空间心理的重要文献，也从侧面展现民间建筑布局的普遍规律。'
+                }
+            ]
+        };
+
+        // 打开书架界面
+        function openBookshelf(dynasty) {
+            const modal = document.getElementById('bookshelfModal');
+            const title = document.getElementById('bookshelfTitle');
+            const container = document.getElementById('booksContainer');
+            
+            title.textContent = dynasty;
+            container.innerHTML = '';
+            
+            const books = booksData[dynasty] || [];
+            books.forEach(book => {
+                const bookDiv = document.createElement('div');
+                bookDiv.className = 'book';
+                bookDiv.innerHTML = `
+                    <div class="book-title">${book.title}</div>
+                `;
+                bookDiv.addEventListener('click', () => openPaper(book));
+                container.appendChild(bookDiv);
+            });
+            
+            modal.style.display = 'flex';
+        }
+
+        // 关闭书架界面
+        function closeBookshelf() {
+            const modal = document.getElementById('bookshelfModal');
+            modal.style.display = 'none';
+        }
+
+        // 打开书籍介绍弹窗
+        function openPaper(book) {
+            const modal = document.getElementById('paperModal');
+            const text = document.getElementById('paperText');
+            
+            text.textContent = book.intro;
+            
+            // 移除旧按钮
+            const oldBtn = document.querySelector('.digital-book-btn');
+            if (oldBtn) oldBtn.remove();
+            
+            // 添加数字古籍按钮
+            const btn = document.createElement('button');
+            btn.className = 'digital-book-btn';
+            btn.textContent = '阅读数字古籍';
+            btn.onclick = function() {
+                window.location.href = `digital_book.html?book=${encodeURIComponent(book.title)}`;
+            };
+            
+            const paperContent = document.querySelector('.paper-content');
+            paperContent.appendChild(btn);
+            
+            modal.style.display = 'flex';
+        }
+
+        // 关闭书籍介绍弹窗
+        function closePaper() {
+            const modal = document.getElementById('paperModal');
+            modal.style.display = 'none';
+        }
+
+        // 跳转动画逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            const transitionOverlay = document.getElementById('transitionOverlay');
+            const links = document.querySelectorAll('.nav-btn');
+
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    if (href && href !== '#') {
+                        // 显示跳转动画
+                        transitionOverlay.classList.add('active');
+                        // 2秒后跳转到目标页面
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 2000);
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- 跳转动画元素 -->
+    <div class="transition-overlay" id="transitionOverlay">
+        <!-- 装饰元素 -->
+        <div class="cloud-decoration"></div>
+        <div class="cloud-decoration-top-2"></div>
+        <div class="cloud-decoration-bottom"></div>
+        <div class="cloud-decoration-bottom-2"></div>
+        <div class="side-decoration left"></div>
+        <div class="side-decoration right"></div>
+        <div class="circle-decoration circle-1"></div>
+        <div class="circle-decoration circle-2"></div>
+        <div class="circle-decoration circle-3"></div>
+        <div class="circle-decoration circle-4"></div>
+        <div class="circle-decoration circle-5"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        
+        <div class="transition-content">
+            <div class="seal"></div>
+            <div class="transition-text">营造华夏</div>
+        </div>
+    </div>
+
+    <!-- 书籍介绍弹窗 -->
+    <div class="paper-modal" id="paperModal">
+        <div class="paper-content">
+            <button class="paper-close-btn" onclick="closePaper()">×</button>
+            <div class="paper-text" id="paperText"></div>
+        </div>
+    </div>
+
+    <!-- 书架界面 -->
+    <div class="bookshelf-modal" id="bookshelfModal">
+        <div class="bookshelf-content">
+            <button class="close-btn" onclick="closeBookshelf()">×</button>
+            <h2 class="bookshelf-title" id="bookshelfTitle">先秦—汉</h2>
+            <div class="books-container" id="booksContainer">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

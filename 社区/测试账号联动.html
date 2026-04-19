@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试账号联动功能</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn-danger {
+            background-color: #f44336;
+        }
+        .btn-danger:hover {
+            background-color: #da190b;
+        }
+        .output {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>测试账号联动功能</h1>
+    
+    <div class="test-section">
+        <h2>1. 测试账号管理</h2>
+        <button class="btn" onclick="addTestAccounts()">添加测试账号</button>
+        <button class="btn" onclick="listAccounts()">查看所有账号</button>
+        <button class="btn btn-danger" onclick="clearAccounts()">清空所有账号</button>
+        <div class="output" id="accountsOutput"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. 测试个人信息管理</h2>
+        <button class="btn" onclick="setTestProfile('123456')">为账号123456设置测试信息</button>
+        <button class="btn" onclick="setTestProfile('654321')">为账号654321设置测试信息</button>
+        <button class="btn" onclick="viewProfile('123456')">查看账号123456的信息</button>
+        <button class="btn" onclick="viewProfile('654321')">查看账号654321的信息</button>
+        <div class="output" id="profileOutput"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. 测试当前登录状态</h2>
+        <button class="btn" onclick="loginAs('123456')">登录为123456</button>
+        <button class="btn" onclick="loginAs('654321')">登录为654321</button>
+        <button class="btn btn-danger" onclick="logout()">退出登录</button>
+        <button class="btn" onclick="checkLoginStatus()">查看当前登录状态</button>
+        <div class="output" id="loginOutput"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. 导航链接</h2>
+        <a href="登入页面/登入页面.html" target="_blank">打开登录页面</a> | 
+        <a href="个人中心.html" target="_blank">打开个人中心</a>
+    </div>
+
+    <script>
+        // 添加测试账号
+        function addTestAccounts() {
+            const accounts = {
+                '123456': '123456',
+                '654321': '654321'
+            };
+            localStorage.setItem('accounts', JSON.stringify(accounts));
+            document.getElementById('accountsOutput').innerHTML = '<strong>测试账号已添加：</strong><br>123456 / 123456<br>654321 / 654321';
+        }
+        
+        // 列出所有账号
+        function listAccounts() {
+            const accounts = JSON.parse(localStorage.getItem('accounts') || '{}');
+            let output = '<strong>当前账号列表：</strong><br>';
+            if (Object.keys(accounts).length === 0) {
+                output += '无账号';
+            } else {
+                Object.keys(accounts).forEach(phone => {
+                    output += phone + ' / ' + accounts[phone] + '<br>';
+                });
+            }
+            document.getElementById('accountsOutput').innerHTML = output;
+        }
+        
+        // 清空所有账号
+        function clearAccounts() {
+            localStorage.removeItem('accounts');
+            localStorage.removeItem('currentAccount');
+            // 清空所有个人信息
+            const keys = Object.keys(localStorage);
+            keys.forEach(key => {
+                if (key.startsWith('userProfile_') || key.startsWith('userAvatar_')) {
+                    localStorage.removeItem(key);
+                }
+            });
+            document.getElementById('accountsOutput').innerHTML = '<strong>所有账号已清空</strong>';
+        }
+        
+        // 为指定账号设置测试信息
+        function setTestProfile(phone) {
+            const profile = {
+                username: phone === '123456' ? '测试用户1' : '测试用户2',
+                nickname: phone === '123456' ? '营造学徒' : '建筑大师',
+                email: phone === '123456' ? 'test1@example.com' : 'test2@example.com',
+                phone: phone,
+                gender: phone === '123456' ? 'male' : 'female',
+                birthday: '2000-01-01',
+                location: phone === '123456' ? '北京' : '上海',
+                occupation: phone === '123456' ? '学生' : '建筑师',
+                bio: phone === '123456' ? '对中国古代建筑文化充满热情' : '专注于传统建筑的保护与研究',
+                interests: phone === '123456' ? '古建筑,园林' : '榫卯结构,斗拱'
+            };
+            localStorage.setItem('userProfile_' + phone, JSON.stringify(profile));
+            document.getElementById('profileOutput').innerHTML = `<strong>已为账号 ${phone} 设置测试信息</strong>`;
+        }
+        
+        // 查看指定账号的信息
+        function viewProfile(phone) {
+            const profile = JSON.parse(localStorage.getItem('userProfile_' + phone) || '{}');
+            let output = `<strong>账号 ${phone} 的个人信息：</strong><br>`;
+            if (Object.keys(profile).length === 0) {
+                output += '无个人信息';
+            } else {
+                Object.keys(profile).forEach(key => {
+                    output += key + ': ' + profile[key] + '<br>';
+                });
+            }
+            document.getElementById('profileOutput').innerHTML = output;
+        }
+        
+        // 登录为指定账号
+        function loginAs(phone) {
+            localStorage.setItem('currentAccount', phone);
+            document.getElementById('loginOutput').innerHTML = `<strong>已登录为账号：${phone}</strong>`;
+        }
+        
+        // 退出登录
+        function logout() {
+            localStorage.removeItem('currentAccount');
+            document.getElementById('loginOutput').innerHTML = '<strong>已退出登录</strong>';
+        }
+        
+        // 查看当前登录状态
+        function checkLoginStatus() {
+            const currentAccount = localStorage.getItem('currentAccount');
+            if (currentAccount) {
+                document.getElementById('loginOutput').innerHTML = `<strong>当前登录账号：${currentAccount}</strong>`;
+            } else {
+                document.getElementById('loginOutput').innerHTML = '<strong>未登录</strong>';
+            }
+        }
+        
+        // 页面加载时检查登录状态
+        window.addEventListener('load', checkLoginStatus);
+    </script>
+</body>
+</html>
