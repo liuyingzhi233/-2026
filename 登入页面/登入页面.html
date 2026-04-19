@@ -593,7 +593,9 @@
         </div>
     </div>
 
+    <script src="../api-config.js"></script>
     <script>
+        const API_BASE = window.API_URL || `${location.origin}/api`;
         // 页面加载完成后隐藏加载动画
         window.addEventListener('load', function() {
             setTimeout(function() {
@@ -670,7 +672,7 @@
             
             try {
                 // 给后端发送登录请求
-                const response = await fetch('/api/auth/login', {
+                const response = await fetch(`${API_BASE}/auth/login`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -728,7 +730,7 @@
             
             try {
                 // 给后端发送注册请求
-                const response = await fetch('/api/auth/register', {
+                const response = await fetch(`${API_BASE}/auth/register`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

@@ -1476,7 +1476,9 @@
 
 
     <!-- 滚动渐显动效脚本 -->
-    <script>
+<script src="../api-config.js"></script>
+<script>
+    const API_BASE = window.API_URL || `${location.origin}/api`;
         // 监听滚动，实现模块渐显
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1989,7 +1991,7 @@
         }
 
         try {
-            const response = await fetch('/api/checkin', {
+            const response = await fetch(`${API_BASE}/checkin`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

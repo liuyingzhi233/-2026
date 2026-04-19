@@ -207,7 +207,9 @@
         </div>
     </div>
 
+    <script src="../../api-config.js"></script>
     <script>
+        const API_BASE = window.API_URL || `${location.origin}/api`;
         // 聊天功能
         const chatButton = document.getElementById('aiChatButton');
         const chatContainer = document.getElementById('chatContainer');
@@ -286,7 +288,7 @@
         // 调用后端API获取AI回复
         async function getAIResponse(userMessage) {
             try {
-                const response = await fetch('/api/ai/chat', {
+                const response = await fetch(`${API_BASE}/ai/chat`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

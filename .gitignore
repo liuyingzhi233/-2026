@@ -11,3 +11,11 @@ dist/
 build/
 uploads/*
 !uploads/.gitkeep
+.vercel/
+.vercelignore
+vercel.json
+*.pem
+*.key
+*.pub
+liuying
+liuying.pub

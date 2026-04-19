@@ -70,7 +70,23 @@
 - 可参考 `backend/.env.example`
 - 不要把真实 `.env` 提交到 GitHub
 
-## 6. 前端 API 配置
+## 6. EdgeOne Pages 部署前端
+
+如果你想把前端页面部署到 EdgeOne Pages，可以使用当前仓库直接发布静态页面。
+
+1. 在 EdgeOne Pages 中导入 Git 仓库。
+2. 选择仓库 `liuyingzhi233/-2026`。
+3. 构建配置建议：
+   - Build Command: 留空，或填写 `echo skip build`
+   - Output Directory: `.`
+4. 项目根目录已提供 `index.html`，访问根域名会自动跳转到主页面。
+5. 如果后端仍然部署在 Render 等其他域名，请修改根目录下的 `api-config.js`：
+   ```js
+   window.API_URL = 'https://你的后端域名/api';
+   ```
+6. 重新提交后，EdgeOne Pages 会自动重新部署。
+
+## 7. 前端 API 配置
 本项目前端已优化为**自动识别环境**。
 - `api.js` 会自动根据当前访问的域名去寻找 `/api` 接口。
 - **无需手动修改 localhost 地址**，直接部署即可运行。
